@@ -139,38 +139,7 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {
-    "535e34a80f958abad22c1ec3bc7e8e7fcfe33c80fe8dd72e6ff9d78a6aca17fc": {
-      "rule_id": "seitokai-nekomoe",
-      "title": "【新番速递】学生会有洞 第08集（喵萌奶茶屋）",
-      "body": "字幕形式：简日双语\n集数：第 08 集\n大小：335.3MB\n发布：2026-11-30 22:44\n推送：2026-11-30 22:50（北京时间）\n\n发布标题：【喵萌奶茶屋】★10月新番★[学生会也有洞 / Seitokai ni mo Ana wa Aru!][08][1080p][简日双语]\n详情：https://share.acgnx.se/show-7da6e6497d7a7fc75b73712e121a7a9fd4ea7f68.html\n磁力：\nmagnet:?xt=urn:btih:7da6e6497d7a7fc75b73712e121a7a9fd4ea7f68",
-      "source": {
-        "title": "【喵萌奶茶屋】★10月新番★[学生会也有洞 / Seitokai ni mo Ana wa Aru!][08][1080p][简日双语]",
-        "author": "nekomoekissaten",
-        "category": "動畫",
-        "episode": "08",
-        "btih": "7da6e6497d7a7fc75b73712e121a7a9fd4ea7f68",
-        "magnet": "magnet:?xt=urn:btih:7da6e6497d7a7fc75b73712e121a7a9fd4ea7f68",
-        "link": "https://share.acgnx.se/show-7da6e6497d7a7fc75b73712e121a7a9fd4ea7f68.html",
-        "size": "335.3MB",
-        "_tier": 0,
-        "_rev": 1,
-        "_seen": "0:1",
-        "_variant": "简日双语",
-        "_rid": "seitokai-nekomoe",
-        "_fallback": false,
-        "pub_dt": "2026-11-30T22:44:43+08:00"
-      },
-      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\", \"nekomoekissaten\"], \"include_any\": [\"学生会有洞\", \"也有洞\", \"seitokainimoana\"], \"keywords\": [\"Seitokai\", \"学生会\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简体\", \"简\"]}",
-      "delivery": {
-        "state_key": "seitokai-nekomoe|08|喵萌奶茶屋",
-        "group": "喵萌奶茶屋",
-        "fallback": false,
-        "episode_known": true,
-        "variant": "简日双语"
-      }
-    }
-  },
+  "pending_notifications": {},
   "health": {
     "last_check": "2026-11-30T22:50:30+08:00",
     "matched": 95,
@@ -179,7 +148,7 @@
     "failures": 0,
     "status": "ok",
     "last_successful_check": "2026-11-30T22:50:30+08:00",
-    "last_delivery": "2026-11-29T01:15:32+08:00"
+    "last_delivery": "2026-11-30T22:50:35+08:00"
   },
   "primary_episodes": {
     "kurumi-lvcha|01": true,
@@ -447,6 +416,13 @@
       "episode_known": true,
       "variant": "简体内嵌",
       "time": "2026-11-29T01:15:32+08:00"
+    },
+    "seitokai-nekomoe|08|喵萌奶茶屋": {
+      "group": "喵萌奶茶屋",
+      "fallback": false,
+      "episode_known": true,
+      "variant": "简日双语",
+      "time": "2026-11-30T22:50:35+08:00"
     }
   },
   "rule_group_selections": {
