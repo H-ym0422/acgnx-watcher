@@ -141,13 +141,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-03T20:30:27+08:00",
-    "matched": 95,
+    "last_check": "2026-12-03T20:35:28+08:00",
+    "matched": 97,
     "successful_sources": 5,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-03T20:30:27+08:00",
+    "last_successful_check": "2026-12-03T20:35:28+08:00",
     "last_delivery": "2026-11-30T22:50:35+08:00"
   },
   "primary_episodes": {
@@ -232,35 +232,57 @@
         "pub_dt": "2026-11-28T17:28:00+08:00"
       },
       "ready": false
+    },
+    "kurumi-lvcha|10": {
+      "first_seen": "2026-12-03T12:35:28.776296+00:00",
+      "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"绿茶字幕组\", \"绿茶发布机\"], \"include_any\": [\"久留美\"], \"keywords\": [\"久留美\"], \"season\": null, \"variant_prefer\": [\"简繁日内封\", \"简日内嵌\", \"简日双语\", \"简体\", \"简\"]}",
+      "candidate": {
+        "title": "[黒ネズミたち] FX 戰士久留美 / FX Senshi Kurumi-chan - 10 (CR 1920x1080 AVC AAC MKV)",
+        "author": "TrySail",
+        "category": "動畫",
+        "episode": "10",
+        "btih": "fad890bd62a55bf8d520817d7e730cee0f6bc17f",
+        "magnet": "magnet:?xt=urn:btih:fad890bd62a55bf8d520817d7e730cee0f6bc17f",
+        "link": "https://share.acgnx.se/show-fad890bd62a55bf8d520817d7e730cee0f6bc17f.html",
+        "size": "899.1MB",
+        "_tier": 999,
+        "_rev": 1,
+        "_seen": "999:1",
+        "_variant": "",
+        "_rid": "kurumi-lvcha",
+        "_fallback": true,
+        "pub_dt": "2026-12-03T20:31:02+08:00"
+      },
+      "ready": false
     }
   },
   "rule_health": {
     "kurumi-lvcha": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-03T20:30:27+08:00",
+      "last_check": "2026-12-03T20:35:28+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-03T20:30:27+08:00"
+      "last_successful_check": "2026-12-03T20:35:28+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-03T20:30:27+08:00",
+      "last_check": "2026-12-03T20:35:28+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-03T20:30:27+08:00"
+      "last_successful_check": "2026-12-03T20:35:28+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 2,
       "failed_sources": 0,
-      "last_check": "2026-12-03T20:30:27+08:00",
+      "last_check": "2026-12-03T20:35:28+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-03T20:30:27+08:00"
+      "last_successful_check": "2026-12-03T20:35:28+08:00"
     }
   },
   "season_ambiguous": {},
