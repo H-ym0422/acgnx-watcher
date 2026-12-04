@@ -142,13 +142,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-05T02:05:28+08:00",
-    "matched": 94,
+    "last_check": "2026-12-05T02:10:30+08:00",
+    "matched": 95,
     "successful_sources": 5,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-05T02:05:28+08:00",
+    "last_successful_check": "2026-12-05T02:10:30+08:00",
     "last_delivery": "2026-12-04T16:10:48+08:00"
   },
   "primary_episodes": {
@@ -239,21 +239,21 @@
       "first_seen": "2026-12-04T16:00:34.795367+00:00",
       "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"NEST\"], \"include_any\": [\"暗部\"], \"keywords\": [\"暗部\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简体\", \"简\"]}",
       "candidate": {
-        "title": "[Nix-Raws] 某暗部的少女共栖 / 暗部共生少女 / とある暗部の少女共栖 / Toaru Anbu no Shoujo Kyousei S01E09 [CR WEB-DL 1080p AVC AAC][简繁内封]",
-        "author": "MioBT鏡像",
-        "category": "RAW",
+        "title": "[LoliHouse] 某暗部的少女共栖 / Toaru Anbu no Item - 09 [WebRip 1080p HEVC-10bit AAC][简繁内封字幕]",
+        "author": "LoliHouse",
+        "category": "動畫",
         "episode": "09",
-        "btih": "4896424ad021f4046f5656ee4fab866b714a3e07",
-        "magnet": "magnet:?xt=urn:btih:4896424ad021f4046f5656ee4fab866b714a3e07",
-        "link": "https://share.acgnx.se/show-4896424ad021f4046f5656ee4fab866b714a3e07.html",
-        "size": "832.4MB",
+        "btih": "079959da2c38392283c31738d35cb5f6c75ea47e",
+        "magnet": "magnet:?xt=urn:btih:079959da2c38392283c31738d35cb5f6c75ea47e",
+        "link": "https://share.acgnx.se/show-079959da2c38392283c31738d35cb5f6c75ea47e.html",
+        "size": "528.5MB",
         "_tier": 3,
         "_rev": 1,
         "_seen": "3:1",
-        "_variant": "简繁内封",
+        "_variant": "简繁内封字幕",
         "_rid": "anbu-nekomoe",
         "_fallback": true,
-        "pub_dt": "2026-12-04T23:40:05+08:00"
+        "pub_dt": "2026-12-05T02:00:00+08:00"
       },
       "ready": false
     }
@@ -262,29 +262,29 @@
     "kurumi-lvcha": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-05T02:05:28+08:00",
+      "last_check": "2026-12-05T02:10:30+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T02:05:28+08:00"
+      "last_successful_check": "2026-12-05T02:10:30+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-05T02:05:28+08:00",
+      "last_check": "2026-12-05T02:10:30+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T02:05:28+08:00"
+      "last_successful_check": "2026-12-05T02:10:30+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 2,
       "failed_sources": 0,
-      "last_check": "2026-12-05T02:05:28+08:00",
+      "last_check": "2026-12-05T02:10:30+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T02:05:28+08:00"
+      "last_successful_check": "2026-12-05T02:10:30+08:00"
     }
   },
   "season_ambiguous": {},
