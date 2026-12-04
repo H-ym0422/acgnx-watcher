@@ -140,38 +140,7 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {
-    "5d6e03f2fe8ad800607c55eee41dcac1255ee17520e9ce1f843ebab401da2d42": {
-      "rule_id": "kurumi-lvcha",
-      "title": "【新番速递】FX战士久留美 第10集（绿茶字幕组）",
-      "body": "字幕形式：简日内嵌\n集数：第 10 集\n大小：410.9MB\n发布：2026-12-04 16:07\n推送：2026-12-04 16:10（北京时间）\n\n发布标题：[绿茶字幕组] FX战士久留美 / FX Senshi Kurumi-chan [10][WebRip][1080p][简日内嵌]\n详情：https://share.acgnx.se/show-207ea786408eeb3a494d721a433c30fb78d4818d.html\n磁力：\nmagnet:?xt=urn:btih:207ea786408eeb3a494d721a433c30fb78d4818d",
-      "source": {
-        "title": "[绿茶字幕组] FX战士久留美 / FX Senshi Kurumi-chan [10][WebRip][1080p][简日内嵌]",
-        "author": "绿茶发布机",
-        "category": "動畫",
-        "episode": "10",
-        "btih": "207ea786408eeb3a494d721a433c30fb78d4818d",
-        "magnet": "magnet:?xt=urn:btih:207ea786408eeb3a494d721a433c30fb78d4818d",
-        "link": "https://share.acgnx.se/show-207ea786408eeb3a494d721a433c30fb78d4818d.html",
-        "size": "410.9MB",
-        "_tier": 1,
-        "_rev": 1,
-        "_seen": "1:1",
-        "_variant": "简日内嵌",
-        "_rid": "kurumi-lvcha",
-        "_fallback": false,
-        "pub_dt": "2026-12-04T16:07:26+08:00"
-      },
-      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"绿茶字幕组\", \"绿茶发布机\"], \"include_any\": [\"久留美\"], \"keywords\": [\"久留美\"], \"season\": null, \"variant_prefer\": [\"简繁日内封\", \"简日内嵌\", \"简日双语\", \"简体\", \"简\"]}",
-      "delivery": {
-        "state_key": "kurumi-lvcha|10|绿茶字幕组",
-        "group": "绿茶字幕组",
-        "fallback": false,
-        "episode_known": true,
-        "variant": "简日内嵌"
-      }
-    }
-  },
+  "pending_notifications": {},
   "health": {
     "last_check": "2026-12-04T16:10:29+08:00",
     "matched": 95,
@@ -180,7 +149,7 @@
     "failures": 0,
     "status": "ok",
     "last_successful_check": "2026-12-04T16:10:29+08:00",
-    "last_delivery": "2026-12-04T16:10:34+08:00"
+    "last_delivery": "2026-12-04T16:10:48+08:00"
   },
   "primary_episodes": {
     "kurumi-lvcha|01": true,
@@ -456,6 +425,13 @@
       "episode_known": true,
       "variant": "简日双语",
       "time": "2026-11-30T22:50:35+08:00"
+    },
+    "kurumi-lvcha|10|绿茶字幕组": {
+      "group": "绿茶字幕组",
+      "fallback": false,
+      "episode_known": true,
+      "variant": "简日内嵌",
+      "time": "2026-12-04T16:10:48+08:00"
     }
   },
   "rule_group_selections": {
