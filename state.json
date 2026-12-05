@@ -157,15 +157,32 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {},
+  "pending_notifications": {
+    "5259b0346a993146bf04ac0860286db667cad26d8c25d5cf4d04474a10ef7f16": {
+      "rule_id": "anbu-nekomoe",
+      "title": "【播出变更】某暗部的少女共栖 · 第10集",
+      "body": "受影响：第10集\n状态：播出延期／暂停\n原因：当周改播特别节目\n复播：2026-12-18（日本日期，时刻未公布）\n处理：受影响集数的兜底至少等到复播后满7天；指定字幕组实际发布仍正常推送。\n官方公告：https://toaru-project.com/item/news/index00190000.html",
+      "broadcast_notice": {
+        "event_id": "48a03664a182f37a81a135f575127b273b9fff70b2a91814a5f5a6614f2d659e"
+      }
+    },
+    "df0cdbedf6219aed22c3608de4a43487bb9b508d4ea92044726bd23b7da62a5f": {
+      "rule_id": "seitokai-nekomoe",
+      "title": "【播出变更】学生会有洞 · 第09集",
+      "body": "受影响：第09集\n状态：播出延期／暂停\n原因：当周改播特别节目\n复播：2026-12-05 23:30（北京时间）\n处理：受影响集数的兜底至少等到复播后满7天；指定字幕组实际发布仍正常推送。\n官方公告：https://nama-anaru.com/news/?article_id=71767",
+      "broadcast_notice": {
+        "event_id": "38e3ffd9424e82723325f68faeeb8d846577b2141c3f52583d6905e303db9563"
+      }
+    }
+  },
   "health": {
-    "last_check": "2026-12-05T19:40:25+08:00",
+    "last_check": "2026-12-05T19:45:32+08:00",
     "matched": 92,
     "successful_sources": 5,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-05T19:40:25+08:00",
+    "last_successful_check": "2026-12-05T19:45:32+08:00",
     "last_delivery": "2026-12-05T17:55:45+08:00"
   },
   "primary_episodes": {
@@ -213,29 +230,29 @@
     "kurumi-lvcha": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-05T19:40:25+08:00",
+      "last_check": "2026-12-05T19:45:32+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T19:40:25+08:00"
+      "last_successful_check": "2026-12-05T19:45:32+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-05T19:40:25+08:00",
+      "last_check": "2026-12-05T19:45:32+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T19:40:25+08:00"
+      "last_successful_check": "2026-12-05T19:45:32+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 2,
       "failed_sources": 0,
-      "last_check": "2026-12-05T19:40:25+08:00",
+      "last_check": "2026-12-05T19:45:32+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T19:40:25+08:00"
+      "last_successful_check": "2026-12-05T19:45:32+08:00"
     }
   },
   "season_ambiguous": {},
@@ -446,6 +463,7 @@
   "broadcast_news": {
     "kurumi-lvcha": {
       "signature": "1c39da147c70dbea086254dbc26729dd9c7b2c30cb52c036e87681abadff09f7",
+      "news_version": 2,
       "sources": [
         "https://fxkurumi-info.com/"
       ],
@@ -455,12 +473,13 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-05T11:25:26.741985+00:00",
-      "next_check": "2026-12-05T17:25:26.741985+00:00",
+      "checked_at": "2026-12-05T11:45:30.928916+00:00",
+      "next_check": "2026-12-05T17:45:30.928916+00:00",
       "events": []
     },
     "anbu-nekomoe": {
       "signature": "4209fe96c3e598251d2d4537a486eda2789324f61c5808b6a5672e49ed8a29ad",
+      "news_version": 2,
       "sources": [
         "https://toaru-project.com/item/"
       ],
@@ -470,8 +489,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-05T11:25:26.741985+00:00",
-      "next_check": "2026-12-05T17:25:26.741985+00:00",
+      "checked_at": "2026-12-05T11:45:30.928916+00:00",
+      "next_check": "2026-12-05T17:45:30.928916+00:00",
       "events": [
         {
           "episode": "10",
@@ -480,12 +499,14 @@
           "time_known": false,
           "published_on": "2026-12-05",
           "source": "https://toaru-project.com/item/news/index00190000.html",
+          "reason": "当周改播特别节目",
           "summary": "第 10 集官方播出日程变更"
         }
       ]
     },
     "seitokai-nekomoe": {
       "signature": "5870a02bebc9a6bfdee766ca05234eb44e035d8c700a3e190a1067c3ea3f2286",
+      "news_version": 2,
       "sources": [
         "https://nama-anaru.com/news/"
       ],
@@ -495,8 +516,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-05T11:25:26.741985+00:00",
-      "next_check": "2026-12-05T17:25:26.741985+00:00",
+      "checked_at": "2026-12-05T11:45:30.928916+00:00",
+      "next_check": "2026-12-05T17:45:30.928916+00:00",
       "events": [
         {
           "episode": "09",
@@ -505,6 +526,7 @@
           "time_known": true,
           "published_on": "2026-11-25",
           "source": "https://nama-anaru.com/news/?article_id=71767",
+          "reason": "当周改播特别节目",
           "summary": "第 09 集官方播出日程变更"
         }
       ]
