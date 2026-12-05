@@ -159,13 +159,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-05T20:05:25+08:00",
+    "last_check": "2026-12-05T20:10:29+08:00",
     "matched": 92,
     "successful_sources": 5,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-05T20:05:25+08:00",
+    "last_successful_check": "2026-12-05T20:10:29+08:00",
     "last_delivery": "2026-12-05T17:55:45+08:00"
   },
   "primary_episodes": {
@@ -213,29 +213,29 @@
     "kurumi-lvcha": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-05T20:05:25+08:00",
+      "last_check": "2026-12-05T20:10:29+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T20:05:25+08:00"
+      "last_successful_check": "2026-12-05T20:10:29+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-05T20:05:25+08:00",
+      "last_check": "2026-12-05T20:10:29+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T20:05:25+08:00"
+      "last_successful_check": "2026-12-05T20:10:29+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 2,
       "failed_sources": 0,
-      "last_check": "2026-12-05T20:05:25+08:00",
+      "last_check": "2026-12-05T20:10:29+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T20:05:25+08:00"
+      "last_successful_check": "2026-12-05T20:10:29+08:00"
     }
   },
   "season_ambiguous": {},
@@ -446,7 +446,7 @@
   "broadcast_news": {
     "kurumi-lvcha": {
       "signature": "1c39da147c70dbea086254dbc26729dd9c7b2c30cb52c036e87681abadff09f7",
-      "news_version": 2,
+      "news_version": 3,
       "sources": [
         "https://fxkurumi-info.com/"
       ],
@@ -456,13 +456,13 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-05T11:45:30.928916+00:00",
-      "next_check": "2026-12-05T17:45:30.928916+00:00",
+      "checked_at": "2026-12-05T12:10:27.164118+00:00",
+      "next_check": "2026-12-05T18:10:27.164118+00:00",
       "events": []
     },
     "anbu-nekomoe": {
       "signature": "4209fe96c3e598251d2d4537a486eda2789324f61c5808b6a5672e49ed8a29ad",
-      "news_version": 2,
+      "news_version": 3,
       "sources": [
         "https://toaru-project.com/item/"
       ],
@@ -472,8 +472,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-05T11:45:30.928916+00:00",
-      "next_check": "2026-12-05T17:45:30.928916+00:00",
+      "checked_at": "2026-12-05T12:10:27.164118+00:00",
+      "next_check": "2026-12-05T18:10:27.164118+00:00",
       "events": [
         {
           "episode": "10",
@@ -483,13 +483,15 @@
           "published_on": "2026-12-05",
           "source": "https://toaru-project.com/item/news/index00190000.html",
           "reason": "当周改播特别节目",
-          "summary": "第 10 集官方播出日程变更"
+          "summary": "第 10 集官方播出日程变更",
+          "verified_at": "2026-12-05T12:10:27.164118+00:00",
+          "pause_date_jst": "2026-12-11"
         }
       ]
     },
     "seitokai-nekomoe": {
       "signature": "5870a02bebc9a6bfdee766ca05234eb44e035d8c700a3e190a1067c3ea3f2286",
-      "news_version": 2,
+      "news_version": 3,
       "sources": [
         "https://nama-anaru.com/news/"
       ],
@@ -499,8 +501,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-05T11:45:30.928916+00:00",
-      "next_check": "2026-12-05T17:45:30.928916+00:00",
+      "checked_at": "2026-12-05T12:10:27.164118+00:00",
+      "next_check": "2026-12-05T18:10:27.164118+00:00",
       "events": [
         {
           "episode": "09",
@@ -510,7 +512,9 @@
           "published_on": "2026-11-25",
           "source": "https://nama-anaru.com/news/?article_id=71767",
           "reason": "当周改播特别节目",
-          "summary": "第 09 集官方播出日程变更"
+          "summary": "第 09 集官方播出日程变更",
+          "verified_at": "2026-12-05T12:10:27.164118+00:00",
+          "pause_date_jst": "2026-11-28"
         }
       ]
     }
@@ -518,5 +522,19 @@
   "broadcast_notifications": {
     "38e3ffd9424e82723325f68faeeb8d846577b2141c3f52583d6905e303db9563": "2026-12-05T19:45:48+08:00",
     "48a03664a182f37a81a135f575127b273b9fff70b2a91814a5f5a6614f2d659e": "2026-12-05T19:55:29+08:00"
+  },
+  "broadcast_reminders": {
+    "anbu-nekomoe|10": {
+      "first_sent": "2026-12-05T19:55:29+08:00",
+      "last_sent": "2026-12-05T19:55:29+08:00",
+      "event_id": "48a03664a182f37a81a135f575127b273b9fff70b2a91814a5f5a6614f2d659e",
+      "resume_at": "2026-12-18T15:00:00+00:00"
+    },
+    "seitokai-nekomoe|09": {
+      "first_sent": "2026-12-05T19:45:48+08:00",
+      "last_sent": "2026-12-05T19:45:48+08:00",
+      "event_id": "38e3ffd9424e82723325f68faeeb8d846577b2141c3f52583d6905e303db9563",
+      "resume_at": "2026-12-05T15:30:00+00:00"
+    }
   }
 }
