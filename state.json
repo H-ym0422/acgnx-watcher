@@ -157,7 +157,20 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {},
+  "pending_notifications": {
+    "1f1973ba741bccb096e8cfa94db0fe17778e793a5491c3efb32014a9864e03ea": {
+      "rule_id": "anbu-nekomoe",
+      "title": "【播出变更】某暗部的少女共栖｜第10集延期",
+      "body": "原因：12月11日改播「第9集配音演员评论特别篇」。\n\n复播时间：12月18日\n\n追更处理：第10集兜底至少等待至复播后满7天；NEST 实际发布符合条件的资源后，仍正常推送。\n\n官方公告：https://toaru-project.com/item/news/index00190000.html",
+      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"NEST\"], \"include_any\": [\"暗部\"], \"keywords\": [\"暗部\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简体\", \"简\"]}",
+      "manual_notice": {
+        "request": "用户确认简洁模板后要求补发一次",
+        "verified_at": "2026-12-05T12:16:45.402323+00:00",
+        "source": "https://toaru-project.com/item/news/index00190000.html",
+        "event_id": "48a03664a182f37a81a135f575127b273b9fff70b2a91814a5f5a6614f2d659e"
+      }
+    }
+  },
   "health": {
     "last_check": "2026-12-05T20:15:26+08:00",
     "matched": 92,
