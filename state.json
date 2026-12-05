@@ -88,14 +88,14 @@
     "955c7db4a0558ec619fb840280d832f962f21606": {
       "title": "[Nipponsei] Seitokai ni mo Ana wa Aru! OP Single - Kaze no Naka wa Hashirukkya nai! [Sangatsu no Phantasia].zip",
       "group": "Nipponsei",
-      "n": 17,
+      "n": 18,
       "first": "12-05 17:55",
       "last": "12-05 17:55"
     },
     "972e4324102272c33fa584bc8806f0e3ebaf4e42": {
       "title": "[Nipponsei] Seitokai ni mo Ana wa Aru! ED Single - Pi [Nanao Akari].zip",
       "group": "Nipponsei",
-      "n": 17,
+      "n": 18,
       "first": "12-05 17:55",
       "last": "12-05 17:55"
     },
@@ -159,13 +159,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-05T19:15:27+08:00",
+    "last_check": "2026-12-05T19:20:28+08:00",
     "matched": 94,
     "successful_sources": 5,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-05T19:15:27+08:00",
+    "last_successful_check": "2026-12-05T19:20:28+08:00",
     "last_delivery": "2026-12-05T17:55:45+08:00"
   },
   "primary_episodes": {
@@ -258,29 +258,29 @@
     "kurumi-lvcha": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-05T19:15:27+08:00",
+      "last_check": "2026-12-05T19:20:28+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T19:15:27+08:00"
+      "last_successful_check": "2026-12-05T19:20:28+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-05T19:15:27+08:00",
+      "last_check": "2026-12-05T19:20:28+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T19:15:27+08:00"
+      "last_successful_check": "2026-12-05T19:20:28+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 2,
       "failed_sources": 0,
-      "last_check": "2026-12-05T19:15:27+08:00",
+      "last_check": "2026-12-05T19:20:28+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T19:15:27+08:00"
+      "last_successful_check": "2026-12-05T19:20:28+08:00"
     }
   },
   "season_ambiguous": {},
