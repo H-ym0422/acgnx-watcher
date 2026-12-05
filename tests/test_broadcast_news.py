@@ -92,6 +92,8 @@ class NewsTests(unittest.TestCase):
         state = {}
         bn.refresh(cfg, state, AT, client)
         self.assertEqual(state['broadcast_news']['r']['events'][0]['episode'], '09')
+        event = state['broadcast_news']['r']['events'][0]
+        state['broadcast_notifications'] = {bn.event_id('r', event): AT.isoformat()}
         before = len(client.calls)
         bn.refresh(cfg, state, AT + timedelta(hours=5), client)
         self.assertEqual(len(client.calls), before)

@@ -192,6 +192,31 @@ def resume_fields(segment, published_on, at):
     return None
 
 
+def pause_date(text, event, published_on):
+    resume_day = date.fromisoformat(event['resume_date_jst']) if event.get('resume_date_jst') else None
+    if not resume_day:
+        return None
+    dates = list(MONTH_DAY.finditer(text))
+    candidates = []
+    for idx, match in enumerate(dates):
+        year = int(match[1]) if match[1] else published_on.year
+        if not match[1] and int(match[2]) < published_on.month - 6:
+            year += 1
+        try:
+            day = date(year, int(match[2]), int(match[3]))
+        except ValueError:
+            continue
+        if not published_on - timedelta(days=30) <= day < resume_day:
+            continue
+        stop = dates[idx + 1].start() if idx + 1 < len(dates) else len(text)
+        clause = text[match.end():min(stop, match.end() + 240)]
+        transition = text[match.end():match.end() + 100]
+        if (PAUSE.search(clause) or re.search(r'特番|特別番組|特別編|特别节目|特別節目|停播', clause)
+                or re.match(r'[^。]{0,15}から[^。]{0,60}(?:延期|変更)', transition)):
+            candidates.append(day)
+    return min(candidates).isoformat() if candidates else None
+
+
 def parse_notice(body, url, aliases, at=None):
     at = at or now()
     text = Page(body).text
@@ -224,6 +249,9 @@ def parse_notice(body, url, aliases, at=None):
         events.append({'episode': '*', **(timing or {'resume_at': None, 'time_known': False}),
                        'published_on': published_on.isoformat(), 'source': url,
                        'reason': reason_of(text), 'summary': '全剧播出日程变更'})
+    for event in events:
+        event['verified_at'] = at.isoformat()
+        event['pause_date_jst'] = pause_date(text, event, published_on)
     return events
 
 
@@ -345,7 +373,7 @@ def _refresh_rule(rule, previous, client, at, hours):
     whole = by_episode.get('*')
     if whole and whole.get('resume_at'):
         by_episode = {ep: event for ep, event in by_episode.items() if event.get('resume_at') or event['published_on'] > whole['published_on']}
-    return {'signature': signature, 'news_version': 2, 'sources': sources, 'aliases': aliases, 'status': status,
+    return {'signature': signature, 'news_version': 3, 'sources': sources, 'aliases': aliases, 'status': status,
             'errors': errors, 'checked_at': at.isoformat(), 'next_check': (at + timedelta(hours=hours if status == 'ok' else 1)).isoformat(),
             'events': list(by_episode.values())}
 
@@ -356,13 +384,26 @@ def refresh(cfg, state, at=None, client=None):
     if not settings.get('broadcast_news_enabled', False):
         return
     cache = state.setdefault('broadcast_news', {})
+    for rid, entry in cache.items():
+        for event in entry.get('events', []):
+            ident = event_id(rid, event)
+            legacy = state.get('broadcast_notifications', {}).get(ident)
+            if legacy:
+                state.setdefault('broadcast_reminders', {}).setdefault(rid + '|' + event['episode'], {
+                    'first_sent': legacy, 'last_sent': legacy, 'event_id': ident, 'resume_at': event.get('resume_at')})
     rules = [rule for rule in cfg.get('rules', []) if rule.get('enabled', True)]
     def is_due(rule):
         entry = cache.get(rule['id'], {})
-        if entry.get('news_version') != 2:
+        if entry.get('news_version') != 3:
             return True
         if entry.get('signature') != _signature(rule):
             return True
+        if entry.get('status') == 'ok' and any(notice_due(state, rule['id'], e, at) and not verified(e, at)
+                                             for e in entry.get('events', [])):
+            checked = datetime.fromisoformat(entry.get('checked_at') or '1970-01-01T00:00:00+00:00')
+            confirmed = [datetime.fromisoformat(e['verified_at']) for e in entry.get('events', []) if e.get('verified_at')]
+            if not confirmed or checked <= max(confirmed) or checked <= at - timedelta(hours=1):
+                return True
         try:
             return datetime.fromisoformat(entry['next_check']) <= at
         except (KeyError, TypeError, ValueError):
@@ -427,14 +468,62 @@ def event_id(rid, event):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False).encode()).hexdigest()
 
 
+def verified(event, at):
+    try:
+        age = at - datetime.fromisoformat(event['verified_at'])
+        return timedelta() <= age <= timedelta(minutes=5)
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def notice_end(event):
+    resume = event_time(event)
+    if not resume or event.get('time_known'):
+        return resume
+    return datetime.combine(date.fromisoformat(event['resume_date_jst']), clock(), JST)
+
+
+def notice_progress(state, rid, event):
+    key = rid + '|' + event['episode']
+    progress = state.get('broadcast_reminders', {}).get(key)
+    if progress:
+        return progress
+    legacy = state.get('broadcast_notifications', {}).get(event_id(rid, event))
+    return {'first_sent': legacy, 'last_sent': legacy} if legacy else {}
+
+
+def notice_due(state, rid, event, at):
+    end = notice_end(event)
+    if not end or at >= end:
+        return False
+    progress = notice_progress(state, rid, event)
+    if not progress:
+        return True
+    pause = event.get('pause_date_jst')
+    if not pause or (date.fromisoformat(event['resume_date_jst']) - date.fromisoformat(pause)).days <= 7:
+        return False
+    return at >= datetime.fromisoformat(progress['last_sent']) + timedelta(days=7)
+
+
 def notice_allowed(message, state, at=None):
     at = at or now()
-    meta = message['broadcast_notice']
-    if meta['event_id'] in state.get('broadcast_notifications', {}):
+    rid, meta = message['rule_id'], message['broadcast_notice']
+    entry = state.get('broadcast_news', {}).get(rid, {})
+    if entry.get('status') != 'ok':
         return False
-    return any(event_id(message['rule_id'], e) == meta['event_id'] and
-               (not event_time(e) or at < event_time(e))
-               for e in state.get('broadcast_news', {}).get(message['rule_id'], {}).get('events', []))
+    return any(event_id(rid, e) == meta['event_id'] and verified(e, at) and notice_due(state, rid, e, at)
+               and meta.get('expected_last_sent') == notice_progress(state, rid, e).get('last_sent')
+               for e in entry.get('events', []))
+
+
+def record_notice_sent(state, message, sent_at):
+    rid, meta = message['rule_id'], message['broadcast_notice']
+    event = next(e for e in state['broadcast_news'][rid]['events'] if event_id(rid, e) == meta['event_id'])
+    progress = notice_progress(state, rid, event)
+    state.setdefault('broadcast_reminders', {})[rid + '|' + event['episode']] = {
+        'first_sent': progress.get('first_sent') or sent_at, 'last_sent': sent_at,
+        'event_id': meta['event_id'], 'resume_at': event['resume_at']}
+    state.setdefault('broadcast_notifications', {})[meta['event_id']] = sent_at
 
 
 def notice_date(event, at):
@@ -456,7 +545,8 @@ def enqueue_notices(cfg, state, enqueue, at=None):
         rid = rule['id']
         for event in state.get('broadcast_news', {}).get(rid, {}).get('events', []):
             ident = event_id(rid, event)
-            probe = {'rule_id': rid, 'broadcast_notice': {'event_id': ident}}
+            meta = {'event_id': ident, 'expected_last_sent': notice_progress(state, rid, event).get('last_sent')}
+            probe = {'rule_id': rid, 'broadcast_notice': meta}
             if not notice_allowed(probe, state, at):
                 continue
             label = '全剧' if event['episode'] == '*' else f"第{event['episode']}集"
@@ -470,4 +560,4 @@ def enqueue_notices(cfg, state, enqueue, at=None):
                               '处理：暂停受影响集数的兜底，待官方公布复播日程；指定字幕组实际发布仍正常推送。',
                               '官方公告：' + event['source']])
             key = enqueue(state, rid, title, body)
-            state['pending_notifications'][key]['broadcast_notice'] = {'event_id': ident}
+            state['pending_notifications'][key]['broadcast_notice'] = meta

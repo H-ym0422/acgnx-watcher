@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from .parsing import actual_group
+from .broadcast_news import record_notice_sent, notice_allowed
 
 
 def resource_receipt(item, state_key):
@@ -28,6 +29,10 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
     for (key, message) in list(pending.items()):
         if only is not None and key != only:
             continue
+        if message.get('broadcast_notice') and not notice_allowed(message, state):
+            del pending[key]
+            api.save_state(state)
+            continue
         if api.outbox_policy.already_delivered(message, state):
             del pending[key]
             api.save_state(state)
@@ -52,7 +57,7 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
             ok = False
         if ok:
             if message.get('broadcast_notice'):
-                state.setdefault('broadcast_notifications', {})[message['broadcast_notice']['event_id']] = api.health.now()
+                record_notice_sent(state, message, api.health.now())
             delivery = message.get('delivery') or message.get('summary_delivery')
             if delivery:
                 if 'variant' not in delivery and message.get('source'):
