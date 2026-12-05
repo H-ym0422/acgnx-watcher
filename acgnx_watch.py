@@ -125,6 +125,8 @@ DEFAULT_CONFIG = {
         "retry": 2,
         "proxy": "",
         "poll_jitter_seconds": 20,
+        "broadcast_news_enabled": True,
+        "broadcast_news_check_hours": 6,
         "watch_global_feed": True,
         # 只要繁体字幕（繁日內嵌、繁體 这种）的版本直接不推。
         # 「简繁日内封」这种同时含简体的不受影响。

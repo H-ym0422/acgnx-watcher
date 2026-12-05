@@ -18,11 +18,11 @@ def validate_config(cfg):
     ranges = {'interval_minutes': (1, 1440), 'request_timeout': (1, 300), 'retry': (1, 10),
               'push_min_interval_seconds': (0, 3600), 'poll_jitter_seconds': (0, 3600),
               'failure_alert_after': (1, 100), 'max_pushes_per_cycle': (1, 12),
-              'send_budget_seconds': (120, 240)}
+              'send_budget_seconds': (120, 240), 'broadcast_news_check_hours': (1, 72)}
     for field, (lo, hi) in ranges.items():
         if field in settings and (type(settings[field]) is not int or not lo <= settings[field] <= hi):
             raise ConfigError(f'settings.{field}: 必须是 {lo}..{hi} 的整数')
-    for field in ['watch_global_feed', 'skip_traditional_only']:
+    for field in ['watch_global_feed', 'skip_traditional_only', 'broadcast_news_enabled']:
         if field in settings and type(settings[field]) is not bool:
             raise ConfigError(f'settings.{field}: 必须是布尔值')
     for field in ['proxy', 'title_prefix', 'webhook_url', 'pushplus_token', 'serverchan_sendkey',
@@ -47,12 +47,15 @@ def validate_config(cfg):
         for field in ['name', 'note']:
             if field in rule and not isinstance(rule[field], str):
                 raise ConfigError(f'{prefix}.{field}: 必须是字符串')
-        for field in ['keywords', 'include_any', 'exclude_any', 'group', 'variant_prefer']:
+        for field in ['keywords', 'include_any', 'exclude_any', 'group', 'variant_prefer', 'broadcast_sources', 'broadcast_aliases']:
             value = rule.get(field, [])
             if not isinstance(value, list) or any(not isinstance(x, str) or not x.strip() for x in value):
                 raise ConfigError(f'{prefix}.{field}: 必须是非空字符串组成的数组')
             if field == 'group' and any('|' in x for x in value):
                 raise ConfigError(f'{prefix}.group: 组名不能包含 |')
+        from .broadcast_news import safe_url
+        if any(not safe_url(url) for url in rule.get('broadcast_sources', [])):
+            raise ConfigError(f'{prefix}.broadcast_sources: 必须是公开 HTTPS 地址')
         for field in ['season', 'from_episode', 'season_start_episode']:
             value = rule.get(field, 0)
             if type(value) is not int or not 0 <= value <= 9999:

@@ -6,12 +6,16 @@ NON_VIDEO = re.compile(r'漫画|漫畫|コミック|\bmanga\b|\bcomic\b|小[说�
 BOOK_TAG = re.compile(r'[\[【(（]\s*(?:漫画|漫畫|コミック|manga|comic|小[说説說]|novel|ebook)\s*[\]】)）]|电子书|電子書|\.(?:epub|cbz|cbr|pdf)\b', re.I)
 BOOK_VOLUME = re.compile(r'第?\s*\d+(?:\s*[-~～]\s*\d+)?\s*[巻卷]|\bvol(?:ume)?\.?\s*\d+', re.I)
 VIDEO = re.compile(r'1080|720|2160|\b(?:WEB|WebRip|BD|BDRip|BluRay|HEVC|AVC|x26[45]|MP4|MKV)\b', re.I)
+MUSIC_CATEGORY = re.compile(r'音[乐樂]|音[频頻]|音声|音聲|\b(?:music|audio|soundtrack|ost|album|single)\b', re.I)
+MUSIC_RELEASE = re.compile(r'\b(?:OP|ED)\d*\s*(?:Single|Album|Theme|Soundtrack)\b|\b(?:original\s+)?sound\s*track\b|\b(?:character|insert)\s*song\b|サウンドトラック|キャラクターソング|主[题題]曲', re.I)
+AUDIO_FILE = re.compile(r'\.(?:mp3|flac|wav|m4a|ogg|ape|cue)(?:\b|$)', re.I)
 DUAL = re.compile(r'[\[【]\s*(\d{1,3})\s*[(（]\s*(\d{1,4})\s*[)）]')
 
 
 def is_animation(item):
     title = item.get('title', '')
-    if RE_NOT_EPISODE.search(title) or NON_VIDEO.search(item.get('category', '')) or BOOK_TAG.search(title):
+    if (RE_NOT_EPISODE.search(title) or NON_VIDEO.search(item.get('category', '')) or BOOK_TAG.search(title)
+            or MUSIC_CATEGORY.search(item.get('category', '')) or MUSIC_RELEASE.search(title) or AUDIO_FILE.search(title)):
         return False
     return not (BOOK_VOLUME.search(title) and not VIDEO.search(title))
 
@@ -22,6 +26,10 @@ def numbers(episode):
         return None
     lo, hi = int(match[1]), int(match[2] or match[1])
     return set(range(lo, hi + 1)) if lo <= hi and hi - lo <= 1000 else None
+
+
+def fallback_eligible(item):
+    return is_animation(item) and numbers(item.get('episode') or '') is not None
 
 
 def covers(existing, target):

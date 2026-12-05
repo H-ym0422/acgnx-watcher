@@ -19,7 +19,9 @@
     "skip_traditional_only": true,
     "feishu_app_id": "",
     "feishu_app_secret": "",
-    "feishu_chat_id": ""
+    "feishu_chat_id": "",
+    "broadcast_news_enabled": true,
+    "broadcast_news_check_hours": 6
   },
   "rules": [
     {
@@ -45,7 +47,13 @@
         "简"
       ],
       "note": "",
-      "fallback_any_group": true
+      "fallback_any_group": true,
+      "broadcast_sources": [
+        "https://fxkurumi-info.com/"
+      ],
+      "broadcast_aliases": [
+        "FX戦士くるみちゃん"
+      ]
     },
     {
       "id": "anbu-nekomoe",
@@ -68,7 +76,13 @@
         "简"
       ],
       "note": "",
-      "fallback_any_group": true
+      "fallback_any_group": true,
+      "broadcast_sources": [
+        "https://toaru-project.com/item/"
+      ],
+      "broadcast_aliases": [
+        "とある暗部の少女共棲"
+      ]
     },
     {
       "id": "seitokai-nekomoe",
@@ -95,7 +109,13 @@
         "简"
       ],
       "note": "",
-      "fallback_any_group": true
+      "fallback_any_group": true,
+      "broadcast_sources": [
+        "https://nama-anaru.com/news/"
+      ],
+      "broadcast_aliases": [
+        "生徒会にも穴はある"
+      ]
     }
   ]
 }

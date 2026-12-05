@@ -73,3 +73,9 @@ python check_workflows.py --require-bash
 追番记录 Issue 是整理时的入口，不替代 config.json 或自动生成的《我的番剧》。修改追番列表的固定说明需同时更新 `watcher_core/watchlist.py`，否则下次生成会覆盖手工文案。飞书应用发送支持不等于已实现撤回；当前没有自动撤回与界面自动化实现。
 
 定时器回归测试运行 `node --test cloudflare-cron/scheduler-health.test.mjs`，CI 使用 Node.js 24。测试模拟 GitHub、飞书与 KV，覆盖单次失败、连续失败、近期运行复核、恢复、通知重试和密钥不落盘；不发送真实通知。当前生产 GH_TOKEN 使用经典式个人访问令牌，类型由运行时诊断确认。
+
+## 播出资讯与资源去重
+
+watcher_core/broadcast_news.py 使用标准库读取官网和 Bangumi，缓存按规则保存。支持公开 HTML 新闻和 newslist.json 适配；不执行外部脚本。客户端设有来源校验、响应大小和联网总时限，错误不阻断正常资源检查。
+
+fallback_wait.py 与 outbox_policy.py 共用复播时间下界，普通检查、加番回溯和失败消息重试执行同一等待规则。release_identity.py 集中识别音乐等非动画资源。outbox.py 的送达收据保留 btih_history，发送前按规则隔离去重。tests/test_broadcast_news.py 覆盖真实标题、时区、旧缓存、官网发现、查询失败、停播范围及重复发送；测试不发送真实通知。

@@ -1,7 +1,9 @@
 """A persisted, per-episode grace period for releases from other groups."""
 from datetime import datetime, timedelta, timezone
 import json
-from .release_identity import is_animation, primary_covers, covers
+from .release_identity import is_animation, fallback_eligible, primary_covers, covers
+
+from .broadcast_news import fallback_not_before
 
 WAIT_DAYS = 7
 
@@ -49,12 +51,19 @@ def apply_wait(items, state, rules, at=None):
     for key, entry in list(waiting.items()):
         rule = active.get(key.split('|', 1)[0])
         rid, ep = key.split('|', 1)
-        if not rule or entry['signature'] != signature(rule) or primary_covers(state, rid, ep) or not is_animation(entry['candidate']):
+        if not is_animation(entry['candidate']):
+            candidate = entry['candidate']
+            btih = str(candidate.get('btih') or '').lower()
+            for delivery_key, receipt in state.get('deliveries', {}).items():
+                parts = delivery_key.split('|', 2)
+                if len(parts) >= 2 and parts[0] == rid and str(receipt.get('btih') or parts[1]).lower() == btih and btih:
+                    receipt['excluded_non_animation'] = True
+        if not rule or entry['signature'] != signature(rule) or primary_covers(state, rid, ep) or not fallback_eligible(entry['candidate']):
             del waiting[key]
 
     result = [i for i in items if not i.get('_fallback') and is_animation(i)]
     for item in items:
-        if not item.get('_fallback') or item['_rid'] not in active or not is_animation(item):
+        if not item.get('_fallback') or item['_rid'] not in active or not fallback_eligible(item):
             continue
         key = f"{item['_rid']}|{item.get('episode') or item['btih']}"
         if primary_covers(state, item['_rid'], item.get('episode') or item['btih']):
@@ -68,7 +77,15 @@ def apply_wait(items, state, rules, at=None):
     # Cached candidates survive even if they have fallen out of the RSS window.
     for key, entry in waiting.items():
         rule = active[key.split('|', 1)[0]]
-        entry['ready'] = at >= datetime.fromisoformat(entry['first_seen']) + timedelta(days=WAIT_DAYS)
+        deadline = datetime.fromisoformat(entry['first_seen']) + timedelta(days=WAIT_DAYS)
+        broadcast_floor = fallback_not_before(state, rule['id'], key.split('|', 1)[1])
+        if broadcast_floor:
+            deadline = max(deadline, broadcast_floor)
+            entry['broadcast_not_before'] = broadcast_floor.isoformat()
+        else:
+            entry.pop('broadcast_not_before', None)
+        entry['ready_at'] = deadline.isoformat()
+        entry['ready'] = at >= deadline
         ambiguous = state.get('season_ambiguous', {}).get(key.split('|', 1)[0], [])
         if entry['ready'] and not covers(ambiguous, key.split('|', 1)[1]):
             item = thaw(entry['candidate'], rule)

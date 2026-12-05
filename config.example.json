@@ -22,7 +22,9 @@
     "feishu_chat_id": "",
     "failure_alert_after": 3,
     "max_pushes_per_cycle": 12,
-    "send_budget_seconds": 240
+    "send_budget_seconds": 240,
+    "broadcast_news_enabled": true,
+    "broadcast_news_check_hours": 6
   },
   "rules": [
     {
@@ -47,7 +49,9 @@
       "from_episode": 0,
       "fallback_any_group": true,
       "note": "",
-      "season_start_episode": 0
+      "season_start_episode": 0,
+      "broadcast_sources": [],
+      "broadcast_aliases": []
     }
   ]
 }
