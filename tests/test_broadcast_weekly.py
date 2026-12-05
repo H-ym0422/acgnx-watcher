@@ -138,6 +138,15 @@ class WeeklyBroadcastTests(unittest.TestCase):
         self.assertEqual(self.send(AT + timedelta(minutes=6)), 0)
         self.assertFalse(self.state['pending_notifications'])
 
+    def test_retry_without_explicit_rule_list_still_checks_freshness_and_resume(self):
+        self.queue(AT)
+        later = AT + timedelta(minutes=6)
+        with patch.object(bn, 'now', return_value=later), patch.object(aw, 'save_state'), \
+             patch.object(aw, 'send_notification', return_value=(True, '')) as send:
+            aw.deliver_pending(self.state, self.cfg['settings'])
+        send.assert_not_called()
+        self.assertFalse(self.state['pending_notifications'])
+
     def test_weekly_due_forces_fresh_official_check_before_six_hour_cache_expires(self):
         self.deliver(AT)
         due = AT + timedelta(days=7)

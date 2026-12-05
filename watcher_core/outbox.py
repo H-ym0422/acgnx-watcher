@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from .parsing import actual_group
-from .broadcast_news import record_notice_sent
+from .broadcast_news import record_notice_sent, notice_allowed
 
 
 def resource_receipt(item, state_key):
@@ -28,6 +28,10 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
     sent = attempts = 0
     for (key, message) in list(pending.items()):
         if only is not None and key != only:
+            continue
+        if message.get('broadcast_notice') and not notice_allowed(message, state):
+            del pending[key]
+            api.save_state(state)
             continue
         if api.outbox_policy.already_delivered(message, state):
             del pending[key]
