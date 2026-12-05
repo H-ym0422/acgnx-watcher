@@ -158,6 +158,23 @@ class UndatedPauseTests(unittest.TestCase):
         event = bn.parse_notice(text, SOURCE, ['生徒会にも穴はある'], AT)[0]
         self.assertEqual(event['reason'], '官方未公布具体原因')
 
+    def test_unclassified_official_reason_is_kept_verbatim_instead_of_claimed_missing(self):
+        text = '生徒会にも穴はある 2026.12.05 第9話は機材の故障により放送延期となります。'
+        event = bn.parse_notice(text, SOURCE, ['生徒会にも穴はある'], AT)[0]
+        self.assertIn('機材の故障により', event['reason'])
+        self.assertTrue(event['reason'].startswith('官方说明（原文）'))
+
+    def test_old_cache_upgrade_failure_waits_one_hour_before_another_request(self):
+        state = schedule_state()
+        state['broadcast_news']['r']['signature'] = bn._signature(rule())
+        del state['broadcast_news']['r']['events'][0]['reason']
+        client = FakeClient({rule()['broadcast_sources'][0]: OSError('offline')})
+        cfg = BroadcastNoticeTests().cfg()
+        bn.refresh(cfg, state, AT, client)
+        bn.refresh(cfg, state, AT + timedelta(minutes=5), client)
+        self.assertEqual(len(client.calls), 1)
+        self.assertEqual(state['broadcast_news']['r']['status'], 'unavailable')
+
     def test_new_resume_announcement_replaces_undated_pause(self):
         state = self.state()
         previous = state['broadcast_news']['r']

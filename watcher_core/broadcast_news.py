@@ -35,10 +35,14 @@ def reason_of(text):
         (r'地震|台風|災害|灾害', '灾害影响'),
         (r'スポーツ|体育赛事|體育賽事|スポーツ中継', '体育赛事转播安排'),
         (r'編成.{0,8}(?:都合|変更)|节目编排|節目編排', '节目编排调整'),
+        (r'体調不良|健康上|身体原因|身體原因|因病', '相关人员健康原因'),
     ]
     for pattern, label in reasons:
         if re.search(pattern, text):
             return label
+    explanation = re.search(r'[^。！？!?]{0,80}(?:に伴い|のため|により|由于|由於|因为|因為)[^。！？!?]{0,100}', text)
+    if explanation:
+        return '官方说明（原文）：' + explanation[0].strip()
     return '官方未公布具体原因'
 
 
@@ -341,7 +345,7 @@ def _refresh_rule(rule, previous, client, at, hours):
     whole = by_episode.get('*')
     if whole and whole.get('resume_at'):
         by_episode = {ep: event for ep, event in by_episode.items() if event.get('resume_at') or event['published_on'] > whole['published_on']}
-    return {'signature': signature, 'sources': sources, 'aliases': aliases, 'status': status,
+    return {'signature': signature, 'news_version': 2, 'sources': sources, 'aliases': aliases, 'status': status,
             'errors': errors, 'checked_at': at.isoformat(), 'next_check': (at + timedelta(hours=hours if status == 'ok' else 1)).isoformat(),
             'events': list(by_episode.values())}
 
@@ -355,7 +359,7 @@ def refresh(cfg, state, at=None, client=None):
     rules = [rule for rule in cfg.get('rules', []) if rule.get('enabled', True)]
     def is_due(rule):
         entry = cache.get(rule['id'], {})
-        if any('reason' not in event for event in entry.get('events', [])):
+        if entry.get('news_version') != 2:
             return True
         if entry.get('signature') != _signature(rule):
             return True
