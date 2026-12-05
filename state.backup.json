@@ -157,38 +157,7 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {
-    "4bf4664000d59a7c656025f629473615ed7637661c82b18a7422fc1fae028ada": {
-      "rule_id": "seitokai-nekomoe",
-      "title": "【新番速递】学生会有洞（Nipponsei）",
-      "body": "字幕形式：未标注，请查看发布说明\n集数：暂未识别，请查看发布标题\n大小：39.2MB\n发布：2026-11-28 17:28\n推送：2026-12-05 17:55（北京时间）\n\n兜底资源：已等满 7 天，仍未检测到「喵萌奶茶屋、nekomoekissaten」的对应版本；不代表指定组停更。\n\n发布标题：[Nipponsei] Seitokai ni mo Ana wa Aru! ED Single - Pi [Nanao Akari].zip\n详情：https://share.acgnx.se/show-972e4324102272c33fa584bc8806f0e3ebaf4e42.html\n磁力：\nmagnet:?xt=urn:btih:972e4324102272c33fa584bc8806f0e3ebaf4e42",
-      "source": {
-        "title": "[Nipponsei] Seitokai ni mo Ana wa Aru! ED Single - Pi [Nanao Akari].zip",
-        "author": "xSxSxSxSx",
-        "category": "音樂",
-        "episode": "",
-        "btih": "972e4324102272c33fa584bc8806f0e3ebaf4e42",
-        "magnet": "magnet:?xt=urn:btih:972e4324102272c33fa584bc8806f0e3ebaf4e42",
-        "link": "https://share.acgnx.se/show-972e4324102272c33fa584bc8806f0e3ebaf4e42.html",
-        "size": "39.2MB",
-        "_tier": 999,
-        "_rev": 1,
-        "_seen": "999:1",
-        "_variant": "",
-        "_rid": "seitokai-nekomoe",
-        "_fallback": true,
-        "pub_dt": "2026-11-28T17:28:00+08:00"
-      },
-      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\", \"nekomoekissaten\"], \"include_any\": [\"学生会有洞\", \"也有洞\", \"seitokainimoana\"], \"keywords\": [\"Seitokai\", \"学生会\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简体\", \"简\"]}",
-      "delivery": {
-        "state_key": "seitokai-nekomoe|972e4324102272c33fa584bc8806f0e3ebaf4e42|Nipponsei",
-        "group": "Nipponsei",
-        "fallback": true,
-        "episode_known": false,
-        "variant": ""
-      }
-    }
-  },
+  "pending_notifications": {},
   "health": {
     "last_check": "2026-12-05T17:55:27+08:00",
     "matched": 94,
@@ -197,7 +166,7 @@
     "failures": 0,
     "status": "ok",
     "last_successful_check": "2026-12-05T17:55:27+08:00",
-    "last_delivery": "2026-12-05T17:55:31+08:00"
+    "last_delivery": "2026-12-05T17:55:45+08:00"
   },
   "primary_episodes": {
     "kurumi-lvcha|01": true,
@@ -495,6 +464,13 @@
       "episode_known": false,
       "variant": "",
       "time": "2026-12-05T17:55:31+08:00"
+    },
+    "seitokai-nekomoe|972e4324102272c33fa584bc8806f0e3ebaf4e42|Nipponsei": {
+      "group": "Nipponsei",
+      "fallback": true,
+      "episode_known": false,
+      "variant": "",
+      "time": "2026-12-05T17:55:45+08:00"
     }
   },
   "rule_group_selections": {
