@@ -26,9 +26,19 @@ class BroadcastNoticeTests(unittest.TestCase):
         state = schedule_state()
         self.queue(state)
         msg = next(iter(state['pending_notifications'].values()))
-        self.assertEqual(msg['title'], '【播出变更】学生会也有洞 · 第09集')
-        for text in ['当周改播特别节目', '复播：12月5日\n', SOURCE, '复播后满7天']:
+        self.assertEqual(msg['title'], '【播出变更】学生会也有洞｜第9集延期')
+        for text in ['当周改播特别节目', '复播时间：12月5日\n', SOURCE, '复播后满7天']:
             self.assertIn(text, msg['body'])
+        body = '''<article>とある暗部の少女共棲 2026.12.05
+        12月11日の放送は第9話 オーディオコメンタリー付き特別編をお届けします。
+        第10話は12月18日より放送。</article>'''
+        special = bn.parse_notice(body, SOURCE, ['とある暗部の少女共棲'], AT)[0]
+        title, content = bn.notice_content(dict(rule(), name='某暗部的少女共栖', group=['NEST']), special, AT)
+        self.assertEqual(title, '【播出变更】某暗部的少女共栖｜第10集延期')
+        self.assertEqual(content, '原因：12月11日改播「第9集配音演员评论特别篇」。\n\n'
+                         '复播时间：12月18日\n\n'
+                         '追更处理：第10集兜底至少等待至复播后满7天；NEST 实际发布符合条件的资源后，仍正常推送。\n\n'
+                         '官方公告：' + SOURCE)
         event = state['broadcast_news']['r']['events'][0]
         event.update(resume_at='2026-12-18T15:00:00+00:00', resume_date_jst='2026-12-18', time_known=False)
         self.assertEqual(bn.notice_date(event, AT), '12月18日')

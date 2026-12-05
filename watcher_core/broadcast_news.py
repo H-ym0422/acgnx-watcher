@@ -252,6 +252,9 @@ def parse_notice(body, url, aliases, at=None):
     for event in events:
         event['verified_at'] = at.isoformat()
         event['pause_date_jst'] = pause_date(text, event, published_on)
+        commentary = re.search(r'第\s*([0-9一二三四五六七八九十百零〇]+)\s*[話话集][^。]{0,60}(?:オーディオコメンタリー|配音演员评论)', text)
+        if commentary and event['pause_date_jst']:
+            event['replacement_episode'] = episode_number(commentary[1])
     return events
 
 
@@ -535,6 +538,22 @@ def notice_date(event, at):
     return (f'{day.year}年' if day.year != at.astimezone(tz).year else '') + f'{day.month}月{day.day}日'
 
 
+def notice_content(rule, event, at):
+    label = '全剧' if event['episode'] == '*' else f"第{int(event['episode'])}集"
+    reason = event.get('reason') or '官方未公布具体原因'
+    if event.get('replacement_episode') and event.get('pause_date_jst'):
+        day = date.fromisoformat(event['pause_date_jst'])
+        year = f'{day.year}年' if day.year != at.astimezone(timezone(timedelta(hours=8))).year else ''
+        reason = f"{year}{day.month}月{day.day}日改播「第{event['replacement_episode']}集配音演员评论特别篇」"
+    groups = ' / '.join(g for g in rule.get('group', []) if not g.endswith('*'))
+    release = f'{groups} 实际发布符合条件的资源后，仍正常推送。' if groups else '符合订阅条件的资源实际发布后，仍正常推送。'
+    title = f'【播出变更】{display_name(rule)}｜{label}延期'
+    body = '\n\n'.join(['原因：' + reason.rstrip('。') + '。', '复播时间：' + notice_date(event, at),
+                          f'追更处理：{label}兜底至少等待至复播后满7天；' + release,
+                          '官方公告：' + event['source']])
+    return title, body
+
+
 def enqueue_notices(cfg, state, enqueue, at=None):
     at = at or now()
     if not cfg.get('settings', {}).get('broadcast_news_enabled', False):
@@ -549,15 +568,6 @@ def enqueue_notices(cfg, state, enqueue, at=None):
             probe = {'rule_id': rid, 'broadcast_notice': meta}
             if not notice_allowed(probe, state, at):
                 continue
-            label = '全剧' if event['episode'] == '*' else f"第{event['episode']}集"
-            resume = event_time(event)
-            when = notice_date(event, at)
-            title = f'【播出变更】{display_name(rule)} · {label}'
-            body = '\n'.join([f'受影响：{label}', '状态：播出延期／暂停',
-                              '原因：' + (event.get('reason') or '官方未公布具体原因'),
-                              '复播：' + when,
-                              '处理：受影响集数的兜底至少等到复播后满7天；指定字幕组实际发布仍正常推送。' if resume else
-                              '处理：暂停受影响集数的兜底，待官方公布复播日程；指定字幕组实际发布仍正常推送。',
-                              '官方公告：' + event['source']])
+            title, body = notice_content(rule, event, at)
             key = enqueue(state, rid, title, body)
             state['pending_notifications'][key]['broadcast_notice'] = meta
