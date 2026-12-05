@@ -157,16 +157,7 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {
-    "df0cdbedf6219aed22c3608de4a43487bb9b508d4ea92044726bd23b7da62a5f": {
-      "rule_id": "seitokai-nekomoe",
-      "title": "【播出变更】学生会有洞 · 第09集",
-      "body": "受影响：第09集\n状态：播出延期／暂停\n原因：当周改播特别节目\n复播：2026-12-05 23:30（北京时间）\n处理：受影响集数的兜底至少等到复播后满7天；指定字幕组实际发布仍正常推送。\n官方公告：https://nama-anaru.com/news/?article_id=71767",
-      "broadcast_notice": {
-        "event_id": "38e3ffd9424e82723325f68faeeb8d846577b2141c3f52583d6905e303db9563"
-      }
-    }
-  },
+  "pending_notifications": {},
   "health": {
     "last_check": "2026-12-05T19:45:32+08:00",
     "matched": 92,
@@ -525,6 +516,7 @@
     }
   },
   "broadcast_notifications": {
-    "48a03664a182f37a81a135f575127b273b9fff70b2a91814a5f5a6614f2d659e": "2026-12-05T19:45:34+08:00"
+    "48a03664a182f37a81a135f575127b273b9fff70b2a91814a5f5a6614f2d659e": "2026-12-05T19:45:34+08:00",
+    "38e3ffd9424e82723325f68faeeb8d846577b2141c3f52583d6905e303db9563": "2026-12-05T19:45:48+08:00"
   }
 }
