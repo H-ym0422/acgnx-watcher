@@ -22,13 +22,21 @@ class BroadcastNoticeTests(unittest.TestCase):
             aw.deliver_pending(state, self.cfg()['settings'], rules=rules if rules is not None else [rule()])
         return send
 
-    def test_notice_contains_episode_reason_beijing_time_and_official_source(self):
+    def test_notice_contains_episode_reason_compact_date_and_official_source(self):
         state = schedule_state()
         self.queue(state)
         msg = next(iter(state['pending_notifications'].values()))
         self.assertEqual(msg['title'], '【播出变更】学生会也有洞 · 第09集')
-        for text in ['当周改播特别节目', '2026-12-05 23:30（北京时间）', SOURCE, '复播后满7天']:
+        for text in ['当周改播特别节目', '复播：12月5日\n', SOURCE, '复播后满7天']:
             self.assertIn(text, msg['body'])
+        event = state['broadcast_news']['r']['events'][0]
+        event.update(resume_at='2026-12-18T15:00:00+00:00', resume_date_jst='2026-12-18', time_known=False)
+        self.assertEqual(bn.notice_date(event, AT), '12月18日')
+        event.update(resume_at='2027-01-02T15:00:00+00:00', resume_date_jst='2027-01-02')
+        self.assertEqual(bn.notice_date(event, AT), '2027年1月2日')
+        event.update(resume_at='2026-12-31T16:30:00+00:00', time_known=True)
+        self.assertEqual(bn.notice_date(event, AT), '2027年1月1日')
+        self.assertEqual(bn.notice_date(event, AT.replace(year=2027, month=1, day=1)), '1月1日')
 
     def test_success_is_not_sent_again_on_later_cycles_or_source_url_change(self):
         state = schedule_state()
