@@ -437,6 +437,15 @@ def notice_allowed(message, state, at=None):
                for e in state.get('broadcast_news', {}).get(message['rule_id'], {}).get('events', []))
 
 
+def notice_date(event, at):
+    resume = event_time(event)
+    if not resume:
+        return '官方尚未公布'
+    tz = timezone(timedelta(hours=8))
+    day = resume.astimezone(tz).date() if event.get('time_known') else date.fromisoformat(event['resume_date_jst'])
+    return (f'{day.year}年' if day.year != at.astimezone(tz).year else '') + f'{day.month}月{day.day}日'
+
+
 def enqueue_notices(cfg, state, enqueue, at=None):
     at = at or now()
     if not cfg.get('settings', {}).get('broadcast_news_enabled', False):
@@ -452,8 +461,7 @@ def enqueue_notices(cfg, state, enqueue, at=None):
                 continue
             label = '全剧' if event['episode'] == '*' else f"第{event['episode']}集"
             resume = event_time(event)
-            when = (resume.astimezone(timezone(timedelta(hours=8))).strftime('%Y-%m-%d %H:%M') + '（北京时间）'
-                    if event.get('time_known') else event.get('resume_date_jst', '') + '（日本日期，时刻未公布）') if resume else '官方尚未公布'
+            when = notice_date(event, at)
             title = f'【播出变更】{display_name(rule)} · {label}'
             body = '\n'.join([f'受影响：{label}', '状态：播出延期／暂停',
                               '原因：' + (event.get('reason') or '官方未公布具体原因'),
