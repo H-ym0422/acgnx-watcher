@@ -8,7 +8,7 @@ BOOK_VOLUME = re.compile(r'第?\s*\d+(?:\s*[-~～]\s*\d+)?\s*[巻卷]|\bvol(?:um
 VIDEO = re.compile(r'1080|720|2160|\b(?:WEB|WebRip|BD|BDRip|BluRay|HEVC|AVC|x26[45]|MP4|MKV)\b', re.I)
 MUSIC_CATEGORY = re.compile(r'音[乐樂]|音[频頻]|音声|音聲|\b(?:music|audio|soundtrack|ost|album|single)\b', re.I)
 MUSIC_RELEASE = re.compile(r'\b(?:OP|ED)\d*\s*(?:Single|Album|Theme|Soundtrack)\b|\b(?:original\s+)?sound\s*track\b|\b(?:character|insert)\s*song\b|サウンドトラック|キャラクターソング|主[题題]曲', re.I)
-AUDIO_FILE = re.compile(r'\.(?:mp3|flac|wav|m4a|ogg|ape|cue)(?:\b|$)', re.I)
+AUDIO_FILE = re.compile(r'\.(?:mp3|flac|wav|m4a|ogg|ape|cue)\s*[\]】)]?\s*$', re.I)
 DUAL = re.compile(r'[\[【]\s*(\d{1,3})\s*[(（]\s*(\d{1,4})\s*[)）]')
 
 

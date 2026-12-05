@@ -199,6 +199,7 @@ class ResourceSafetyTests(unittest.TestCase):
         self.assertFalse(release_identity.is_animation({'title': '节目名称', 'category': '音樂'}))
         self.assertFalse(release_identity.is_animation({'title': '节目名称.flac'}))
         self.assertTrue(release_identity.is_animation({'title': '[字幕组] 孤独摇滚 - 01 [1080p AAC].mkv', 'category': '動畫'}))
+        self.assertTrue(release_identity.is_animation({'title': '[字幕组] 孤独摇滚 - 01.1080p.BluRay.FLAC.x264.mkv', 'category': '動畫'}))
 
     def test_unknown_episode_is_not_automatically_used_as_a_fallback(self):
         state = {'episodes': {}}
