@@ -159,13 +159,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-05T19:20:28+08:00",
-    "matched": 94,
+    "last_check": "2026-12-05T19:25:28+08:00",
+    "matched": 92,
     "successful_sources": 5,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-05T19:20:28+08:00",
+    "last_successful_check": "2026-12-05T19:25:28+08:00",
     "last_delivery": "2026-12-05T17:55:45+08:00"
   },
   "primary_episodes": {
@@ -208,79 +208,34 @@
     "kurumi-lvcha|10": true,
     "anbu-nekomoe|09": true
   },
-  "fallback_waiting": {
-    "seitokai-nekomoe|955c7db4a0558ec619fb840280d832f962f21606": {
-      "first_seen": "2026-11-28T09:50:30.604998+00:00",
-      "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\", \"nekomoekissaten\"], \"include_any\": [\"学生会有洞\", \"也有洞\", \"seitokainimoana\"], \"keywords\": [\"Seitokai\", \"学生会\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简体\", \"简\"]}",
-      "candidate": {
-        "title": "[Nipponsei] Seitokai ni mo Ana wa Aru! OP Single - Kaze no Naka wa Hashirukkya nai! [Sangatsu no Phantasia].zip",
-        "author": "xSxSxSxSx",
-        "category": "音樂",
-        "episode": "",
-        "btih": "955c7db4a0558ec619fb840280d832f962f21606",
-        "magnet": "magnet:?xt=urn:btih:955c7db4a0558ec619fb840280d832f962f21606",
-        "link": "https://share.acgnx.se/show-955c7db4a0558ec619fb840280d832f962f21606.html",
-        "size": "30.3MB",
-        "_tier": 999,
-        "_rev": 1,
-        "_seen": "999:1",
-        "_variant": "",
-        "_rid": "seitokai-nekomoe",
-        "_fallback": true,
-        "pub_dt": "2026-11-28T17:28:00+08:00"
-      },
-      "ready": true
-    },
-    "seitokai-nekomoe|972e4324102272c33fa584bc8806f0e3ebaf4e42": {
-      "first_seen": "2026-11-28T09:50:30.604998+00:00",
-      "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\", \"nekomoekissaten\"], \"include_any\": [\"学生会有洞\", \"也有洞\", \"seitokainimoana\"], \"keywords\": [\"Seitokai\", \"学生会\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简体\", \"简\"]}",
-      "candidate": {
-        "title": "[Nipponsei] Seitokai ni mo Ana wa Aru! ED Single - Pi [Nanao Akari].zip",
-        "author": "xSxSxSxSx",
-        "category": "音樂",
-        "episode": "",
-        "btih": "972e4324102272c33fa584bc8806f0e3ebaf4e42",
-        "magnet": "magnet:?xt=urn:btih:972e4324102272c33fa584bc8806f0e3ebaf4e42",
-        "link": "https://share.acgnx.se/show-972e4324102272c33fa584bc8806f0e3ebaf4e42.html",
-        "size": "39.2MB",
-        "_tier": 999,
-        "_rev": 1,
-        "_seen": "999:1",
-        "_variant": "",
-        "_rid": "seitokai-nekomoe",
-        "_fallback": true,
-        "pub_dt": "2026-11-28T17:28:00+08:00"
-      },
-      "ready": true
-    }
-  },
+  "fallback_waiting": {},
   "rule_health": {
     "kurumi-lvcha": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-05T19:20:28+08:00",
+      "last_check": "2026-12-05T19:25:28+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T19:20:28+08:00"
+      "last_successful_check": "2026-12-05T19:25:28+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-05T19:20:28+08:00",
+      "last_check": "2026-12-05T19:25:28+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T19:20:28+08:00"
+      "last_successful_check": "2026-12-05T19:25:28+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 2,
       "failed_sources": 0,
-      "last_check": "2026-12-05T19:20:28+08:00",
+      "last_check": "2026-12-05T19:25:28+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-05T19:20:28+08:00"
+      "last_successful_check": "2026-12-05T19:25:28+08:00"
     }
   },
   "season_ambiguous": {},
@@ -463,14 +418,16 @@
       "fallback": true,
       "episode_known": false,
       "variant": "",
-      "time": "2026-12-05T17:55:31+08:00"
+      "time": "2026-12-05T17:55:31+08:00",
+      "excluded_non_animation": true
     },
     "seitokai-nekomoe|972e4324102272c33fa584bc8806f0e3ebaf4e42|Nipponsei": {
       "group": "Nipponsei",
       "fallback": true,
       "episode_known": false,
       "variant": "",
-      "time": "2026-12-05T17:55:45+08:00"
+      "time": "2026-12-05T17:55:45+08:00",
+      "excluded_non_animation": true
     }
   },
   "rule_group_selections": {
@@ -485,5 +442,72 @@
       "nekomoekissaten",
       "喵萌奶茶屋"
     ]
+  },
+  "broadcast_news": {
+    "kurumi-lvcha": {
+      "signature": "1c39da147c70dbea086254dbc26729dd9c7b2c30cb52c036e87681abadff09f7",
+      "sources": [
+        "https://fxkurumi-info.com/"
+      ],
+      "aliases": [
+        "FX战士久留美",
+        "FX戦士くるみちゃん"
+      ],
+      "status": "ok",
+      "errors": [],
+      "checked_at": "2026-12-05T11:25:26.741985+00:00",
+      "next_check": "2026-12-05T17:25:26.741985+00:00",
+      "events": []
+    },
+    "anbu-nekomoe": {
+      "signature": "4209fe96c3e598251d2d4537a486eda2789324f61c5808b6a5672e49ed8a29ad",
+      "sources": [
+        "https://toaru-project.com/item/"
+      ],
+      "aliases": [
+        "某暗部的少女共栖",
+        "とある暗部の少女共棲"
+      ],
+      "status": "ok",
+      "errors": [],
+      "checked_at": "2026-12-05T11:25:26.741985+00:00",
+      "next_check": "2026-12-05T17:25:26.741985+00:00",
+      "events": [
+        {
+          "episode": "10",
+          "resume_at": "2026-12-18T15:00:00+00:00",
+          "resume_date_jst": "2026-12-18",
+          "time_known": false,
+          "published_on": "2026-12-05",
+          "source": "https://toaru-project.com/item/news/index00190000.html",
+          "summary": "第 10 集官方播出日程变更"
+        }
+      ]
+    },
+    "seitokai-nekomoe": {
+      "signature": "5870a02bebc9a6bfdee766ca05234eb44e035d8c700a3e190a1067c3ea3f2286",
+      "sources": [
+        "https://nama-anaru.com/news/"
+      ],
+      "aliases": [
+        "学生会有洞",
+        "生徒会にも穴はある"
+      ],
+      "status": "ok",
+      "errors": [],
+      "checked_at": "2026-12-05T11:25:26.741985+00:00",
+      "next_check": "2026-12-05T17:25:26.741985+00:00",
+      "events": [
+        {
+          "episode": "09",
+          "resume_at": "2026-12-05T15:30:00+00:00",
+          "resume_date_jst": "2026-12-05",
+          "time_known": true,
+          "published_on": "2026-11-25",
+          "source": "https://nama-anaru.com/news/?article_id=71767",
+          "summary": "第 09 集官方播出日程变更"
+        }
+      ]
+    }
   }
 }
