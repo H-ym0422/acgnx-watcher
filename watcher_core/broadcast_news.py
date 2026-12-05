@@ -15,7 +15,7 @@ import urllib.request
 
 from .parsing import norm, extract_season
 from .release_identity import numbers
-from .rules import base_name, normalized
+from .rules import base_name, normalized, display_name
 
 JST = timezone(timedelta(hours=9))
 UTC = timezone.utc
@@ -24,6 +24,35 @@ EPISODE = re.compile(r'第\s*([0-9一二三四五六七八九十百零〇]+)\s*[
 MONTH_DAY = re.compile(r'(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日')
 FULL_DATE = re.compile(r'\b(20\d{2})[./-](\d{1,2})[./-](\d{1,2})\b')
 BROADCAST = re.compile(r'放送|配信|播出|播映|复播|復播', re.I)
+PAUSE = re.compile(r'放送.{0,40}(?:休止|延期|中止|見合)|(?:休止|延期|中止).{0,40}放送|停播|暂停播出|暫停播出|播出.{0,8}(?:延期|推迟)|放送休止', re.I)
+
+
+def reason_of(text):
+    reasons = [
+        (r'制作.{0,12}(?:都合|遅延|遅れ|事情|原因|进度|進度)', '制作安排或进度调整'),
+        (r'品質|クオリティ|质量|品質向上', '制作质量调整'),
+        (r'特別番組|特番|特别节目|特別節目|オーディオコメンタリー', '当周改播特别节目'),
+        (r'地震|台風|災害|灾害', '灾害影响'),
+        (r'スポーツ|体育赛事|體育賽事|スポーツ中継', '体育赛事转播安排'),
+        (r'編成.{0,8}(?:都合|変更)|节目编排|節目編排', '节目编排调整'),
+        (r'体調不良|健康上|身体原因|身體原因|因病', '相关人员健康原因'),
+    ]
+    for pattern, label in reasons:
+        if re.search(pattern, text):
+            return label
+    explanation = re.search(r'[^。！？!?]{0,80}(?:に伴い|のため|により|由于|由於|因为|因為)[^。！？!?]{0,100}', text)
+    if explanation:
+        return '官方说明（原文）：' + explanation[0].strip()
+    return '官方未公布具体原因'
+
+
+def event_time(event):
+    return datetime.fromisoformat(event['resume_at']) if event.get('resume_at') else None
+
+
+def relevant(event, at):
+    resume = event_time(event)
+    return at - timedelta(days=30) <= resume <= at + timedelta(days=120) if resume else True
 
 
 def now():
@@ -133,10 +162,40 @@ def episode_number(value):
     return result + current
 
 
+def resume_fields(segment, published_on, at):
+    for day in MONTH_DAY.finditer(segment):
+        tail = segment[day.end():day.end() + 75]
+        if not BROADCAST.search(tail):
+            continue
+        if PAUSE.search(tail) and not re.search(r'より放送|から放送|复播|復播|放送再開', tail):
+            continue
+        year = int(day[1]) if day[1] else published_on.year
+        month, dom = int(day[2]), int(day[3])
+        if not day[1] and month < published_on.month - 6:
+            year += 1
+        timing = re.match(r'[\s(（)）月火水木金土日祝曜]*?(\d{1,2})(?:時|:|：)\s*(\d{1,2})?(?:分)?', tail)
+        try:
+            announced_day = date(year, month, dom)
+            resume = datetime.combine(announced_day, clock(), JST)
+            if timing:
+                hour, minute = int(timing[1]), int(timing[2] or 0)
+                if hour > 47 or minute > 59:
+                    continue
+                resume += timedelta(hours=hour, minutes=minute)
+            else:
+                resume += timedelta(days=1)
+        except ValueError:
+            continue
+        if not at - timedelta(days=30) <= resume <= at + timedelta(days=120):
+            continue
+        return {'resume_at': resume.astimezone(UTC).isoformat(), 'resume_date_jst': announced_day.isoformat(), 'time_known': bool(timing)}
+    return None
+
+
 def parse_notice(body, url, aliases, at=None):
     at = at or now()
     text = Page(body).text
-    if not CHANGE.search(text) or not any(norm(alias) in norm(text) for alias in aliases if alias):
+    if not (CHANGE.search(text) or PAUSE.search(text) or re.search(r'放送再開|恢复播出|恢復播出|复播|復播', text)) or not any(norm(alias) in norm(text) for alias in aliases if alias):
         return []
     published = FULL_DATE.search(text)
     try:
@@ -147,37 +206,24 @@ def parse_notice(body, url, aliases, at=None):
     events = []
     for idx, match in enumerate(matches):
         segment = text[match.end():min(matches[idx + 1].start() if idx + 1 < len(matches) else len(text), match.end() + 240)]
-        for day in MONTH_DAY.finditer(segment):
-            tail = segment[day.end():day.end() + 75]
-            if not BROADCAST.search(tail):
-                continue
-            year = int(day[1]) if day[1] else published_on.year
-            month, dom = int(day[2]), int(day[3])
-            if not day[1] and month < published_on.month - 6:
-                year += 1
-            timing = re.match(r'[\s(（)）月火水木金土日祝曜]*?(\d{1,2})(?:時|:|：)\s*(\d{1,2})?(?:分)?', tail)
-            try:
-                announced_day = date(year, month, dom)
-                resume = datetime.combine(announced_day, clock(), JST)
-                if timing:
-                    hour, minute = int(timing[1]), int(timing[2] or 0)
-                    if hour > 47 or minute > 59:
-                        continue
-                    resume += timedelta(hours=hour, minutes=minute)
-                else:
-                    resume += timedelta(days=1)
-            except ValueError:
-                continue
-            if not at - timedelta(days=30) <= resume <= at + timedelta(days=120):
-                continue
+        timing = resume_fields(segment, published_on, at)
+        if timing:
             ep = episode_number(match[1] or match[2])
-            if not 1 <= ep <= 9999:
-                continue
-            events.append({'episode': f'{ep:02d}', 'resume_at': resume.astimezone(UTC).isoformat(),
-                           'resume_date_jst': announced_day.isoformat(), 'time_known': bool(timing),
-                           'published_on': published_on.isoformat(), 'source': url,
-                           'summary': f'第 {ep:02d} 集官方播出日程变更'})
-            break
+            if 1 <= ep <= 9999:
+                events.append({'episode': f'{ep:02d}', **timing, 'published_on': published_on.isoformat(),
+                               'source': url, 'reason': reason_of(text), 'summary': f'第 {ep:02d} 集官方播出日程变更'})
+        if not any(e['episode'] == f'{episode_number(match[1] or match[2]):02d}' for e in events):
+            if (PAUSE.search(segment) or (len(matches) == 1 and PAUSE.search(text))) and abs((published_on - at.astimezone(JST).date()).days) <= 30:
+                ep = episode_number(match[1] or match[2])
+                if 1 <= ep <= 9999:
+                    events.append({'episode': f'{ep:02d}', 'resume_at': None, 'time_known': False,
+                                   'published_on': published_on.isoformat(), 'source': url,
+                                   'reason': reason_of(text), 'summary': f'第 {ep:02d} 集延期，复播日期未公布'})
+    if not matches and (PAUSE.search(text) or re.search(r'放送再開|恢复播出|恢復播出|复播|復播', text)) and abs((published_on - at.astimezone(JST).date()).days) <= 30:
+        timing = resume_fields(text, published_on, at) if re.search(r'放送再開|恢复播出|恢復播出|复播|復播', text) else None
+        events.append({'episode': '*', **(timing or {'resume_at': None, 'time_known': False}),
+                       'published_on': published_on.isoformat(), 'source': url,
+                       'reason': reason_of(text), 'summary': '全剧播出日程变更'})
     return events
 
 
@@ -213,16 +259,29 @@ def discover(rule, client):
     return list(dict.fromkeys(sources))[:2], list(dict.fromkeys(alias for alias in aliases if alias))
 
 
-def source_news(source, aliases, client, at=None):
+def source_news(source, aliases, client, at=None, follow_index=True):
     body = client.fetch(source)
-    events, candidates = [], []
+    events, candidates, failures = [], [], 0
     parsed = Page(body)
     if re.search(r'article_id=|[?&]id=|/index\d+[.]html|/details/', source) or re.search(r'news[_-]detail[^>]*content|newsArticle__cont', body):
         events.extend(parse_notice(body, source, aliases, at))
     for href, title in parsed.links:
         target = urllib.parse.urljoin(source, href)
-        if CHANGE.search(title) and safe_url(target) and urllib.parse.urlsplit(target).netloc == urllib.parse.urlsplit(source).netloc:
+        if (CHANGE.search(title) or PAUSE.search(title) or re.search(r'放送再開|恢复播出|恢復播出|复播|復播', title)) and safe_url(target) and urllib.parse.urlsplit(target).netloc == urllib.parse.urlsplit(source).netloc:
             candidates.append((target, None))
+    if not candidates and not events and follow_index:
+        indexes = list(dict.fromkeys(urllib.parse.urljoin(source, href) for href, title in parsed.links
+                                    if re.fullmatch(r'\s*(?:news|ニュース|お知らせ|新闻|新聞|资讯|資訊)\s*', title, re.I)
+                                    and safe_url(urllib.parse.urljoin(source, href))
+                                    and urllib.parse.urlsplit(urllib.parse.urljoin(source, href)).netloc == urllib.parse.urlsplit(source).netloc
+                                    and urllib.parse.urljoin(source, href) != source))
+        for index in indexes[:2]:
+            try:
+                found, missed = source_news(index, aliases, client, at, follow_index=False)
+                events.extend(found)
+                failures += missed
+            except Exception:
+                failures += 1
     if any('news.module' in script for script in parsed.scripts) or source.endswith('newslist.json'):
         feed_url = source if source.endswith('newslist.json') else urllib.parse.urljoin(source, '/news/newslist.json')
         rows = json.loads(body if source == feed_url else client.fetch(feed_url))
@@ -236,7 +295,6 @@ def source_news(source, aliases, client, at=None):
                 heading = ' '.join(aliases) + ' ' + row['title'] + ' ' + '.'.join(str(row.get(k, '')) for k in ('date_y', 'date_m', 'date_d'))
                 candidates.append((detail, heading))
     visited = set()
-    failures = 0
     for url, heading in candidates[:4]:
         if url in visited:
             continue
@@ -277,14 +335,17 @@ def _refresh_rule(rule, previous, client, at, hours):
         status = 'ok' if successes and not failures else 'partial' if successes else 'unavailable' if sources else 'needs_source'
     except Exception:
         events, status, errors = [], 'unavailable', [{'type': 'discovery_unavailable'}]
-    retained = [event for event in old.get('events', [])
-                if at - timedelta(days=30) <= datetime.fromisoformat(event['resume_at']) <= at + timedelta(days=120)]
+    retained = [event for event in old.get('events', []) if relevant(event, at)]
     by_episode = {}
     for event in [*retained, *events]:
         current = by_episode.get(event['episode'])
-        if current is None or (event['published_on'], event['resume_at']) >= (current['published_on'], current['resume_at']):
+        rank = lambda e: (e['published_on'], bool(e.get('resume_at')), e.get('resume_at') or '')
+        if current is None or rank(event) >= rank(current):
             by_episode[event['episode']] = event
-    return {'signature': signature, 'sources': sources, 'aliases': aliases, 'status': status,
+    whole = by_episode.get('*')
+    if whole and whole.get('resume_at'):
+        by_episode = {ep: event for ep, event in by_episode.items() if event.get('resume_at') or event['published_on'] > whole['published_on']}
+    return {'signature': signature, 'news_version': 2, 'sources': sources, 'aliases': aliases, 'status': status,
             'errors': errors, 'checked_at': at.isoformat(), 'next_check': (at + timedelta(hours=hours if status == 'ok' else 1)).isoformat(),
             'events': list(by_episode.values())}
 
@@ -298,6 +359,8 @@ def refresh(cfg, state, at=None, client=None):
     rules = [rule for rule in cfg.get('rules', []) if rule.get('enabled', True)]
     def is_due(rule):
         entry = cache.get(rule['id'], {})
+        if entry.get('news_version') != 2:
+            return True
         if entry.get('signature') != _signature(rule):
             return True
         try:
@@ -325,7 +388,7 @@ def resume_floor(state, rid, episode):
     if not wanted:
         return None
     dates = [datetime.fromisoformat(event['resume_at']) for event in state.get('broadcast_news', {}).get(rid, {}).get('events', [])
-             if wanted.intersection(numbers(event['episode']) or ())]
+             if event.get('resume_at') and (event['episode'] == '*' or wanted.intersection(numbers(event['episode']) or ()))]
     return max(dates) if dates else None
 
 
@@ -335,6 +398,10 @@ def fallback_not_before(state, rid, episode):
 
 
 def blocked(state, rid, episode, at=None):
+    if numbers(episode) and any(not event.get('resume_at') and (event['episode'] == '*' or
+            (numbers(episode) or set()).intersection(numbers(event['episode']) or ()))
+            for event in state.get('broadcast_news', {}).get(rid, {}).get('events', [])):
+        return True
     floor = fallback_not_before(state, rid, episode)
     return floor is not None and (at or now()) < floor
 
@@ -342,10 +409,57 @@ def blocked(state, rid, episode, at=None):
 def note(state, rid, at=None):
     at = at or now()
     entries = state.get('broadcast_news', {}).get(rid, {})
-    active = [e for e in entries.get('events', []) if at < datetime.fromisoformat(e['resume_at']) + timedelta(days=7)]
+    active = [e for e in entries.get('events', []) if not event_time(e) or at < event_time(e) + timedelta(days=7)]
     if not active:
         return '播出资讯待核实' if entries.get('status') in ('needs_source', 'unavailable') else ''
-    event = min(active, key=lambda e: e['resume_at'])
-    resume = datetime.fromisoformat(event['resume_at'])
+    event = min(active, key=lambda e: e.get('resume_at') or '')
+    if not event_time(event):
+        label = '全剧' if event['episode'] == '*' else f"第{event['episode']}集"
+        return f"[{label}延期，复播日期未公布]({event['source']})，暂停受影响集数兜底"
+    resume = event_time(event)
     label = resume.astimezone(timezone(timedelta(hours=8))).strftime('%m-%d %H:%M') if event.get('time_known') else event['resume_date_jst'] + '（日本日期）'
-    return f"[第{event['episode']}集延期至 {label}]({event['source']})，兜底从复播后等待7天"
+    episode = '全剧' if event['episode'] == '*' else f"第{event['episode']}集"
+    return f"[{episode}延期至 {label}]({event['source']})，兜底从复播后等待7天"
+
+
+def event_id(rid, event):
+    value = [rid, event['episode'], event.get('resume_at'), event.get('reason') or '官方未公布具体原因']
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False).encode()).hexdigest()
+
+
+def notice_allowed(message, state, at=None):
+    at = at or now()
+    meta = message['broadcast_notice']
+    if meta['event_id'] in state.get('broadcast_notifications', {}):
+        return False
+    return any(event_id(message['rule_id'], e) == meta['event_id'] and
+               (not event_time(e) or at < event_time(e))
+               for e in state.get('broadcast_news', {}).get(message['rule_id'], {}).get('events', []))
+
+
+def enqueue_notices(cfg, state, enqueue, at=None):
+    at = at or now()
+    if not cfg.get('settings', {}).get('broadcast_news_enabled', False):
+        return
+    for rule in cfg.get('rules', []):
+        if not rule.get('enabled', True):
+            continue
+        rid = rule['id']
+        for event in state.get('broadcast_news', {}).get(rid, {}).get('events', []):
+            ident = event_id(rid, event)
+            probe = {'rule_id': rid, 'broadcast_notice': {'event_id': ident}}
+            if not notice_allowed(probe, state, at):
+                continue
+            label = '全剧' if event['episode'] == '*' else f"第{event['episode']}集"
+            resume = event_time(event)
+            when = (resume.astimezone(timezone(timedelta(hours=8))).strftime('%Y-%m-%d %H:%M') + '（北京时间）'
+                    if event.get('time_known') else event.get('resume_date_jst', '') + '（日本日期，时刻未公布）') if resume else '官方尚未公布'
+            title = f'【播出变更】{display_name(rule)} · {label}'
+            body = '\n'.join([f'受影响：{label}', '状态：播出延期／暂停',
+                              '原因：' + (event.get('reason') or '官方未公布具体原因'),
+                              '复播：' + when,
+                              '处理：受影响集数的兜底至少等到复播后满7天；指定字幕组实际发布仍正常推送。' if resume else
+                              '处理：暂停受影响集数的兜底，待官方公布复播日程；指定字幕组实际发布仍正常推送。',
+                              '官方公告：' + event['source']])
+            key = enqueue(state, rid, title, body)
+            state['pending_notifications'][key]['broadcast_notice'] = {'event_id': ident}

@@ -172,6 +172,27 @@ EP_RANGE_BARE = re.compile(
 EP_TOTAL_IN_PAREN = re.compile(r"[\[【]\s*(\d{1,3})\s*[\(（]\s*\d{1,4}\s*[\)）]")
 EP_COMPLETE = re.compile(r"全\s*(\d{1,3})\s*[话話集]")
 RE_BATCH_HINT = re.compile(r"合集|全集|完結|完结|\bBatch\b|\bFin\b", re.I)
+RE_SPECIAL = re.compile(r'(?<![A-Za-z])(?:OVA|OAV|OAD)(?![A-Za-z])', re.I)
+
+
+def special_episode(title):
+    match = RE_SPECIAL.search(title)
+    if not match:
+        return ''
+    batch = EP_PATTERNS[1].search(title)
+    if batch and batch.start() < match.start() < batch.end():
+        return ''
+    kind = match[0].upper().replace('OAV', 'OVA')
+    tail = title[match.end():]
+    number = re.match(r'\s*[-_# .]?\s*(\d{1,3})(?:v\d+)?(?![\dA-Za-z])(?:\s*[-~～]\s*(\d{1,3})(?!\d))?', tail, re.I)
+    if not number:
+        number = EP_PATTERNS[1].search(tail) or EP_PATTERNS[0].search(tail)
+    if not number:
+        number = EP_PATTERNS[4].search(tail) or EP_PATTERNS[5].search(tail)
+    if number:
+        end = number[2] if number.re.groups > 1 else None
+        return kind + f'{int(number[1]):02d}' + (f'-{int(end):02d}' if end else '')
+    return kind
 
 
 def extract_episode(title: str) -> str:
@@ -179,6 +200,9 @@ def extract_episode(title: str) -> str:
 
     单集返回 '02'，合集/整季打包返回 '01-12' 这样的范围。
     合集必须跟单集区分开 —— 否则第 12 集出了合集，会被当成"第 12 集已推过"而漏掉。"""
+    special = special_episode(title)
+    if special:
+        return special
     m = EP_PATTERNS[1].search(title)          # [01-12] / [01-12合集]
     if m:
         return f"{int(m.group(1)):02d}-{int(m.group(2)):02d}"

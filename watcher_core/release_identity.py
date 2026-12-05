@@ -1,6 +1,6 @@
 """Conservative media classification and evidence-based episode identities."""
 import re
-from .parsing import norm, extract_episode, extract_season, RE_NOT_EPISODE
+from .parsing import norm, extract_episode, extract_season, RE_NOT_EPISODE, special_episode
 
 NON_VIDEO = re.compile(r'漫画|漫畫|コミック|\bmanga\b|\bcomic\b|小[说説說]|\bnovel\b|电子书|電子書|\bebook\b|\.(?:epub|cbz|cbr|pdf)\b', re.I)
 BOOK_TAG = re.compile(r'[\[【(（]\s*(?:漫画|漫畫|コミック|manga|comic|小[说説說]|novel|ebook)\s*[\]】)）]|电子书|電子書|\.(?:epub|cbz|cbr|pdf)\b', re.I)
@@ -29,10 +29,16 @@ def numbers(episode):
 
 
 def fallback_eligible(item):
-    return is_animation(item) and numbers(item.get('episode') or '') is not None
+    ep = item.get('episode') or ''
+    return is_animation(item) and (numbers(ep) is not None or bool(re.fullmatch(r'(?:OVA|OAD)(?:\d{2,3}(?:-\d{2,3})?)?', ep)))
 
 
 def covers(existing, target):
+    special = re.fullmatch(r'(OVA|OAD)(\d{2,3}(?:-\d{2,3})?)?', str(target))
+    if special:
+        if not special[2]:
+            return target in existing
+        return covers([str(ep)[3:] for ep in existing if str(ep).startswith(special[1])], special[2])
     wanted = numbers(target)
     if wanted is None:
         return target in existing
@@ -55,7 +61,7 @@ def evidence_map(items, rule):
         terms = rule.get('include_any') or rule.get('keywords') or []
         if terms and not any(norm(term) in norm(title) for term in terms):
             continue
-        if not is_animation(item):
+        if not is_animation(item) or special_episode(title):
             continue
         if rule.get('season') and extract_season(title) != rule['season']:
             continue
@@ -69,6 +75,9 @@ def evidence_map(items, rule):
 
 
 def canonical_episode(item, rule, mapping):
+    special = special_episode(item.get('title', ''))
+    if special:
+        return special
     ep = item.get('episode') or extract_episode(item.get('title', ''))
     if DUAL.search(item.get('title', '')):
         return ep
@@ -89,8 +98,8 @@ def season_evidence(item, rule, mapping):
         return explicit
     # The stored episode may already be canonical; title retains the source number.
     ep = extract_episode(item.get('title', '')) or item.get('episode') or ''
-    if ep in mapping or (rule.get('season_start_episode') and ep.isdigit()
-                         and int(ep) >= rule['season_start_episode']):
+    if not special_episode(item.get('title', '')) and (ep in mapping or (rule.get('season_start_episode') and ep.isdigit()
+                         and int(ep) >= rule['season_start_episode'])):
         return rule.get('season')
     return None
 

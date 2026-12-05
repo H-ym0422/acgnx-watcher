@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 import json
 from .release_identity import is_animation, fallback_eligible, primary_covers, covers
 
-from .broadcast_news import fallback_not_before
+from .broadcast_news import fallback_not_before, blocked
 
 WAIT_DAYS = 7
 
@@ -85,7 +85,7 @@ def apply_wait(items, state, rules, at=None):
         else:
             entry.pop('broadcast_not_before', None)
         entry['ready_at'] = deadline.isoformat()
-        entry['ready'] = at >= deadline
+        entry['ready'] = at >= deadline and not blocked(state, rule['id'], key.split('|', 1)[1], at)
         ambiguous = state.get('season_ambiguous', {}).get(key.split('|', 1)[0], [])
         if entry['ready'] and not covers(ambiguous, key.split('|', 1)[1]):
             item = thaw(entry['candidate'], rule)
