@@ -135,9 +135,7 @@ class UndatedPauseTests(unittest.TestCase):
         self.assertIsNone(event['resume_at'])
         self.assertEqual(event['reason'], '制作安排或进度调整')
         bn.enqueue_notices(BroadcastNoticeTests().cfg(), state, aw.enqueue_notification, AT)
-        msg = next(iter(state['pending_notifications'].values()))
-        self.assertIn('复播：官方尚未公布', msg['body'])
-        self.assertIn('制作安排或进度调整', msg['body'])
+        self.assertFalse(state.get('pending_notifications'))
         self.assertIn('复播日期未公布', bn.note(state, 'r', AT))
 
     def test_undated_pause_holds_only_affected_tv_episode_and_allows_primary(self):
