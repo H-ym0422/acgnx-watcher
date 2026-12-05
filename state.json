@@ -141,38 +141,7 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {
-    "fd70e5b9f83077e7d2818bef6687d0eeb73442ed53e6a778cf7d02448b8acda0": {
-      "rule_id": "anbu-nekomoe",
-      "title": "【新番速递】某暗部的少女共栖 第09集（NEST）",
-      "body": "字幕形式：简繁日内封\n集数：第 09 集\n大小：842.5MB\n发布：2026-12-05 10:02\n推送：2026-12-05 10:30（北京时间）\n\n发布标题：[NEST] 某暗部的少女共栖 / とある暗部の少女共棲 / A Certain Dark Item - 09 [CR WEB-DL 1080p AVC AAC][简繁日内封]\n详情：https://share.acgnx.se/show-c7d8c9db97af8e2c0c7f24f64dae645dd93c61a0.html\n磁力：\nmagnet:?xt=urn:btih:c7d8c9db97af8e2c0c7f24f64dae645dd93c61a0",
-      "source": {
-        "title": "[NEST] 某暗部的少女共栖 / とある暗部の少女共棲 / A Certain Dark Item - 09 [CR WEB-DL 1080p AVC AAC][简繁日内封]",
-        "author": "華盟RIP鏡像",
-        "category": "動畫",
-        "episode": "09",
-        "btih": "c7d8c9db97af8e2c0c7f24f64dae645dd93c61a0",
-        "magnet": "magnet:?xt=urn:btih:c7d8c9db97af8e2c0c7f24f64dae645dd93c61a0",
-        "link": "https://share.acgnx.se/show-c7d8c9db97af8e2c0c7f24f64dae645dd93c61a0.html",
-        "size": "842.5MB",
-        "_tier": 1,
-        "_rev": 1,
-        "_seen": "1:1",
-        "_variant": "简繁日内封",
-        "_rid": "anbu-nekomoe",
-        "_fallback": false,
-        "pub_dt": "2026-12-05T10:02:24+08:00"
-      },
-      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"NEST\"], \"include_any\": [\"暗部\"], \"keywords\": [\"暗部\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简体\", \"简\"]}",
-      "delivery": {
-        "state_key": "anbu-nekomoe|09|NEST",
-        "group": "NEST",
-        "fallback": false,
-        "episode_known": true,
-        "variant": "简繁日内封"
-      }
-    }
-  },
+  "pending_notifications": {},
   "health": {
     "last_check": "2026-12-05T10:30:28+08:00",
     "matched": 95,
@@ -181,7 +150,7 @@
     "failures": 0,
     "status": "ok",
     "last_successful_check": "2026-12-05T10:30:28+08:00",
-    "last_delivery": "2026-12-04T16:10:48+08:00"
+    "last_delivery": "2026-12-05T10:30:33+08:00"
   },
   "primary_episodes": {
     "kurumi-lvcha|01": true,
@@ -465,6 +434,13 @@
       "episode_known": true,
       "variant": "简日内嵌",
       "time": "2026-12-04T16:10:48+08:00"
+    },
+    "anbu-nekomoe|09|NEST": {
+      "group": "NEST",
+      "fallback": false,
+      "episode_known": true,
+      "variant": "简繁日内封",
+      "time": "2026-12-05T10:30:33+08:00"
     }
   },
   "rule_group_selections": {
