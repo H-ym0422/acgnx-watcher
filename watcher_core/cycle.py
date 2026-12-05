@@ -20,6 +20,7 @@ def run_cycle(cfg: dict, state: dict, dry_run: bool=False, *, api) -> int:
     matched = api.collect(probe)
     if not dry_run:
         broadcast_news.refresh(cfg, state)
+        broadcast_news.enqueue_notices(cfg, state, api.enqueue_notification)
         for title, body in api.health.update_alerts(state, matched, rules, settings.get('failure_alert_after', 3)):
             api.enqueue_notification(state, '__health__', '【运行提醒】' + title, body)
         if not getattr(matched, 'available', True):

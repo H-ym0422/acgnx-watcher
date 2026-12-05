@@ -25,6 +25,7 @@ python check_workflows.py --require-bash
 | watcher_core/network.py | HTTP 与镜像探测 |
 | watcher_core/parsing.py | RSS、集数、字幕、季号、组名解析 |
 | watcher_core/matching.py | 规则匹配、普通兜底抑制 |
+| watcher_core/broadcast_news.py | 官网资讯发现、公告缓存、延期保护和播出变更通知 |
 | watcher_core/fallback_wait.py | 逐集 7 天等待、候选保存与指定组优先取消 |
 | watcher_core/notifications.py | 飞书等渠道与响应判断 |
 | watcher_core/configuration.py | 字段验证与原子配置写入 |
@@ -79,3 +80,5 @@ python check_workflows.py --require-bash
 watcher_core/broadcast_news.py 使用标准库读取官网和 Bangumi，缓存按规则保存。支持公开 HTML 新闻和 newslist.json 适配；不执行外部脚本。客户端设有来源校验、响应大小和联网总时限，错误不阻断正常资源检查。
 
 fallback_wait.py 与 outbox_policy.py 共用复播时间下界，普通检查、加番回溯和失败消息重试执行同一等待规则。release_identity.py 集中识别音乐等非动画资源。outbox.py 的送达收据保留 btih_history，发送前按规则隔离去重。tests/test_broadcast_news.py 覆盖真实标题、时区、旧缓存、官网发现、查询失败、停播范围及重复发送；测试不发送真实通知。
+
+播出变更回归覆盖新增订阅发现官网及新闻页、未定复播、官方原因、北京时间转换、通知重试与持久去重、日程变化取消旧消息、RSS 故障时发送资讯提醒；特别篇覆盖 OVA／OAV／OAD 身份及与 TV 集号隔离。

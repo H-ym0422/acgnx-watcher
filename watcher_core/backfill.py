@@ -25,6 +25,7 @@ def inspect_and_seed(rule: dict, from_ep: int=0, backfill_mode: str | None=None,
     policy_rules = [r for r in cfg.get('rules', []) if r['id'] != rule['id']] + [rule]
     sync_group_selections(st, policy_rules)
     broadcast_news.refresh(cfg, st)
+    broadcast_news.enqueue_notices(cfg, st, api.aw.enqueue_notification)
     api.aw.release_identity.reconcile_state(st, [rule], matched)
     st['season_ambiguous'] = getattr(matched, 'ambiguous', {})
     matched = api.aw.suppress_fallbacks(matched, st)

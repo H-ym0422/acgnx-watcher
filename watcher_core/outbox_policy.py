@@ -3,7 +3,7 @@ from .release_identity import is_animation, fallback_eligible, numbers, primary_
 from .fallback_wait import signature
 from .release_identity import season_evidence
 from .matching import match_rule, fallback_match
-from .broadcast_news import blocked
+from .broadcast_news import blocked, notice_allowed
 
 
 def deferred(message, state):
@@ -17,6 +17,8 @@ def deferred(message, state):
 def allowed(message, rule, state):
     if not rule or not rule.get('enabled', True):
         return False
+    if message.get('broadcast_notice'):
+        return notice_allowed(message, state)
     source = message.get('source')
     if source and (not is_animation(source) or ((message.get('delivery') or {}).get('fallback') and not fallback_eligible(source))):
         return False
@@ -39,7 +41,7 @@ def allowed(message, rule, state):
         covered = numbers(ep)
         if covered and max(covered) < effective_floor(rule, state.get('episode_maps', {}).get(rule['id'], {})):
             return False
-        if delivery.get('fallback') and numbers(ep) is None:
+        if delivery.get('fallback') and not fallback_eligible(dict(source or {}, episode=ep)):
             return False
         if delivery.get('fallback') and (not rule.get('fallback_any_group', True)
                                          or primary_covers(state, rule['id'], ep)):

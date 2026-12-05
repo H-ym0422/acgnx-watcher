@@ -13,7 +13,8 @@ def build_push_content(item: dict, rule: dict, prefix: str, update: str='', *, a
     if update:
         prefix = '【资源更新】'
     tag = f'（{update}）' if update else ''
-    episode = f' 第{ep}集' if ep and ep != '合集' else (' 合集' if ep else '')
+    special = ep.startswith(('OVA', 'OAD'))
+    episode = ' ' + ep if special else f' 第{ep}集' if ep and ep != '合集' else (' 合集' if ep else '')
     title = ' '.join(f'{prefix}{tag}{name}{episode}（{src}）'.split())[:120]
     lines = []
     want_list = [g for g in rule.get('group') or [] if not g.endswith('*')]
@@ -25,6 +26,8 @@ def build_push_content(item: dict, rule: dict, prefix: str, update: str='', *, a
         lines.append(f'版本：v{rev}')
     if not ep:
         lines.append('集数：合集（标题有合集标记，未识别范围）' if api.RE_BATCH_HINT.search(item['title']) else '集数：暂未识别，请查看发布标题')
+    elif special:
+        lines.append(f'集数：{ep}（动画特别篇）')
     elif '-' in ep:
         lines.append(f'集数：第 {ep} 集（合集/整季）')
     elif ep == '合集':

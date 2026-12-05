@@ -51,6 +51,8 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
             api.log.exception('Queued notification failed; retained for next cycle')
             ok = False
         if ok:
+            if message.get('broadcast_notice'):
+                state.setdefault('broadcast_notifications', {})[message['broadcast_notice']['event_id']] = api.health.now()
             delivery = message.get('delivery') or message.get('summary_delivery')
             if delivery:
                 if 'variant' not in delivery and message.get('source'):
