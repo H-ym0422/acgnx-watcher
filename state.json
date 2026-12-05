@@ -157,7 +157,16 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {},
+  "pending_notifications": {
+    "0061d5738ac168cf79afe1010b7fb9d96bdecc64fb63d0306456ba4ddf3c197b": {
+      "rule_id": "anbu-nekomoe",
+      "title": "【播出变更】某暗部的少女共栖｜第10集延期",
+      "body": "播出调整：12月11日改播「第9集配音演员评论特别篇」，第10集调整至12月18日播出。\n\n原因：官方特别节目安排。\n复播时间：12月18日\n\n追更处理：第10集兜底至少等待至复播后满7天；NEST 实际发布符合条件的资源后，仍正常推送。\n\n官方公告：https://toaru-project.com/item/news/index00190000.html",
+      "broadcast_notice": {
+        "event_id": "48a03664a182f37a81a135f575127b273b9fff70b2a91814a5f5a6614f2d659e"
+      }
+    }
+  },
   "health": {
     "last_check": "2026-12-05T19:50:30+08:00",
     "matched": 92,
@@ -516,7 +525,6 @@
     }
   },
   "broadcast_notifications": {
-    "48a03664a182f37a81a135f575127b273b9fff70b2a91814a5f5a6614f2d659e": "2026-12-05T19:45:34+08:00",
     "38e3ffd9424e82723325f68faeeb8d846577b2141c3f52583d6905e303db9563": "2026-12-05T19:45:48+08:00"
   }
 }
