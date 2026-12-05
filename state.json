@@ -158,14 +158,6 @@
   },
   "state_version": 1,
   "pending_notifications": {
-    "5259b0346a993146bf04ac0860286db667cad26d8c25d5cf4d04474a10ef7f16": {
-      "rule_id": "anbu-nekomoe",
-      "title": "【播出变更】某暗部的少女共栖 · 第10集",
-      "body": "受影响：第10集\n状态：播出延期／暂停\n原因：当周改播特别节目\n复播：2026-12-18（日本日期，时刻未公布）\n处理：受影响集数的兜底至少等到复播后满7天；指定字幕组实际发布仍正常推送。\n官方公告：https://toaru-project.com/item/news/index00190000.html",
-      "broadcast_notice": {
-        "event_id": "48a03664a182f37a81a135f575127b273b9fff70b2a91814a5f5a6614f2d659e"
-      }
-    },
     "df0cdbedf6219aed22c3608de4a43487bb9b508d4ea92044726bd23b7da62a5f": {
       "rule_id": "seitokai-nekomoe",
       "title": "【播出变更】学生会有洞 · 第09集",
@@ -531,5 +523,8 @@
         }
       ]
     }
+  },
+  "broadcast_notifications": {
+    "48a03664a182f37a81a135f575127b273b9fff70b2a91814a5f5a6614f2d659e": "2026-12-05T19:45:34+08:00"
   }
 }
