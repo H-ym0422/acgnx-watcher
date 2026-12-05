@@ -6,7 +6,7 @@ from .parsing import actual_group
 
 def resource_receipt(item, state_key):
     return {'state_key': state_key, 'group': actual_group(item), 'fallback': bool(item.get('_fallback')),
-            'episode_known': bool(item.get('episode')), 'variant': item.get('_variant') or ''}
+            'episode_known': bool(item.get('episode')), 'variant': item.get('_variant') or '', 'btih': str(item.get('btih') or '').lower()}
 
 
 def enqueue_notification(state: dict, rule_id: str, title: str, body: str, *, api) -> str:
@@ -28,12 +28,16 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
     for (key, message) in list(pending.items()):
         if only is not None and key != only:
             continue
+        if api.outbox_policy.already_delivered(message, state):
+            del pending[key]
+            api.save_state(state)
+            continue
         if active is not None and message['rule_id'] != '__health__' and (not api.outbox_policy.allowed(message, active.get(message['rule_id']), state)):
             del pending[key]
             api.save_state(state)
             continue
         if api.outbox_policy.deferred(message, state):
-            api.log.info('指定组资源季度待确认，暂缓该集兜底重试')
+            api.log.info('资源季度或播出日程待确认，暂缓该集兜底重试')
             continue
         if not budget.reserve(max(0, int(settings.get('push_min_interval_seconds', 13))), required_seconds):
             api.log.info('本轮发送预算已用完，剩余队列下轮继续')
@@ -52,8 +56,13 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
                 if 'variant' not in delivery and message.get('source'):
                     delivery = resource_receipt(message['source'], delivery['state_key'])
                 sent_at = api.health.now()
-                state.setdefault('deliveries', {})[delivery['state_key']] = {
-                    **{k: v for k, v in delivery.items() if k != 'state_key'}, 'time': sent_at}
+                receipts = state.setdefault('deliveries', {})
+                previous = receipts.get(delivery['state_key'], {})
+                hashes = set(previous.get('btih_history', []))
+                hashes.update(value for value in [previous.get('btih'), delivery.get('btih')] if value)
+                receipts[delivery['state_key']] = {
+                    **{k: v for k, v in delivery.items() if k != 'state_key'}, 'time': sent_at,
+                    'btih_history': sorted(hashes)}
                 state.setdefault('health', {})['last_delivery'] = sent_at
             del pending[key]
             sent += 1

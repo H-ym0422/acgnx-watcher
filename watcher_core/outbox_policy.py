@@ -1,8 +1,9 @@
 """Revalidate queued messages against current user choices before every send."""
-from .release_identity import is_animation, numbers, primary_covers, canonical_episode, effective_floor, covers
+from .release_identity import is_animation, fallback_eligible, numbers, primary_covers, canonical_episode, effective_floor, covers
 from .fallback_wait import signature
 from .release_identity import season_evidence
 from .matching import match_rule, fallback_match
+from .broadcast_news import blocked
 
 
 def deferred(message, state):
@@ -10,14 +11,14 @@ def deferred(message, state):
     if not delivery.get('fallback'):
         return False
     rid, ep = delivery['state_key'].split('|')[:2]
-    return covers(state.get('season_ambiguous', {}).get(rid, []), ep)
+    return covers(state.get('season_ambiguous', {}).get(rid, []), ep) or blocked(state, rid, ep)
 
 
 def allowed(message, rule, state):
     if not rule or not rule.get('enabled', True):
         return False
     source = message.get('source')
-    if source and not is_animation(source):
+    if source and (not is_animation(source) or ((message.get('delivery') or {}).get('fallback') and not fallback_eligible(source))):
         return False
     if source:
         source = dict(source)
@@ -38,7 +39,25 @@ def allowed(message, rule, state):
         covered = numbers(ep)
         if covered and max(covered) < effective_floor(rule, state.get('episode_maps', {}).get(rule['id'], {})):
             return False
+        if delivery.get('fallback') and numbers(ep) is None:
+            return False
         if delivery.get('fallback') and (not rule.get('fallback_any_group', True)
                                          or primary_covers(state, rule['id'], ep)):
             return False
     return True
+
+
+def already_delivered(message, state):
+    source = message.get('source') or {}
+    btih = str(source.get('btih') or '').lower()
+    if not btih:
+        return False
+    rid = message.get('rule_id', '')
+    for key, delivery in state.get('deliveries', {}).items():
+        parts = key.split('|', 2)
+        if len(parts) < 2 or parts[0] != rid:
+            continue
+        previous = str(delivery.get('btih') or parts[1]).lower()
+        if previous == btih or btih in delivery.get('btih_history', []):
+            return True
+    return False

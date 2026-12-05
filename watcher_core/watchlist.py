@@ -1,11 +1,12 @@
 """Render rule health, listening status and delivery history."""
 from __future__ import annotations
 from .rules import display_name
+from .broadcast_news import note as broadcast_note
 from .delete_confirmation import delete_url
 
 
 def last_delivery(deliveries, rid):
-    found = max(((k, v) for k, v in deliveries.items() if k.startswith(rid + '|')),
+    found = max(((k, v) for k, v in deliveries.items() if k.startswith(rid + '|') and not v.get('excluded_non_animation')),
                 key=lambda entry: entry[1]['time'], default=None)
     if found is None:
         return '暂无记录'
@@ -53,6 +54,9 @@ def render_watchlist(*, api) -> str:
         grp = ' / '.join(r.get('group') or []) or '任意字幕组'
         name = display_name(r)
         notes = []
+        schedule_note = broadcast_note(st, rid)
+        if schedule_note:
+            notes.append(schedule_note)
         rule_status = st.get('rule_health', {}).get(rid, {})
         notes.append('抓取：' + rule_status.get('status', '待检查'))
         if rule_status.get('ambiguous_episodes'):

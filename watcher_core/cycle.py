@@ -1,6 +1,7 @@
 """Coordinate one collection, selection, outbox and state cycle."""
 from __future__ import annotations
 
+from . import broadcast_news
 from .outbox import resource_receipt
 from .subscription_state import sync_group_selections
 
@@ -18,6 +19,7 @@ def run_cycle(cfg: dict, state: dict, dry_run: bool=False, *, api) -> int:
     probe = dict(cfg, _episode_maps=policy_state.get('episode_maps', {}))
     matched = api.collect(probe)
     if not dry_run:
+        broadcast_news.refresh(cfg, state)
         for title, body in api.health.update_alerts(state, matched, rules, settings.get('failure_alert_after', 3)):
             api.enqueue_notification(state, '__health__', '【运行提醒】' + title, body)
         if not getattr(matched, 'available', True):
@@ -72,6 +74,8 @@ def run_cycle(cfg: dict, state: dict, dry_run: bool=False, *, api) -> int:
             best = api.best_of(items)
             sk = f'{rid}|{ep}|{gk}' if gk else f'{rid}|{ep}'
             prev = api._seen_pair(api.state_store.previous_episode(policy_state, rid, ep, gk, api.group_eq))
+            if api.outbox_policy.already_delivered({'rule_id': rid, 'source': best}, state):
+                continue
             if prev is not None and best['_tier'] >= prev[0] and (best['_rev'] <= prev[1]):
                 continue
             updates = []
