@@ -159,13 +159,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-06T08:15:23+08:00",
-    "matched": 0,
-    "successful_sources": 0,
-    "failed_sources": 3,
-    "failures": 2,
-    "status": "failed",
-    "last_successful_check": "2026-12-06T08:05:26+08:00",
+    "last_check": "2026-12-06T08:20:37+08:00",
+    "matched": 92,
+    "successful_sources": 5,
+    "failed_sources": 0,
+    "failures": 0,
+    "status": "ok",
+    "last_successful_check": "2026-12-06T08:20:37+08:00",
     "last_delivery": "2026-12-05T17:55:45+08:00"
   },
   "primary_episodes": {
@@ -236,31 +236,31 @@
   },
   "rule_health": {
     "kurumi-lvcha": {
-      "successful_sources": 0,
-      "failed_sources": 3,
-      "last_check": "2026-12-06T08:15:23+08:00",
+      "successful_sources": 1,
+      "failed_sources": 0,
+      "last_check": "2026-12-06T08:20:37+08:00",
       "ambiguous_episodes": [],
-      "failures": 2,
-      "status": "failed",
-      "last_successful_check": "2026-12-06T08:05:26+08:00"
+      "failures": 0,
+      "status": "ok",
+      "last_successful_check": "2026-12-06T08:20:37+08:00"
     },
     "anbu-nekomoe": {
-      "successful_sources": 0,
-      "failed_sources": 3,
-      "last_check": "2026-12-06T08:15:23+08:00",
+      "successful_sources": 1,
+      "failed_sources": 0,
+      "last_check": "2026-12-06T08:20:37+08:00",
       "ambiguous_episodes": [],
-      "failures": 2,
-      "status": "failed",
-      "last_successful_check": "2026-12-06T08:05:26+08:00"
+      "failures": 0,
+      "status": "ok",
+      "last_successful_check": "2026-12-06T08:20:37+08:00"
     },
     "seitokai-nekomoe": {
-      "successful_sources": 0,
-      "failed_sources": 3,
-      "last_check": "2026-12-06T08:15:23+08:00",
+      "successful_sources": 2,
+      "failed_sources": 0,
+      "last_check": "2026-12-06T08:20:37+08:00",
       "ambiguous_episodes": [],
-      "failures": 2,
-      "status": "failed",
-      "last_successful_check": "2026-12-06T08:05:26+08:00"
+      "failures": 0,
+      "status": "ok",
+      "last_successful_check": "2026-12-06T08:20:37+08:00"
     }
   },
   "season_ambiguous": {},
@@ -481,8 +481,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-05T18:15:26.243419+00:00",
-      "next_check": "2026-12-06T00:15:26.243419+00:00",
+      "checked_at": "2026-12-06T00:20:35.655412+00:00",
+      "next_check": "2026-12-06T06:20:35.655412+00:00",
       "events": []
     },
     "anbu-nekomoe": {
@@ -497,8 +497,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-05T18:15:26.243419+00:00",
-      "next_check": "2026-12-06T00:15:26.243419+00:00",
+      "checked_at": "2026-12-06T00:20:35.655412+00:00",
+      "next_check": "2026-12-06T06:20:35.655412+00:00",
       "events": [
         {
           "episode": "10",
@@ -509,7 +509,7 @@
           "source": "https://toaru-project.com/item/news/index00190000.html",
           "reason": "当周改播特别节目",
           "summary": "第 10 集官方播出日程变更",
-          "verified_at": "2026-12-05T18:15:26.243419+00:00",
+          "verified_at": "2026-12-06T00:20:35.655412+00:00",
           "pause_date_jst": "2026-12-11",
           "replacement_episode": 9
         }
@@ -527,8 +527,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-05T18:15:26.243419+00:00",
-      "next_check": "2026-12-06T00:15:26.243419+00:00",
+      "checked_at": "2026-12-06T00:20:35.655412+00:00",
+      "next_check": "2026-12-06T06:20:35.655412+00:00",
       "events": [
         {
           "episode": "09",
@@ -539,7 +539,7 @@
           "source": "https://nama-anaru.com/news/?article_id=71767",
           "reason": "当周改播特别节目",
           "summary": "第 09 集官方播出日程变更",
-          "verified_at": "2026-12-05T18:15:26.243419+00:00",
+          "verified_at": "2026-12-06T00:20:35.655412+00:00",
           "pause_date_jst": "2026-11-28"
         }
       ]
