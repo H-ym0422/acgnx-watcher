@@ -160,13 +160,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-10T23:35:36+08:00",
+    "last_check": "2026-12-10T23:40:29+08:00",
     "matched": 92,
     "successful_sources": 5,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-10T23:35:36+08:00",
+    "last_successful_check": "2026-12-10T23:40:29+08:00",
     "last_delivery": "2026-12-10T01:20:40+08:00"
   },
   "primary_episodes": {
@@ -215,21 +215,21 @@
       "first_seen": "2026-12-10T12:35:28.911252+00:00",
       "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"绿茶字幕组\", \"绿茶发布机\"], \"include_any\": [\"久留美\"], \"keywords\": [\"久留美\"], \"season\": null, \"variant_prefer\": [\"简繁日内封\", \"简日内嵌\", \"简日双语\", \"简体\", \"简\"]}",
       "candidate": {
-        "title": "[Nix-Raws] FX 战士久留美 / FX 战士久留美 / FX戦士くるみちゃん / FX Senshi Kurumi chan S01E11 [CR WEB-DL 1080p AVC AAC][简繁内封]",
-        "author": "MioBT鏡像",
-        "category": "RAW",
+        "title": "[LoliHouse] FX战士久留美 / FX Senshi Kurumi-chan - 11 [WebRip 1080p HEVC-10bit AAC][简繁内封字幕]",
+        "author": "華盟RIP鏡像",
+        "category": "動畫",
         "episode": "11",
-        "btih": "3dddd7c8a0ebe0a53d9c97392fd03b2d1676ce9a",
-        "magnet": "magnet:?xt=urn:btih:3dddd7c8a0ebe0a53d9c97392fd03b2d1676ce9a",
-        "link": "https://share.acgnx.se/show-3dddd7c8a0ebe0a53d9c97392fd03b2d1676ce9a.html",
-        "size": "841.7MB",
+        "btih": "b865c2f3011ad9efc487402e2ad5d21664df94d2",
+        "magnet": "magnet:?xt=urn:btih:b865c2f3011ad9efc487402e2ad5d21664df94d2",
+        "link": "https://share.acgnx.se/show-b865c2f3011ad9efc487402e2ad5d21664df94d2.html",
+        "size": "290.4MB",
         "_tier": 4,
         "_rev": 1,
         "_seen": "4:1",
-        "_variant": "简繁内封",
+        "_variant": "简繁内封字幕",
         "_rid": "kurumi-lvcha",
         "_fallback": true,
-        "pub_dt": "2026-12-10T20:40:09+08:00"
+        "pub_dt": "2026-12-10T23:32:28+08:00"
       },
       "ready_at": "2026-12-17T12:35:28.911252+00:00",
       "ready": false
@@ -239,29 +239,29 @@
     "kurumi-lvcha": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-10T23:35:36+08:00",
+      "last_check": "2026-12-10T23:40:29+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-10T23:35:36+08:00"
+      "last_successful_check": "2026-12-10T23:40:29+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-10T23:35:36+08:00",
+      "last_check": "2026-12-10T23:40:29+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-10T23:35:36+08:00"
+      "last_successful_check": "2026-12-10T23:40:29+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 2,
       "failed_sources": 0,
-      "last_check": "2026-12-10T23:35:36+08:00",
+      "last_check": "2026-12-10T23:40:29+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-10T23:35:36+08:00"
+      "last_successful_check": "2026-12-10T23:40:29+08:00"
     }
   },
   "season_ambiguous": {},
