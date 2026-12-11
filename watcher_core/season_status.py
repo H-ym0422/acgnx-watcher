@@ -2,7 +2,7 @@ from datetime import date, datetime, timedelta, timezone, time
 import re
 
 from .parsing import norm, extract_season, special_episode
-from .release_identity import numbers, canonical_episode
+from .release_identity import numbers, canonical_episode, covers
 
 NEWS_HINT = re.compile(r'最終話|最終回|最終集|最终[话集]|大结局|大結局|全[\s\d話话集の放送配信が]{0,20}(?:終了|已播毕|已完结)|全季完结|本季已完结|\bfinale\b|\bfinal\s+episode\b', re.I)
 ENDED = re.compile(r'全(?:\s*\d+\s*)?[話话集].{0,12}(?:放送|配信).{0,8}終了|ご視聴.{0,12}ありがとうございました|本季.{0,5}已完结|全季.{0,5}已播毕|全\s*\d+\s*集.{0,5}(?:已播毕|已完结)', re.I)
@@ -140,12 +140,30 @@ def backfill(state, rule, item, at=None):
     return None
 
 
+def matches_completed_season(state, rule, item):
+    record = confirmed(state, rule['id'], rule)
+    explicit = extract_season(item.get('title', ''))
+    return not (record and explicit and explicit != (rule.get('season') or record.get('season') or 1))
+
+
 def decorate(state, item, rule, at=None):
     result = dict(item)
     result.pop('_completed_backfill', None)
+    result.pop('_sequel_special_news', None)
     final = backfill(state, rule, item, at)
     if final:
         result['_completed_backfill'] = final
+        from . import sequel
+        ep = item.get('episode') or ''
+        stamp = item.get('pub_dt')
+        completion = confirmed(state, rule['id'], rule, at)
+        aired_after = datetime.fromisoformat(completion['completed_after'])
+        if (ep.startswith(('OVA', 'OAD')) and stamp and stamp >= aired_after and item.get('_rev', 1) <= 1
+                and sequel.current(state, rule)):
+            sent = [key.split('|', 2)[1] for key in state.get('deliveries', {}) if key.startswith(rule['id'] + '|')]
+            if not covers(sent, ep):
+                result['_sequel_special_news'] = True
+                result.pop('_completed_backfill', None)
     return result
 
 

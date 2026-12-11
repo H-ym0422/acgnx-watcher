@@ -17,7 +17,7 @@ def announcement(resume='12月25日', start='12月11日'):
 class WeeklyBroadcastTests(unittest.TestCase):
     def setUp(self):
         self.cfg = {'settings': {'broadcast_news_enabled': True, 'push_min_interval_seconds': 0}, 'rules': [rule()]}
-        self.state = {'broadcast_news': {'r': {'status': 'ok', 'signature': bn._signature(rule()), 'news_version': 4,
+        self.state = {'broadcast_news': {'r': {'status': 'ok', 'signature': bn._signature(rule()), 'news_version': 5,
             'next_check': (AT + timedelta(hours=6)).isoformat(),
             'events': bn.parse_notice(announcement(), SOURCE, ['生徒会にも穴はある'], AT)}}}
 

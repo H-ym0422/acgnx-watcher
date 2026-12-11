@@ -44,7 +44,7 @@ def validate_config(cfg):
         if rid in ids:
             raise ConfigError(f'{prefix}.id: 重复 ID {rid}')
         ids.add(rid)
-        for field in ['name', 'note']:
+        for field in ['name', 'note', 'sequel_parent']:
             if field in rule and not isinstance(rule[field], str):
                 raise ConfigError(f'{prefix}.{field}: 必须是字符串')
         for field in ['keywords', 'include_any', 'exclude_any', 'group', 'variant_prefer', 'broadcast_sources', 'broadcast_aliases']:
@@ -56,6 +56,12 @@ def validate_config(cfg):
         from .broadcast_news import safe_url
         if any(not safe_url(url) for url in rule.get('broadcast_sources', [])):
             raise ConfigError(f'{prefix}.broadcast_sources: 必须是公开 HTTPS 地址')
+        channels = rule.get('group_notice_sources', {})
+        if not isinstance(channels, dict) or any(
+            not isinstance(name, str) or not name.strip() or not isinstance(url, str) or not safe_url(url)
+            for name, url in channels.items()
+        ):
+            raise ConfigError(f'{prefix}.group_notice_sources: 请按字幕组填写公开 HTTPS 公告页')
         for field in ['season', 'from_episode', 'season_start_episode']:
             value = rule.get(field, 0)
             if type(value) is not int or not 0 <= value <= 9999:

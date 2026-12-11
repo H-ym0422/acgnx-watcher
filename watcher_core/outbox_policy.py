@@ -4,6 +4,7 @@ from .fallback_wait import signature
 from .release_identity import season_evidence
 from .matching import match_rule, fallback_match
 from .broadcast_news import blocked, notice_allowed
+from . import season_status, group_policy
 
 
 def deferred(message, state):
@@ -23,6 +24,15 @@ def allowed(message, rule, state):
     if source and (not is_animation(source) or ((message.get('delivery') or {}).get('fallback') and not fallback_eligible(source))):
         return False
     if source:
+        if not season_status.matches_completed_season(state, rule, source):
+            return False
+        tracked = group_policy.tracking(state, rule)
+        delivery = message.get('delivery') or {}
+        if tracked and not tracked['approved'] and not delivery.get('fallback'):
+            covered = numbers(source.get('episode'))
+            first = numbers(tracked.get('first_fallback_episode')) or {1}
+            if covered and max(covered) >= min(first):
+                return False
         source = dict(source)
         source.setdefault('author', '')
         source['_season_evidence'] = season_evidence(source, rule, state.get('episode_maps', {}).get(rule['id'], {}))
