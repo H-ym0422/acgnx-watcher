@@ -167,25 +167,40 @@ class CompletionDeliveryTests(unittest.TestCase):
         self.assertIn('本季已完结（最终第12集）', body)
         self.assertNotIn('仍未检测到', body)
 
-    def test_older_batch_is_backfill_and_never_suppresses_special_identity(self):
+    def test_older_batch_and_specials_are_all_backfills(self):
         batch = self.release('01-12')
         self.assertEqual(ss.backfill(self.state, self.rule, batch, AT), 12)
         for ep in ['OVA', 'OVA01', 'OAD01']:
             special = dict(self.release(ep), title=f'[Primary] 学生会也有洞 {ep} [1080p]')
-            self.assertIsNone(ss.backfill(self.state, self.rule, special, AT))
+            self.assertEqual(ss.backfill(self.state, self.rule, special, AT), 12)
 
-    def test_ova_and_oad_continue_to_send_as_normal_new_releases(self):
+    def test_ova_and_oad_are_sent_as_backfills_with_independent_ids(self):
         resources = [dict(self.release(ep, btih=code * 40), title=f'[Primary] 学生会也有洞 {ep} [1080p]')
                      for ep, code in [('OVA01', 'a'), ('OAD01', 'b')]]
         send = self.cycle(resources)
         self.assertEqual(send.call_count, 2)
-        self.assertTrue(all(args.args[0].startswith('【新番速递】') for args in send.call_args_list))
+        self.assertEqual([args.args[0] for args in send.call_args_list],
+                         ['【资源补档】《学生会也有洞》｜OVA 01（Primary）',
+                          '【资源补档】《学生会也有洞》｜OAD 01（Primary）'])
+        self.assertTrue(all('本季已完结，本次补档为动画特别篇。' in args.args[1] for args in send.call_args_list))
 
-    def test_revision_and_better_subtitles_keep_resource_update_category(self):
-        self.state['episodes'] = {'r|12|Primary': '2:1'}
-        send = self.cycle([self.release(rev=2)])
-        self.assertIn('【资源更新】（修正版·更优字幕）', send.call_args.args[0])
-        self.assertIn('本季已完结', send.call_args.args[1])
+    def test_revision_and_better_subtitles_for_tv_ova_and_oad_are_marked_backfill(self):
+        self.state['episodes'] = {f'r|{ep}|Primary': '2:1' for ep in ('12', 'OVA01', 'OAD01')}
+        send = self.cycle([self.release(ep, btih=code * 40, rev=2)
+                           for ep, code in [('12', 'a'), ('OVA01', 'b'), ('OAD01', 'c')]])
+        self.assertEqual(send.call_count, 3)
+        for args in send.call_args_list:
+            self.assertTrue(args.args[0].startswith('【资源补档】（修正版·更优字幕）'))
+            self.assertIn('版本：v2', args.args[1])
+
+    def test_previously_queued_update_is_relabelled_even_if_body_already_mentions_completion(self):
+        source = self.release('OVA01', rev=2)
+        key = aw.enqueue_notification(self.state, 'r', '【资源更新】（修正版）旧标题', '本季已完结；本条为版本更新。')
+        self.state['pending_notifications'][key].update(source=fw.freeze(source),
+            rule_signature=fw.signature(self.rule), delivery=outbox.resource_receipt(source, 'r|OVA01|Primary'))
+        send = self.cycle([])
+        send.assert_called_once()
+        self.assertIn('【资源补档】（修正版）', send.call_args.args[0])
 
     def test_other_group_backfill_still_waits_seven_days_and_uses_neutral_copy(self):
         source = self.release(primary=False)
@@ -226,6 +241,7 @@ class CompletionDeliveryTests(unittest.TestCase):
     def test_other_seasons_and_unrecognized_higher_episodes_are_not_mislabelled_backfill(self):
         other = dict(self.release('01'), title='[Primary] 学生会也有洞 第二季 - 01 [1080p]')
         self.assertIsNone(ss.backfill(self.state, self.rule, other, AT))
+        self.assertIsNone(ss.backfill(self.state, self.rule, dict(other, episode='OVA01'), AT))
         self.assertIsNone(ss.backfill(self.state, self.rule, self.release('13'), AT))
 
     def test_cumulative_finale_number_uses_existing_episode_mapping(self):
