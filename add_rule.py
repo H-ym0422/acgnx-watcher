@@ -371,7 +371,9 @@ def purge_baseline(rule_ids: list[str]) -> int:
     queued = [key for key, message in pending.items() if message.get("rule_id") in ids]
     waiting = st.get("fallback_waiting", {})
     waiting_gone = [k for k in waiting if k.split("|", 1)[0] in ids]
-    if not gone and not queued and not waiting_gone:
+    sequel_keys = [(st.get(field, {}), key) for field in ("broadcast_news", "sequel_notifications", "sequel_group_state", "group_news")
+                   for key in st.get(field, {}) if key.split("|", 1)[0] in ids]
+    if not gone and not queued and not waiting_gone and not sequel_keys:
         return 0
     for k in waiting_gone:
         waiting.pop(k, None)
@@ -379,6 +381,8 @@ def purge_baseline(rule_ids: list[str]) -> int:
         eps.pop(k, None)
     for key in queued:
         pending.pop(key, None)
+    for bucket, key in sequel_keys:
+        bucket.pop(key, None)
     aw.save_state(st)
     return len(gone)
 

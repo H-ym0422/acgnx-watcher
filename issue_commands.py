@@ -12,7 +12,7 @@ import tempfile
 import urllib.request
 
 import add_rule as ar
-from watcher_core import natural_language, issue_natural, delete_confirmation
+from watcher_core import natural_language, issue_natural, delete_confirmation, sequel, group_policy
 
 MARKER = re.compile(r"<!-- acgnx-survey:v1:([A-Za-z0-9_=-]+) -->")
 RESULT_PATH = Path(".issue-result.json")
@@ -235,6 +235,10 @@ def handle(event: dict, event_name: str) -> dict:
         raise ValueError('只有仓库所有者可以管理规则，且不处理 PR 评论')
     if (event['issue'].get('title') or '').startswith('确认删除 '):
         return delete_confirmation.handle(event, event_name, sys.modules[__name__])
+    if (event['issue'].get('title') or '').startswith(sequel.TITLE_PREFIX):
+        return sequel.follow(event, event_name, sys.modules[__name__])
+    if (event['issue'].get('title') or '').startswith(group_policy.TITLE_PREFIX):
+        return group_policy.confirm_return(event, event_name, sys.modules[__name__])
     request = natural_language.parse(event['issue'].get('title') or '')
     if request is None:
         return handle_legacy(event, event_name)

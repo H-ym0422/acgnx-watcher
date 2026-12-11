@@ -1,7 +1,8 @@
 """Coordinate one collection, selection, outbox and state cycle."""
 from __future__ import annotations
 
-from . import broadcast_news, season_status
+import os
+from . import broadcast_news, season_status, sequel, group_policy
 from .outbox import resource_receipt
 from .subscription_state import sync_group_selections
 
@@ -21,6 +22,8 @@ def run_cycle(cfg: dict, state: dict, dry_run: bool=False, *, api) -> int:
     if not dry_run:
         broadcast_news.refresh(cfg, state)
         broadcast_news.enqueue_notices(cfg, state, api.enqueue_notification)
+        sequel.enqueue_notices(cfg, state, api.enqueue_notification, os.environ.get('GITHUB_REPOSITORY', ''))
+        group_policy.refresh(state, rules, matched, settings, broadcast_news.now())
         for title, body in api.health.update_alerts(state, matched, rules, settings.get('failure_alert_after', 3)):
             api.enqueue_notification(state, '__health__', '【运行提醒】' + title, body)
         if not getattr(matched, 'available', True):
@@ -29,11 +32,14 @@ def run_cycle(cfg: dict, state: dict, dry_run: bool=False, *, api) -> int:
             api.log.error('本轮抓取失败，状态基线未推进')
             return pending_sent
     policy_state['season_ambiguous'] = getattr(matched, 'ambiguous', {})
+    matched = [m for m in matched if season_status.matches_completed_season(policy_state, m['_rule'], m)]
     api.release_identity.reconcile_state(policy_state, rules, matched)
+    matched = group_policy.stage(policy_state, matched, rules, api.enqueue_notification,
+                                 os.environ.get('GITHUB_REPOSITORY', ''), dry_run)
     matched = api.suppress_fallbacks(matched, policy_state)
     matched = api.fallback_wait.apply_wait(matched, policy_state, rules)
     matched = [season_status.decorate(policy_state, item, item['_rule']) for item in matched]
-    api.log.info('兜底等待期内 %d 个集号（逐集等待 7 天）', sum((not e.get('ready', False) for e in policy_state.get('fallback_waiting', {}).values())))
+    api.log.info('兜底等待期内 %d 个集号', sum((not e.get('ready', False) for e in policy_state.get('fallback_waiting', {}).values())))
     if not dry_run:
         pending_sent += api.deliver_pending(state, settings, rules=cfg.get('rules'), budget=budget)
     if not dry_run:
@@ -124,6 +130,7 @@ def run_cycle(cfg: dict, state: dict, dry_run: bool=False, *, api) -> int:
         prev = api._seen_pair(api.state_store.previous_episode(state, rid, ep, gk, api.group_eq))
         state.setdefault('episodes', {})[sk] = f"{best['_tier']}:{best['_rev']}" if prev is None else f"{min(prev[0], best['_tier'])}:{max(prev[1], best['_rev'])}"
     state['initialized'] = True
+    group_policy.finish(state)
     api.save_state(state)
     sent = pending_sent
     for key in queued:

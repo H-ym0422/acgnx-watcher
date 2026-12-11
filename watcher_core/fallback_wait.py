@@ -4,6 +4,7 @@ import json
 from .release_identity import is_animation, fallback_eligible, primary_covers, covers
 
 from .broadcast_news import fallback_not_before, blocked
+from . import group_policy, season_status
 
 WAIT_DAYS = 7
 
@@ -27,7 +28,7 @@ def rank(item):
 
 
 def freeze(item):
-    fields = ('title', 'author', 'category', 'episode', 'btih', 'magnet', 'link', 'size',
+    fields = ('title', 'author', 'category', 'episode', 'btih', 'magnet', 'link', 'size', '_fallback_days', '_group_abandonment', '_fallback_first_seen',
               '_tier', '_rev', '_seen', '_variant', '_rid', '_fallback')
     value = {k: item[k] for k in fields if k in item}
     value['pub_dt'] = item['pub_dt'].isoformat() if item.get('pub_dt') else None
@@ -58,7 +59,8 @@ def apply_wait(items, state, rules, at=None):
                 parts = delivery_key.split('|', 2)
                 if len(parts) >= 2 and parts[0] == rid and str(receipt.get('btih') or parts[1]).lower() == btih and btih:
                     receipt['excluded_non_animation'] = True
-        if not rule or entry['signature'] != signature(rule) or primary_covers(state, rid, ep) or not fallback_eligible(entry['candidate']):
+        if (not rule or entry['signature'] != signature(rule) or primary_covers(state, rid, ep)
+                or not fallback_eligible(entry['candidate']) or not season_status.matches_completed_season(state, rule, entry['candidate'])):
             del waiting[key]
 
     result = [i for i in items if not i.get('_fallback') and is_animation(i)]
@@ -77,7 +79,9 @@ def apply_wait(items, state, rules, at=None):
     # Cached candidates survive even if they have fallen out of the RSS window.
     for key, entry in waiting.items():
         rule = active[key.split('|', 1)[0]]
-        deadline = datetime.fromisoformat(entry['first_seen']) + timedelta(days=WAIT_DAYS)
+        days = group_policy.wait_days(rule)
+        evidence = group_policy.abandonment(state, rule, at)
+        deadline = datetime.fromisoformat(entry['first_seen']) + timedelta(days=0 if evidence else days)
         broadcast_floor = fallback_not_before(state, rule['id'], key.split('|', 1)[1])
         if broadcast_floor:
             deadline = max(deadline, broadcast_floor)
@@ -90,6 +94,8 @@ def apply_wait(items, state, rules, at=None):
         if entry['ready'] and not covers(ambiguous, key.split('|', 1)[1]):
             item = thaw(entry['candidate'], rule)
             item['_fallback_first_seen'] = entry['first_seen']
+            item['_fallback_days'] = days
+            item['_group_abandonment'] = evidence
             result.append(item)
 
     # A previously failed fallback must not beat a newly observed primary.

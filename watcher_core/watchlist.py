@@ -3,7 +3,7 @@ from __future__ import annotations
 from .rules import display_name
 from .broadcast_news import note as broadcast_note
 from .delete_confirmation import delete_url
-from . import season_status
+from . import season_status, sequel
 
 
 def last_delivery(deliveries, rid):
@@ -35,7 +35,7 @@ def render_watchlist(*, api) -> str:
     rules = cfg['rules']
     repository = api.os.environ.get('GITHUB_REPOSITORY', '')
     eps_map = st.get('episodes', {})
-    out = ['# 我的追番列表', '', f"**已配置 {len({display_name(r) for r in rules})} 部番，共 {len(rules)} 条规则，其中 {sum((r.get('enabled', True) for r in rules))} 条监听中。**", '', f"兜底等待：{sum((not e.get('ready', False) for e in st.get('fallback_waiting', {}).values()))} 个集号（逐集等待 7 天）", f"最近检查：{st.get('health', {}).get('last_check', '尚无记录')}", f"抓取状态：{st.get('health', {}).get('status', '待检查')}；连续失败：{st.get('health', {}).get('failures', 0)} 次", f"最近成功推送：{st.get('health', {}).get('last_delivery', '尚无记录')}；待重试：{len(st.get('pending_notifications', {}))} 条", '', '| 番剧 | 状态 | 字幕组 | 已记录到 | 集号数 | 最近推送 | 说明 |', '|---|---|---|---|---|---|---|']
+    out = ['# 我的追番列表', '', f"**已配置 {len({display_name(r) for r in rules})} 部番，共 {len(rules)} 条规则，其中 {sum((r.get('enabled', True) for r in rules))} 条监听中。**", '', f"兜底等待：{sum((not e.get('ready', False) for e in st.get('fallback_waiting', {}).values()))} 个集号", f"最近检查：{st.get('health', {}).get('last_check', '尚无记录')}", f"抓取状态：{st.get('health', {}).get('status', '待检查')}；连续失败：{st.get('health', {}).get('failures', 0)} 次", f"最近成功推送：{st.get('health', {}).get('last_delivery', '尚无记录')}；待重试：{len(st.get('pending_notifications', {}))} 条", '', '| 番剧 | 状态 | 字幕组 | 已记录到 | 集号数 | 最近推送 | 说明 |', '|---|---|---|---|---|---|---|']
     for r in rules:
         rid = r.get('id') or ''
         eps: set[str] = set()
@@ -59,6 +59,15 @@ def render_watchlist(*, api) -> str:
         schedule_note = season_status.note(st, r) if completed else broadcast_note(st, rid)
         if schedule_note:
             notes.append(schedule_note)
+        next_season = sequel.current(st, r)
+        if next_season:
+            text = f"已官宣第{next_season['season']}季"
+            notes.append(f"[{text}]({next_season['source']})")
+            url = sequel.confirm_url(r, next_season, repository)
+            if sequel.existing(rules, r, next_season['season']):
+                notes.append('续季已订阅')
+            elif url:
+                notes.append(f'[确认追续季]({url})')
         rule_status = st.get('rule_health', {}).get(rid, {})
         notes.append('抓取：' + rule_status.get('status', '待检查'))
         if rule_status.get('ambiguous_episodes'):

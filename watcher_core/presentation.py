@@ -13,9 +13,11 @@ def build_push_content(item: dict, rule: dict, prefix: str, update: str='', *, a
     completed = item.get('_completed_backfill')
     if completed:
         prefix = '【资源补档】'
+    elif item.get('_sequel_special_news'):
+        prefix = '【新番速递】'
     elif update:
         prefix = '【资源更新】'
-    tag = f'（{update}）' if update else ''
+    tag = f'（{update}）' if update and not item.get('_sequel_special_news') else ''
     special = ep.startswith(('OVA', 'OAD'))
     episode = ' ' + ep if special else f' 第{ep}集' if ep and ep != '合集' else (' 合集' if ep else '')
     if completed and special:
@@ -51,10 +53,13 @@ def build_push_content(item: dict, rule: dict, prefix: str, update: str='', *, a
         lines.append(f"发布：{item['pub_dt']:%Y-%m-%d %H:%M}")
     lines.append(f'推送：{api.datetime.now(api.TZ8):%Y-%m-%d %H:%M}（北京时间）')
     if item.get('_fallback') and want_list:
-        if completed:
-            lines += ['', f"补档兜底：已等待 {api.fallback_wait.WAIT_DAYS} 天，现提供其他组补档；不代表指定组停更。"]
+        days = item.get('_fallback_days') or api.fallback_wait.WAIT_DAYS
+        if item.get('_group_abandonment'):
+            lines += ['', '字幕组公告：原组已明确说明不制作或停止制作本季。', item['_group_abandonment']]
+        elif completed:
+            lines += ['', f"补档兜底：已等待 {days} 天，现提供其他组补档；不代表指定组停更。"]
         else:
-            lines += ['', f"兜底资源：已等满 {api.fallback_wait.WAIT_DAYS} 天，仍未检测到「{'、'.join(want_list)}」的对应版本；不代表指定组停更。"]
+            lines += ['', f"兜底资源：已等满 {days} 天，仍未检测到「{'、'.join(want_list)}」的对应版本；不代表指定组停更。"]
     lines += ['', f"发布标题：{item['title']}"]
     if item.get('link'):
         lines.append(f"详情：{item['link']}")

@@ -16,7 +16,7 @@ import urllib.request
 from .parsing import norm, extract_season
 from .release_identity import numbers
 from .rules import base_name, normalized, display_name
-from . import season_status
+from . import season_status, sequel
 
 JST = timezone(timedelta(hours=9))
 UTC = timezone.utc
@@ -272,11 +272,13 @@ def _strings(value):
 
 def discover(rule, client):
     query = base_name(rule)
+    keyword = display_name(rule) if rule.get('sequel_parent') else query
     data = json.loads(client.fetch('https://api.bgm.tv/v0/search/subjects?limit=5',
-                                  {'keyword': query, 'filter': {'type': [2]}}))
-    wanted = normalized(norm(query))
+                                  {'keyword': keyword, 'filter': {'type': [2]}}))
+    title_key = lambda value: normalized(norm(sequel.unseasoned(value))) if rule.get('sequel_parent') else normalized(norm(value))
+    wanted = title_key(query)
     candidates = [entry for entry in data.get('data', [])
-                  if wanted in {normalized(norm(entry.get('name', ''))), normalized(norm(entry.get('name_cn', '')))}
+                  if wanted in {title_key(entry.get('name', '')), title_key(entry.get('name_cn', ''))}
                   and (not rule.get('season') or any(extract_season(entry.get(k, '')) == rule['season'] for k in ('name', 'name_cn')))]
     if not candidates:
         return [], []
@@ -291,18 +293,23 @@ def discover(rule, client):
     return list(dict.fromkeys(sources))[:2], list(dict.fromkeys(alias for alias in aliases if alias))
 
 
-def source_news(source, aliases, client, at=None, follow_index=True, completions=None, season=None):
+def source_news(source, aliases, client, at=None, follow_index=True, completions=None, season=None, sequels=None):
     body = client.fetch(source)
     events, candidates, failures = [], [], 0
-    endings = []
-    def read_document(value, url):
+    endings, upcoming = [], []
+    parsed = Page(body)
+    source_identity = parsed.text[:500]
+    def read_document(value, url, identity=''):
         events.extend(parse_notice(value, url, aliases, at))
         if completions is not None:
             record = season_status.parse(value, url, aliases, at or now(), season)
             if record:
                 completions.append(record)
-    parsed = Page(body)
-    if re.search(r'article_id=|[?&]id=|/index\d+[.]html|/details/', source) or re.search(r'news[_-]detail[^>]*content|newsArticle__cont', body):
+        if sequels is not None:
+            record = sequel.parse(Page(value).text, url, aliases, season or 1, at or now(), identity)
+            if record:
+                sequels.append(record)
+    if re.search(r'article_id=|[?&]id=|/index\d+[.]html|/details/|/news/detail[_/-]', source) or re.search(r'news[_-]detail[^>]*content|newsArticle__cont', body):
         read_document(body, source)
     for href, title in parsed.links:
         target = urllib.parse.urljoin(source, href)
@@ -310,6 +317,8 @@ def source_news(source, aliases, client, at=None, follow_index=True, completions
             candidates.append((target, None))
         elif completions is not None and season_status.NEWS_HINT.search(title) and safe_url(target) and urllib.parse.urlsplit(target).netloc == urllib.parse.urlsplit(source).netloc:
             endings.append((target, None))
+        elif sequels is not None and sequel.title_hint(title) and safe_url(target) and urllib.parse.urlsplit(target).netloc == urllib.parse.urlsplit(source).netloc:
+            upcoming.append((target, None))
     if not candidates and not events and follow_index:
         indexes = list(dict.fromkeys(urllib.parse.urljoin(source, href) for href, title in parsed.links
                                     if re.fullmatch(r'\s*(?:news|ニュース|お知らせ|新闻|新聞|资讯|資訊)\s*', title, re.I)
@@ -318,7 +327,7 @@ def source_news(source, aliases, client, at=None, follow_index=True, completions
                                     and urllib.parse.urljoin(source, href) != source))
         for index in indexes[:2]:
             try:
-                found, missed = source_news(index, aliases, client, at, follow_index=False, completions=completions, season=season)
+                found, missed = source_news(index, aliases, client, at, follow_index=False, completions=completions, season=season, sequels=sequels)
                 events.extend(found)
                 failures += missed
             except Exception:
@@ -329,14 +338,15 @@ def source_news(source, aliases, client, at=None, follow_index=True, completions
         for row in rows[:60]:
             is_change = CHANGE.search(row.get('title', ''))
             is_end = completions is not None and season_status.NEWS_HINT.search(row.get('title', ''))
-            if not is_change and not is_end:
+            is_sequel = sequels is not None and sequel.title_hint(row.get('title', ''))
+            if not is_change and not is_end and not is_sequel:
                 continue
             ident = str(row.get('uniqueId', ''))
             if re.fullmatch(r'[A-Za-z0-9_-]+', ident):
                 root = urllib.parse.urljoin(feed_url, './')
                 detail = urllib.parse.urljoin(root, 'details/' + ident + '.html')
                 heading = ' '.join(aliases) + ' ' + row['title'] + ' ' + '.'.join(str(row.get(k, '')) for k in ('date_y', 'date_m', 'date_d'))
-                (candidates if is_change else endings).append((detail, heading))
+                (candidates if is_change else endings if is_end else upcoming).append((detail, heading))
     visited = set()
     for url, heading in [*candidates[:4], *endings[:2]]:
         if url in visited:
@@ -347,6 +357,14 @@ def source_news(source, aliases, client, at=None, follow_index=True, completions
             read_document((heading or '') + ' ' + text, url)
         except Exception:
             failures += 1
+    for url, heading in upcoming[:3]:
+        if url in visited:
+            continue
+        visited.add(url)
+        try:
+            read_document((heading or '') + ' ' + client.fetch(url), url, source_identity)
+        except Exception:
+            continue
     return events, failures
 
 
@@ -366,11 +384,11 @@ def _refresh_rule(rule, previous, client, at, hours):
             sources, discovered = discover(rule, client)
             aliases = list(dict.fromkeys([*aliases, *discovered]))
         events, successes, failures, errors = [], 0, 0, []
-        completions = []
+        completions, sequels = [], []
         for source in sources[:2]:
             try:
                 found, missed = source_news(source, aliases, client, at, completions=completions,
-                                            season=rule.get('season') or extract_season(base_name(rule)))
+                                            season=rule.get('season') or extract_season(base_name(rule)), sequels=sequels)
                 events.extend(found)
                 successes += 1
                 failures += missed
@@ -379,7 +397,7 @@ def _refresh_rule(rule, previous, client, at, hours):
                 errors.append({'source': source, 'type': type(error).__name__, 'http_status': getattr(error, 'code', None)})
         status = 'ok' if successes and not failures else 'partial' if successes else 'unavailable' if sources else 'needs_source'
     except Exception:
-        events, completions, status, errors = [], [], 'unavailable', [{'type': 'discovery_unavailable'}]
+        events, completions, sequels, status, errors = [], [], [], 'unavailable', [{'type': 'discovery_unavailable'}]
     retained = [event for event in old.get('events', []) if relevant(event, at)]
     by_episode = {}
     for event in [*retained, *events]:
@@ -390,9 +408,10 @@ def _refresh_rule(rule, previous, client, at, hours):
     whole = by_episode.get('*')
     if whole and whole.get('resume_at'):
         by_episode = {ep: event for ep, event in by_episode.items() if event.get('resume_at') or event['published_on'] > whole['published_on']}
-    return {'signature': signature, 'news_version': 4, 'sources': sources, 'aliases': aliases, 'status': status,
+    return {'signature': signature, 'news_version': 5, 'sources': sources, 'aliases': aliases, 'status': status,
             'errors': errors, 'checked_at': at.isoformat(), 'next_check': (at + timedelta(hours=hours if status == 'ok' else 1)).isoformat(),
             'events': list(by_episode.values()),
+            'sequel': sequel.merge([old.get('sequel'), *sequels]),
             'completion': season_status.delayed(season_status.merge(old.get('completion'), completions), events, at)}
 
 
@@ -412,7 +431,7 @@ def refresh(cfg, state, at=None, client=None):
     rules = [rule for rule in cfg.get('rules', []) if rule.get('enabled', True)]
     def is_due(rule):
         entry = cache.get(rule['id'], {})
-        if entry.get('news_version') != 4:
+        if entry.get('news_version') != 5:
             return True
         if entry.get('signature') != _signature(rule):
             return True
