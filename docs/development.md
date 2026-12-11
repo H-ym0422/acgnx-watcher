@@ -26,6 +26,7 @@ python check_workflows.py --require-bash
 | watcher_core/parsing.py | RSS、集数、字幕、季号、组名解析 |
 | watcher_core/matching.py | 规则匹配、普通兜底抑制 |
 | watcher_core/broadcast_news.py | 官网资讯发现、公告缓存、延期保护和播出变更通知 |
+| watcher_core/season_status.py | 官方最终集与播完证据、完结标记和补档分类 |
 | watcher_core/fallback_wait.py | 逐集 7 天等待、候选保存与指定组优先取消 |
 | watcher_core/notifications.py | 飞书等渠道与响应判断 |
 | watcher_core/configuration.py | 字段验证与原子配置写入 |

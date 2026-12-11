@@ -1,6 +1,6 @@
 """Seed historical baselines and queue policy-aware historical notifications."""
 from __future__ import annotations
-from . import broadcast_news
+from . import broadcast_news, season_status
 from .subtitle_summary import subtitle_lines, variant_of
 from .rules import display_name
 from .outbox import resource_receipt
@@ -31,6 +31,7 @@ def inspect_and_seed(rule: dict, from_ep: int=0, backfill_mode: str | None=None,
     matched = api.aw.suppress_fallbacks(matched, st)
     observed = list(matched)
     matched = [i for i in api.aw.fallback_wait.apply_wait(matched, st, policy_rules) if i['_rid'] == rule['id']]
+    matched = [season_status.decorate(st, item, rule) for item in matched]
     want_g = [g for g in rule.get('group') or [] if not g.endswith('*')]
     api._want_groups = want_g
     buckets: dict[tuple, list] = {}
@@ -140,6 +141,8 @@ def format_result(rule: dict, episodes: list[tuple[str, dict]], mode: str='all',
     prefix = s.get('title_prefix') or '【新番速递】'
     title = ' '.join(f"{prefix}已加入监听：{display_name(rule)}".split())[:120]
     lines = [f"字幕组：{(' / '.join(rule['group']) if rule['group'] else '任意字幕组')}"]
+    if any(item.get('_completed_backfill') for _, item in episodes):
+        lines += ['状态：本季已完结；已播剧集及合集按补档处理。']
     if rule.get('include_any'):
         lines.append(f"标题需含：{'、'.join(rule['include_any'])}")
     if from_ep > 0:
