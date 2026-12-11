@@ -126,7 +126,7 @@ def aired(state, rid, episode, at=None):
 
 def backfill(state, rule, item, at=None):
     record = confirmed(state, rule['id'], rule, at)
-    if not record or special_episode(item.get('title', '')) or str(item.get('episode', '')).startswith(('OVA', 'OAD')):
+    if not record:
         return None
     season = extract_season(item.get('title', ''))
     if season and season != (rule.get('season') or record.get('season') or 1):
@@ -134,7 +134,8 @@ def backfill(state, rule, item, at=None):
     ep = item.get('episode') or ''
     covered = numbers(ep)
     maximum = final_episode(state, rule['id'], rule, record)
-    if (covered and min(covered) >= 1 and max(covered) <= maximum) or ep == '合集':
+    if ((covered and min(covered) >= 1 and max(covered) <= maximum) or ep == '合集'
+            or special_episode(item.get('title', '')) or re.fullmatch(r'(?:OVA|OAD)(?:\d{2,3}(?:-\d{2,3})?)?', ep)):
         return maximum
     return None
 

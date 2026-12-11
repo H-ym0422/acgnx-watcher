@@ -46,12 +46,14 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
             api.log.info('资源季度或播出日程待确认，暂缓该集兜底重试')
             continue
         rule = active.get(message['rule_id']) if active else None
-        if rule and message.get('source') and season_status.backfill(state, rule, message['source']) and '本季已完结' not in message['body']:
+        if rule and message.get('source'):
             item = season_status.decorate(state, api.fallback_wait.thaw(message['source'], rule), rule)
-            update = message.get('resource_update')
-            if update is None:
-                update = '·'.join(label for label in ('修正版', '更优字幕') if label in message['title'][:40])
-            message['title'], message['body'] = api.build_push_content(item, rule, settings.get('title_prefix') or '【新番速递】', update)
+            was_backfill = message['title'].startswith('【资源补档】') and '本季已完结' in message['body']
+            if bool(item.get('_completed_backfill')) != was_backfill:
+                update = message.get('resource_update')
+                if update is None:
+                    update = '·'.join(label for label in ('修正版', '更优字幕') if label in message['title'][:40])
+                message['title'], message['body'] = api.build_push_content(item, rule, settings.get('title_prefix') or '【新番速递】', update)
         if not budget.reserve(max(0, int(settings.get('push_min_interval_seconds', 13))), required_seconds):
             api.log.info('本轮发送预算已用完，剩余队列下轮继续')
             break
