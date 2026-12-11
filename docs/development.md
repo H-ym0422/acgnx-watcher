@@ -27,7 +27,9 @@ python check_workflows.py --require-bash
 | watcher_core/matching.py | 规则匹配、普通兜底抑制 |
 | watcher_core/broadcast_news.py | 官网资讯发现、公告缓存、延期保护和播出变更通知 |
 | watcher_core/season_status.py | 官方最终集与播完证据、完结标记和补档分类 |
-| watcher_core/fallback_wait.py | 逐集 7 天等待、候选保存与指定组优先取消 |
+| watcher_core/sequel.py | 官网续季识别、一次性通知及所有者确认加追 |
+| watcher_core/group_policy.py | 续季 21 天兜底、公开停做声明与恢复原组确认 |
+| watcher_core/fallback_wait.py | 按订阅和集号计时、候选保存与指定组优先 |
 | watcher_core/notifications.py | 飞书等渠道与响应判断 |
 | watcher_core/configuration.py | 字段验证与原子配置写入 |
 | watcher_core/rules.py | 稳定 ID、重复规则检查、保留 ID 的修改 |
@@ -64,7 +66,13 @@ python check_workflows.py --require-bash
 修改解析规则请附固定标题/RSS 样本和期望结果；修改工作流要同时验证生产端 JS 与消费端 Python。
 功能改动与状态迁移需写清回滚限制。截图和示例不得包含 Webhook、Token 或其他密钥。
 
-许可证尚未由项目所有者选择，本轮不擅自授予第三方再分发许可。自用功能和仓库简介不依赖选择许可证；准备正式开源推广时再明确许可。
+许可证尚未由项目所有者选择，公开可读不等于授权第三方再分发；准备正式开源时由所有者明确许可。
+
+## 功能与文档同步
+
+每次新增、移除或改动功能，应在同一个 PR 里检查 README、交付索引、使用说明、专题说明、故障恢复和变更记录。先沿用户操作顺序读一遍现有文档，重写受影响的小节、示例、默认值、术语和交叉链接，删除或替换已失效的做法。变更记录只概述差异并关联 PR，不能代替当前使用说明。
+
+如果修改会影响通知、配置、状态迁移、恢复或模板生成，也应检查对应文档、配置示例或生成器。历史快照应标出日期和历史用途，不能用旧快照解释当前行为。PR 验证说明需记录改了哪些文档；确实不影响使用时，说明检查看过哪些入口及原因。维护要求见[仓库约定](../AGENTS.md)。
 
 ## Issue 清理认证与一次性维护
 
@@ -85,3 +93,5 @@ fallback_wait.py 与 outbox_policy.py 共用复播时间下界，普通检查、
 播出变更回归覆盖新增订阅发现官网及新闻页、未定复播、官方原因、北京时间转换、通知重试与持久去重、日程变化取消旧消息、RSS 故障时发送资讯提醒；特别篇覆盖 OVA／OAV／OAD 身份及与 TV 集号隔离。
 
 周提醒回归包含：提前公告的一周停播只提醒一次、长停播每隔七天最多一次、错过的周不补发、失败不推进计时、兼容已有成功记录、日期变化仍限制频率、复播日停止、未知复播不提醒、发送前强制核对及陈旧／部分成功的资讯不能发送。
+
+完结和续季的回归测试分别位于 `tests/test_season_completion.py` 与 `tests/test_sequel_follow.py`，覆盖完结证据、归档特别篇分类、官宣去重、所有者确认、21 天等待、明确停做、原组资源暂存和确认后补发。续季规则通过 `sequel_parent` 区分；相关状态见[排障说明](recovery.md#官宣了却没收到续季消息)。
