@@ -1,7 +1,7 @@
 """Coordinate one collection, selection, outbox and state cycle."""
 from __future__ import annotations
 
-from . import broadcast_news
+from . import broadcast_news, season_status
 from .outbox import resource_receipt
 from .subscription_state import sync_group_selections
 
@@ -32,6 +32,7 @@ def run_cycle(cfg: dict, state: dict, dry_run: bool=False, *, api) -> int:
     api.release_identity.reconcile_state(policy_state, rules, matched)
     matched = api.suppress_fallbacks(matched, policy_state)
     matched = api.fallback_wait.apply_wait(matched, policy_state, rules)
+    matched = [season_status.decorate(policy_state, item, item['_rule']) for item in matched]
     api.log.info('兜底等待期内 %d 个集号（逐集等待 7 天）', sum((not e.get('ready', False) for e in policy_state.get('fallback_waiting', {}).values())))
     if not dry_run:
         pending_sent += api.deliver_pending(state, settings, rules=cfg.get('rules'), budget=budget)
@@ -114,6 +115,7 @@ def run_cycle(cfg: dict, state: dict, dry_run: bool=False, *, api) -> int:
         key = api.enqueue_notification(state, best['_rid'], title, body)
         state['pending_notifications'][key]['source'] = api.fallback_wait.freeze(best)
         state['pending_notifications'][key]['rule_signature'] = api.fallback_wait.signature(rule)
+        state['pending_notifications'][key]['resource_update'] = update
         state['pending_notifications'][key]['delivery'] = resource_receipt(best, sk)
         queued.append(key)
     for ((rid, ep, gk), items) in groups.items():

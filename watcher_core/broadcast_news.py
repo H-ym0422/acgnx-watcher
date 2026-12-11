@@ -16,6 +16,7 @@ import urllib.request
 from .parsing import norm, extract_season
 from .release_identity import numbers
 from .rules import base_name, normalized, display_name
+from . import season_status
 
 JST = timezone(timedelta(hours=9))
 UTC = timezone.utc
@@ -162,7 +163,7 @@ def episode_number(value):
     return result + current
 
 
-def resume_fields(segment, published_on, at):
+def resume_fields(segment, published_on, at, history_days=30):
     for day in MONTH_DAY.finditer(segment):
         tail = segment[day.end():day.end() + 75]
         if not BROADCAST.search(tail):
@@ -186,7 +187,7 @@ def resume_fields(segment, published_on, at):
                 resume += timedelta(days=1)
         except ValueError:
             continue
-        if not at - timedelta(days=30) <= resume <= at + timedelta(days=120):
+        if not at - timedelta(days=history_days) <= resume <= at + timedelta(days=120):
             continue
         return {'resume_at': resume.astimezone(UTC).isoformat(), 'resume_date_jst': announced_day.isoformat(), 'time_known': bool(timing)}
     return None
@@ -290,16 +291,25 @@ def discover(rule, client):
     return list(dict.fromkeys(sources))[:2], list(dict.fromkeys(alias for alias in aliases if alias))
 
 
-def source_news(source, aliases, client, at=None, follow_index=True):
+def source_news(source, aliases, client, at=None, follow_index=True, completions=None, season=None):
     body = client.fetch(source)
     events, candidates, failures = [], [], 0
+    endings = []
+    def read_document(value, url):
+        events.extend(parse_notice(value, url, aliases, at))
+        if completions is not None:
+            record = season_status.parse(value, url, aliases, at or now(), season)
+            if record:
+                completions.append(record)
     parsed = Page(body)
     if re.search(r'article_id=|[?&]id=|/index\d+[.]html|/details/', source) or re.search(r'news[_-]detail[^>]*content|newsArticle__cont', body):
-        events.extend(parse_notice(body, source, aliases, at))
+        read_document(body, source)
     for href, title in parsed.links:
         target = urllib.parse.urljoin(source, href)
         if (CHANGE.search(title) or PAUSE.search(title) or re.search(r'放送再開|恢复播出|恢復播出|复播|復播', title)) and safe_url(target) and urllib.parse.urlsplit(target).netloc == urllib.parse.urlsplit(source).netloc:
             candidates.append((target, None))
+        elif completions is not None and season_status.NEWS_HINT.search(title) and safe_url(target) and urllib.parse.urlsplit(target).netloc == urllib.parse.urlsplit(source).netloc:
+            endings.append((target, None))
     if not candidates and not events and follow_index:
         indexes = list(dict.fromkeys(urllib.parse.urljoin(source, href) for href, title in parsed.links
                                     if re.fullmatch(r'\s*(?:news|ニュース|お知らせ|新闻|新聞|资讯|資訊)\s*', title, re.I)
@@ -308,7 +318,7 @@ def source_news(source, aliases, client, at=None, follow_index=True):
                                     and urllib.parse.urljoin(source, href) != source))
         for index in indexes[:2]:
             try:
-                found, missed = source_news(index, aliases, client, at, follow_index=False)
+                found, missed = source_news(index, aliases, client, at, follow_index=False, completions=completions, season=season)
                 events.extend(found)
                 failures += missed
             except Exception:
@@ -317,22 +327,24 @@ def source_news(source, aliases, client, at=None, follow_index=True):
         feed_url = source if source.endswith('newslist.json') else urllib.parse.urljoin(source, '/news/newslist.json')
         rows = json.loads(body if source == feed_url else client.fetch(feed_url))
         for row in rows[:60]:
-            if not CHANGE.search(row.get('title', '')):
+            is_change = CHANGE.search(row.get('title', ''))
+            is_end = completions is not None and season_status.NEWS_HINT.search(row.get('title', ''))
+            if not is_change and not is_end:
                 continue
             ident = str(row.get('uniqueId', ''))
             if re.fullmatch(r'[A-Za-z0-9_-]+', ident):
                 root = urllib.parse.urljoin(feed_url, './')
                 detail = urllib.parse.urljoin(root, 'details/' + ident + '.html')
                 heading = ' '.join(aliases) + ' ' + row['title'] + ' ' + '.'.join(str(row.get(k, '')) for k in ('date_y', 'date_m', 'date_d'))
-                candidates.append((detail, heading))
+                (candidates if is_change else endings).append((detail, heading))
     visited = set()
-    for url, heading in candidates[:4]:
+    for url, heading in [*candidates[:4], *endings[:2]]:
         if url in visited:
             continue
         visited.add(url)
         try:
             text = client.fetch(url)
-            events.extend(parse_notice((heading or '') + ' ' + text, url, aliases, at))
+            read_document((heading or '') + ' ' + text, url)
         except Exception:
             failures += 1
     return events, failures
@@ -354,9 +366,11 @@ def _refresh_rule(rule, previous, client, at, hours):
             sources, discovered = discover(rule, client)
             aliases = list(dict.fromkeys([*aliases, *discovered]))
         events, successes, failures, errors = [], 0, 0, []
+        completions = []
         for source in sources[:2]:
             try:
-                found, missed = source_news(source, aliases, client, at)
+                found, missed = source_news(source, aliases, client, at, completions=completions,
+                                            season=rule.get('season') or extract_season(base_name(rule)))
                 events.extend(found)
                 successes += 1
                 failures += missed
@@ -365,7 +379,7 @@ def _refresh_rule(rule, previous, client, at, hours):
                 errors.append({'source': source, 'type': type(error).__name__, 'http_status': getattr(error, 'code', None)})
         status = 'ok' if successes and not failures else 'partial' if successes else 'unavailable' if sources else 'needs_source'
     except Exception:
-        events, status, errors = [], 'unavailable', [{'type': 'discovery_unavailable'}]
+        events, completions, status, errors = [], [], 'unavailable', [{'type': 'discovery_unavailable'}]
     retained = [event for event in old.get('events', []) if relevant(event, at)]
     by_episode = {}
     for event in [*retained, *events]:
@@ -376,9 +390,10 @@ def _refresh_rule(rule, previous, client, at, hours):
     whole = by_episode.get('*')
     if whole and whole.get('resume_at'):
         by_episode = {ep: event for ep, event in by_episode.items() if event.get('resume_at') or event['published_on'] > whole['published_on']}
-    return {'signature': signature, 'news_version': 3, 'sources': sources, 'aliases': aliases, 'status': status,
+    return {'signature': signature, 'news_version': 4, 'sources': sources, 'aliases': aliases, 'status': status,
             'errors': errors, 'checked_at': at.isoformat(), 'next_check': (at + timedelta(hours=hours if status == 'ok' else 1)).isoformat(),
-            'events': list(by_episode.values())}
+            'events': list(by_episode.values()),
+            'completion': season_status.delayed(season_status.merge(old.get('completion'), completions), events, at)}
 
 
 def refresh(cfg, state, at=None, client=None):
@@ -397,10 +412,17 @@ def refresh(cfg, state, at=None, client=None):
     rules = [rule for rule in cfg.get('rules', []) if rule.get('enabled', True)]
     def is_due(rule):
         entry = cache.get(rule['id'], {})
-        if entry.get('news_version') != 3:
+        if entry.get('news_version') != 4:
             return True
         if entry.get('signature') != _signature(rule):
             return True
+        completion = entry.get('completion') or {}
+        if entry.get('status') == 'ok' and completion.get('completed_after'):
+            boundary = datetime.fromisoformat(completion['completed_after'])
+            if datetime.fromisoformat(completion['verified_at']) < boundary <= at:
+                checked = datetime.fromisoformat(entry.get('checked_at') or '1970-01-01T00:00:00+00:00')
+                if checked < boundary or checked <= at - timedelta(hours=1):
+                    return True
         if entry.get('status') == 'ok' and any(notice_due(state, rule['id'], e, at) and not verified(e, at)
                                              for e in entry.get('events', [])):
             checked = datetime.fromisoformat(entry.get('checked_at') or '1970-01-01T00:00:00+00:00')
@@ -437,11 +459,15 @@ def resume_floor(state, rid, episode):
 
 
 def fallback_not_before(state, rid, episode):
+    if season_status.aired(state, rid, episode):
+        return None
     resume = resume_floor(state, rid, episode)
     return resume + timedelta(days=7) if resume else None
 
 
 def blocked(state, rid, episode, at=None):
+    if season_status.aired(state, rid, episode, at):
+        return False
     if numbers(episode) and any(not event.get('resume_at') and (event['episode'] == '*' or
             (numbers(episode) or set()).intersection(numbers(event['episode']) or ()))
             for event in state.get('broadcast_news', {}).get(rid, {}).get('events', [])):
@@ -496,6 +522,8 @@ def notice_progress(state, rid, event):
 
 
 def notice_due(state, rid, event, at):
+    if season_status.confirmed(state, rid, at=at):
+        return False
     end = notice_end(event)
     if not end or at >= end:
         return False

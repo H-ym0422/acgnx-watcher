@@ -3,6 +3,7 @@ from __future__ import annotations
 from .rules import display_name
 from .broadcast_news import note as broadcast_note
 from .delete_confirmation import delete_url
+from . import season_status
 
 
 def last_delivery(deliveries, rid):
@@ -54,7 +55,8 @@ def render_watchlist(*, api) -> str:
         grp = ' / '.join(r.get('group') or []) or '任意字幕组'
         name = display_name(r)
         notes = []
-        schedule_note = broadcast_note(st, rid)
+        completed = season_status.confirmed(st, rid, r)
+        schedule_note = season_status.note(st, r) if completed else broadcast_note(st, rid)
         if schedule_note:
             notes.append(schedule_note)
         rule_status = st.get('rule_health', {}).get(rid, {})
@@ -69,7 +71,10 @@ def render_watchlist(*, api) -> str:
         safe = lambda value: str(value).replace('|', '\\|').replace('\n', ' ')
         url = delete_url(r, repository)
         label = name + (f' · [删除]({url})' if url else '')
-        out.append('| ' + ' | '.join(map(safe, [label, '监听中' if r.get('enabled', True) else '已暂停', grp, latest, str(len(eps)), delivery_text, '、'.join(notes) or '—'])) + ' |')
+        status = '本季已完结·继续补档' if completed else '监听中'
+        if not r.get('enabled', True):
+            status = '已暂停（本季已完结）' if completed else '已暂停'
+        out.append('| ' + ' | '.join(map(safe, [label, status, grp, latest, str(len(eps)), delivery_text, '、'.join(notes) or '—'])) + ' |')
     out += ['', '去重基线不等于全部消息已经送达；集号数不是全季总集数。', '',
             '## 管理追番', '',
             '- 删除：点击对应行的“删除”，核对番名、季度和字幕组，勾选后提交。',
