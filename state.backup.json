@@ -161,13 +161,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-13T01:05:28+08:00",
-    "matched": 98,
+    "last_check": "2026-12-13T01:10:30+08:00",
+    "matched": 100,
     "successful_sources": 5,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-13T01:05:28+08:00",
+    "last_successful_check": "2026-12-13T01:10:30+08:00",
     "last_delivery": "2026-12-11T12:05:34+08:00"
   },
   "primary_episodes": {
@@ -212,34 +212,58 @@
     "seitokai-nekomoe|09": true,
     "kurumi-lvcha|11": true
   },
-  "fallback_waiting": {},
+  "fallback_waiting": {
+    "seitokai-nekomoe|10": {
+      "first_seen": "2026-12-12T17:10:30.860907+00:00",
+      "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\", \"nekomoekissaten\"], \"include_any\": [\"学生会有洞\", \"也有洞\", \"seitokainimoana\"], \"keywords\": [\"Seitokai\", \"学生会\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简体\", \"简\"]}",
+      "candidate": {
+        "title": "[黒ネズミたち] 學生會也有洞！ / Seitokai ni mo Ana wa Aru! - 10 (B-Global 1920x1080 HEVC AAC MKV)",
+        "author": "TrySail",
+        "category": "動畫",
+        "episode": "10",
+        "btih": "27d792ec8f9eb4d032f71a535732033ade81d5a8",
+        "magnet": "magnet:?xt=urn:btih:27d792ec8f9eb4d032f71a535732033ade81d5a8",
+        "link": "https://share.acgnx.se/show-27d792ec8f9eb4d032f71a535732033ade81d5a8.html",
+        "size": "337.9MB",
+        "_tier": 999,
+        "_rev": 1,
+        "_seen": "999:1",
+        "_variant": "",
+        "_rid": "seitokai-nekomoe",
+        "_fallback": true,
+        "pub_dt": "2026-12-13T01:00:33+08:00"
+      },
+      "ready_at": "2026-12-19T17:10:30.860907+00:00",
+      "ready": false
+    }
+  },
   "rule_health": {
     "kurumi-lvcha": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-13T01:05:28+08:00",
+      "last_check": "2026-12-13T01:10:30+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-13T01:05:28+08:00"
+      "last_successful_check": "2026-12-13T01:10:30+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-13T01:05:28+08:00",
+      "last_check": "2026-12-13T01:10:30+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-13T01:05:28+08:00"
+      "last_successful_check": "2026-12-13T01:10:30+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 2,
       "failed_sources": 0,
-      "last_check": "2026-12-13T01:05:28+08:00",
+      "last_check": "2026-12-13T01:10:30+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-13T01:05:28+08:00"
+      "last_successful_check": "2026-12-13T01:10:30+08:00"
     }
   },
   "season_ambiguous": {},
