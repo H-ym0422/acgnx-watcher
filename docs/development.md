@@ -1,5 +1,9 @@
 # 开发与部署
 
+## Telegram 集成
+
+三个通知工作流使用 id-token 写权限申请短期 OIDC 令牌。机器人验证签名、受众、仓库 ID、分支和工作流路径。只有 watch 可以领取和回执私聊任务。Bot Token 与模型密钥保留在 Cloudflare，仓库无需配置。使用模拟凭据运行测试。
+
 ## 本地验证
 
 运行程序只依赖 Python 标准库；建议 Python 3.12。开发检查额外需要 PyYAML、Bash；Actions JS 参数链测试需要 Node.js。

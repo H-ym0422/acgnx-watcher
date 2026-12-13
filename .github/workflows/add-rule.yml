@@ -47,6 +47,7 @@ on:
           - none
 
 permissions:
+  id-token: write
   contents: write
   issues: write
 
@@ -105,6 +106,7 @@ jobs:
           SEA: ${{ steps.decide.outputs.sea }}
           ACGNX_REMOTE_CHECKPOINT: "1"
           ACGNX_REQUEST_BUDGET_SECONDS: "120"
+          HYM_SYNC: "1"
           ACGNX_WEBHOOK_URL: ${{ secrets.ACGNX_WEBHOOK_URL }}
           ACGNX_DINGTALK_SECRET: ${{ secrets.ACGNX_DINGTALK_SECRET }}
           ACGNX_FEISHU_SECRET: ${{ secrets.ACGNX_FEISHU_SECRET }}

@@ -21,6 +21,7 @@ on:
         default: false
 
 permissions:
+  id-token: write
   contents: write
 
 concurrency:
@@ -48,6 +49,7 @@ jobs:
           SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
           ACGNX_REMOTE_CHECKPOINT: "1"
           ACGNX_REQUEST_BUDGET_SECONDS: "120"
+          HYM_SYNC: "1"
           ACGNX_WEBHOOK_URL: ${{ secrets.ACGNX_WEBHOOK_URL }}
           ACGNX_DINGTALK_SECRET: ${{ secrets.ACGNX_DINGTALK_SECRET }}
           ACGNX_FEISHU_SECRET: ${{ secrets.ACGNX_FEISHU_SECRET }}
@@ -59,6 +61,9 @@ jobs:
             echo "== 手动测试模式：只发一条测试消息 =="
             python acgnx_watch.py --test
           else
+            if [ "$GITHUB_REPOSITORY" = "H-ym0422/acgnx-watcher" ]; then
+              python -c "from watcher_core.telegram_sync import process; process()" || echo "::warning::Telegram 同步失败，继续原有检查"
+            fi
             python acgnx_watch.py --once
           fi
 

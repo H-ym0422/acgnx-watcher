@@ -324,6 +324,8 @@ def send_notification(title: str, body: str, s: dict) -> tuple[bool, str]:
         else:                            # 老渠道返回 bool
             ok, mid = bool(r), ""
         if ok:
+            from .telegram_sync import mirror
+            mirror(title, body)
             return True, mid
         log.warning("渠道「%s」没成功，尝试下一个…", CHANNEL_LABEL.get(ch, ch))
     return False, ""
