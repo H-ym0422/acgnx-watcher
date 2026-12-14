@@ -170,40 +170,7 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {
-    "21f3a6a61291d76e0133359c2770d18e78eae9509843793ff01c1f45eac79c17": {
-      "rule_id": "r-6a6b4e3db87145f6ac1525cb60e7ad8c",
-      "title": "【新番速递】药屋少女的呢喃 第三季 第01集（喵萌奶茶屋）",
-      "body": "字幕形式：简日双语\n集数：第 01 集\n大小：414.8MB\n发布：2026-10-05 10:53\n推送：2026-12-14 11:05（北京时间）\n\n发布标题：【喵萌奶茶屋】★10月新番★[药师少女的独语 / 药屋少女的呢喃 / Kusuriya no Hitorigoto][49][1080p][简日双语]\n详情：https://share.acgnx.se/show-08c2073473c96439f09f743df0d93b31026bed7b.html\n磁力：\nmagnet:?xt=urn:btih:08c2073473c96439f09f743df0d93b31026bed7b",
-      "source": {
-        "title": "【喵萌奶茶屋】★10月新番★[药师少女的独语 / 药屋少女的呢喃 / Kusuriya no Hitorigoto][49][1080p][简日双语]",
-        "author": "nekomoekissaten",
-        "category": "動畫",
-        "episode": "01",
-        "btih": "08c2073473c96439f09f743df0d93b31026bed7b",
-        "magnet": "magnet:?xt=urn:btih:08c2073473c96439f09f743df0d93b31026bed7b",
-        "link": "https://share.acgnx.se/show-08c2073473c96439f09f743df0d93b31026bed7b.html",
-        "size": "414.8MB",
-        "_tier": 0,
-        "_rev": 1,
-        "_seen": "0:1",
-        "_variant": "简日双语",
-        "_rid": "r-6a6b4e3db87145f6ac1525cb60e7ad8c",
-        "_fallback": false,
-        "pub_dt": "2026-10-05T10:53:30+08:00"
-      },
-      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\"], \"include_any\": [\"药屋少女的呢喃\", \"药师少女的独语\", \"Kusuriya no Hitorigoto\"], \"keywords\": [\"药屋少女的呢喃\"], \"season\": 3, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简日内嵌\", \"简体\", \"简\"]}",
-      "resource_update": "",
-      "delivery": {
-        "state_key": "r-6a6b4e3db87145f6ac1525cb60e7ad8c|01|喵萌奶茶屋",
-        "group": "喵萌奶茶屋",
-        "fallback": false,
-        "episode_known": true,
-        "variant": "简日双语",
-        "btih": "08c2073473c96439f09f743df0d93b31026bed7b"
-      }
-    }
-  },
+  "pending_notifications": {},
   "health": {
     "last_check": "2026-12-14T11:05:47+08:00",
     "matched": 174,
@@ -212,7 +179,7 @@
     "failures": 0,
     "status": "ok",
     "last_successful_check": "2026-12-14T11:05:47+08:00",
-    "last_delivery": "2026-12-14T11:06:48+08:00"
+    "last_delivery": "2026-12-14T11:07:03+08:00"
   },
   "primary_episodes": {
     "kurumi-lvcha|01": true,
@@ -666,6 +633,17 @@
       "time": "2026-12-14T11:06:48+08:00",
       "btih_history": [
         "f2ec5ba68463521b4c06416d7625871abe03afa7"
+      ]
+    },
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|01|喵萌奶茶屋": {
+      "group": "喵萌奶茶屋",
+      "fallback": false,
+      "episode_known": true,
+      "variant": "简日双语",
+      "btih": "08c2073473c96439f09f743df0d93b31026bed7b",
+      "time": "2026-12-14T11:07:03+08:00",
+      "btih_history": [
+        "08c2073473c96439f09f743df0d93b31026bed7b"
       ]
     }
   },
