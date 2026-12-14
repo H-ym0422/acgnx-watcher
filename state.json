@@ -164,22 +164,7 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {
-    "277a6fb6dc7f1bf94aae865a4f661921263897b3c62dc057eb9ec9493b9813d6": {
-      "rule_id": "r-6a6b4e3db87145f6ac1525cb60e7ad8c",
-      "title": "【新番速递】已加入监听：药屋少女的呢喃 第三季",
-      "body": "字幕组：喵萌奶茶屋\n标题需含：药屋少女的呢喃、药师少女的独语、Kusuriya no Hitorigoto\n\n📺 目前检索到第 10 集，覆盖 4 个集号（07~10）（不代表全季总集数）\n下面共 4 条磁力，按集数从小到大：\n\n字幕形式（对应下方资源）：\n07~10 简日双语（喵萌奶茶屋）\n\n[07] 喵萌奶茶屋 · 简日双语 magnet:?xt=urn:btih:947e5c3d8e5fc9ebb7da091ca1560447cdfb4d36\n[08] 喵萌奶茶屋 · 简日双语 magnet:?xt=urn:btih:c8dc249a55346bc30725674d9e15b36d91a49731\n[09] 喵萌奶茶屋 · 简日双语 magnet:?xt=urn:btih:04f4907571a7561107829678a24ccac757dc7ea9\n[10] 喵萌奶茶屋 · 简日双语 magnet:?xt=urn:btih:624f930abd3417f29a41c70e376ffcdb97fa6d4e\n\n———\n以上是历史集，已经记下来了。以后只推新发布的集数，不会再重复推这些。",
-      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\"], \"include_any\": [\"药屋少女的呢喃\", \"药师少女的独语\", \"Kusuriya no Hitorigoto\"], \"keywords\": [\"药屋少女的呢喃\"], \"season\": 3, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简日内嵌\", \"简体\", \"简\"]}",
-      "summary_delivery": {
-        "state_key": "r-6a6b4e3db87145f6ac1525cb60e7ad8c|10|喵萌奶茶屋",
-        "group": "喵萌奶茶屋",
-        "fallback": false,
-        "episode_known": true,
-        "variant": "简日双语",
-        "btih": "624f930abd3417f29a41c70e376ffcdb97fa6d4e"
-      }
-    }
-  },
+  "pending_notifications": {},
   "health": {
     "last_check": "2026-12-14T10:50:27+08:00",
     "matched": 98,
@@ -188,7 +173,7 @@
     "failures": 0,
     "status": "ok",
     "last_successful_check": "2026-12-14T10:50:27+08:00",
-    "last_delivery": "2026-12-13T21:48:45+08:00"
+    "last_delivery": "2026-12-14T10:55:33+08:00"
   },
   "primary_episodes": {
     "kurumi-lvcha|01": true,
@@ -593,6 +578,17 @@
       "time": "2026-12-13T21:48:45+08:00",
       "btih_history": [
         "e4b7c033c7511ee09b03678aee3026e58cdaa642"
+      ]
+    },
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|10|喵萌奶茶屋": {
+      "group": "喵萌奶茶屋",
+      "fallback": false,
+      "episode_known": true,
+      "variant": "简日双语",
+      "btih": "624f930abd3417f29a41c70e376ffcdb97fa6d4e",
+      "time": "2026-12-14T10:55:33+08:00",
+      "btih_history": [
+        "624f930abd3417f29a41c70e376ffcdb97fa6d4e"
       ]
     }
   },
