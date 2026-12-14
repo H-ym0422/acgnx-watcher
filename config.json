@@ -116,6 +116,33 @@
       "broadcast_aliases": [
         "生徒会にも穴はある"
       ]
+    },
+    {
+      "id": "r-6a6b4e3db87145f6ac1525cb60e7ad8c",
+      "name": "药屋少女的呢喃",
+      "enabled": true,
+      "keywords": [
+        "药屋少女的呢喃"
+      ],
+      "include_any": [
+        "药屋少女的呢喃",
+        "药师少女的独语",
+        "Kusuriya no Hitorigoto"
+      ],
+      "exclude_any": [],
+      "group": [
+        "喵萌奶茶屋"
+      ],
+      "variant_prefer": [
+        "简日双语",
+        "简繁日内封",
+        "简日内嵌",
+        "简体",
+        "简"
+      ],
+      "fallback_any_group": true,
+      "note": "",
+      "season": 3
     }
   ]
 }

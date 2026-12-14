@@ -84,7 +84,11 @@
     "seitokai-nekomoe|972e4324102272c33fa584bc8806f0e3ebaf4e42|Nipponsei": "999:1",
     "seitokai-nekomoe|09|喵萌奶茶屋": "0:1",
     "kurumi-lvcha|11|绿茶字幕组": "1:1",
-    "seitokai-nekomoe|10|喵萌奶茶屋": "0:1"
+    "seitokai-nekomoe|10|喵萌奶茶屋": "0:1",
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|10|喵萌奶茶屋": "0:1",
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|09|喵萌奶茶屋": "0:1",
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|08|喵萌奶茶屋": "0:1",
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|07|喵萌奶茶屋": "0:1"
   },
   "initialized": true,
   "unparsed": {
@@ -160,7 +164,22 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {},
+  "pending_notifications": {
+    "277a6fb6dc7f1bf94aae865a4f661921263897b3c62dc057eb9ec9493b9813d6": {
+      "rule_id": "r-6a6b4e3db87145f6ac1525cb60e7ad8c",
+      "title": "【新番速递】已加入监听：药屋少女的呢喃 第三季",
+      "body": "字幕组：喵萌奶茶屋\n标题需含：药屋少女的呢喃、药师少女的独语、Kusuriya no Hitorigoto\n\n📺 目前检索到第 10 集，覆盖 4 个集号（07~10）（不代表全季总集数）\n下面共 4 条磁力，按集数从小到大：\n\n字幕形式（对应下方资源）：\n07~10 简日双语（喵萌奶茶屋）\n\n[07] 喵萌奶茶屋 · 简日双语 magnet:?xt=urn:btih:947e5c3d8e5fc9ebb7da091ca1560447cdfb4d36\n[08] 喵萌奶茶屋 · 简日双语 magnet:?xt=urn:btih:c8dc249a55346bc30725674d9e15b36d91a49731\n[09] 喵萌奶茶屋 · 简日双语 magnet:?xt=urn:btih:04f4907571a7561107829678a24ccac757dc7ea9\n[10] 喵萌奶茶屋 · 简日双语 magnet:?xt=urn:btih:624f930abd3417f29a41c70e376ffcdb97fa6d4e\n\n———\n以上是历史集，已经记下来了。以后只推新发布的集数，不会再重复推这些。",
+      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\"], \"include_any\": [\"药屋少女的呢喃\", \"药师少女的独语\", \"Kusuriya no Hitorigoto\"], \"keywords\": [\"药屋少女的呢喃\"], \"season\": 3, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简日内嵌\", \"简体\", \"简\"]}",
+      "summary_delivery": {
+        "state_key": "r-6a6b4e3db87145f6ac1525cb60e7ad8c|10|喵萌奶茶屋",
+        "group": "喵萌奶茶屋",
+        "fallback": false,
+        "episode_known": true,
+        "variant": "简日双语",
+        "btih": "624f930abd3417f29a41c70e376ffcdb97fa6d4e"
+      }
+    }
+  },
   "health": {
     "last_check": "2026-12-14T10:50:27+08:00",
     "matched": 98,
@@ -212,9 +231,106 @@
     "anbu-nekomoe|09": true,
     "seitokai-nekomoe|09": true,
     "kurumi-lvcha|11": true,
-    "seitokai-nekomoe|10": true
+    "seitokai-nekomoe|10": true,
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|10": true,
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|09": true,
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|08": true,
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|07": true
   },
-  "fallback_waiting": {},
+  "fallback_waiting": {
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|11": {
+      "first_seen": "2026-12-14T02:55:29.005301+00:00",
+      "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\"], \"include_any\": [\"药屋少女的呢喃\", \"药师少女的独语\", \"Kusuriya no Hitorigoto\"], \"keywords\": [\"药屋少女的呢喃\"], \"season\": 3, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简日内嵌\", \"简体\", \"简\"]}",
+      "candidate": {
+        "title": "【豌豆字幕组】[药屋少女的呢喃（药师少女的独语）/ Kusuriya no Hitorigoto S3][11(59)][简体][1080P][MP4]",
+        "author": "豌豆字幕组",
+        "category": "動畫",
+        "episode": "11",
+        "btih": "632872194091bedd387f2b2bb49aa76c1e591af4",
+        "magnet": "magnet:?xt=urn:btih:632872194091bedd387f2b2bb49aa76c1e591af4",
+        "link": "https://share.acgnx.se/show-632872194091bedd387f2b2bb49aa76c1e591af4.html",
+        "size": "370.8MB",
+        "_tier": 3,
+        "_rev": 1,
+        "_seen": "3:1",
+        "_variant": "简体",
+        "_rid": "r-6a6b4e3db87145f6ac1525cb60e7ad8c",
+        "_fallback": true,
+        "pub_dt": "2026-12-12T02:16:00+08:00"
+      },
+      "ready_at": "2026-12-21T02:55:29.005301+00:00",
+      "ready": false
+    },
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|53": {
+      "first_seen": "2026-12-14T02:55:29.005301+00:00",
+      "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\"], \"include_any\": [\"药屋少女的呢喃\", \"药师少女的独语\", \"Kusuriya no Hitorigoto\"], \"keywords\": [\"药屋少女的呢喃\"], \"season\": 3, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简日内嵌\", \"简体\", \"简\"]}",
+      "candidate": {
+        "title": "[绿茶字幕组] 药屋少女的呢喃 第三季 / Kusuriya no Hitorigoto [53][WebRip][1080p][简繁日内封]",
+        "author": "绿茶发布机",
+        "category": "動畫",
+        "episode": "53",
+        "btih": "66361f3057dbff3b6a7f1d533609a813792d40fa",
+        "magnet": "magnet:?xt=urn:btih:66361f3057dbff3b6a7f1d533609a813792d40fa",
+        "link": "https://share.acgnx.se/show-66361f3057dbff3b6a7f1d533609a813792d40fa.html",
+        "size": "431.3MB",
+        "_tier": 1,
+        "_rev": 1,
+        "_seen": "1:1",
+        "_variant": "简繁日内封",
+        "_rid": "r-6a6b4e3db87145f6ac1525cb60e7ad8c",
+        "_fallback": true,
+        "pub_dt": "2026-11-27T18:51:09+08:00"
+      },
+      "ready_at": "2026-12-21T02:55:29.005301+00:00",
+      "ready": false
+    },
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|54": {
+      "first_seen": "2026-12-14T02:55:29.005301+00:00",
+      "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\"], \"include_any\": [\"药屋少女的呢喃\", \"药师少女的独语\", \"Kusuriya no Hitorigoto\"], \"keywords\": [\"药屋少女的呢喃\"], \"season\": 3, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简日内嵌\", \"简体\", \"简\"]}",
+      "candidate": {
+        "title": "[绿茶字幕组] 药屋少女的呢喃 第三季 / Kusuriya no Hitorigoto [54][WebRip][1080p][简繁日内封]",
+        "author": "绿茶发布机",
+        "category": "動畫",
+        "episode": "54",
+        "btih": "f1f12b5cc97635eb96719cd54c527353bf7b5d1e",
+        "magnet": "magnet:?xt=urn:btih:f1f12b5cc97635eb96719cd54c527353bf7b5d1e",
+        "link": "https://share.acgnx.se/show-f1f12b5cc97635eb96719cd54c527353bf7b5d1e.html",
+        "size": "387.9MB",
+        "_tier": 1,
+        "_rev": 1,
+        "_seen": "1:1",
+        "_variant": "简繁日内封",
+        "_rid": "r-6a6b4e3db87145f6ac1525cb60e7ad8c",
+        "_fallback": true,
+        "pub_dt": "2026-11-27T18:50:58+08:00"
+      },
+      "ready_at": "2026-12-21T02:55:29.005301+00:00",
+      "ready": false
+    },
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|52": {
+      "first_seen": "2026-12-14T02:55:29.005301+00:00",
+      "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\"], \"include_any\": [\"药屋少女的呢喃\", \"药师少女的独语\", \"Kusuriya no Hitorigoto\"], \"keywords\": [\"药屋少女的呢喃\"], \"season\": 3, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简日内嵌\", \"简体\", \"简\"]}",
+      "candidate": {
+        "title": "[绿茶字幕组] 药屋少女的呢喃 第三季 / Kusuriya no Hitorigoto [52][WebRip][1080p][简繁日内封]",
+        "author": "绿茶发布机",
+        "category": "動畫",
+        "episode": "52",
+        "btih": "9618ba8fc9fb14125661d4750c5dbbd15f0be1ec",
+        "magnet": "magnet:?xt=urn:btih:9618ba8fc9fb14125661d4750c5dbbd15f0be1ec",
+        "link": "https://share.acgnx.se/show-9618ba8fc9fb14125661d4750c5dbbd15f0be1ec.html",
+        "size": "450.8MB",
+        "_tier": 1,
+        "_rev": 1,
+        "_seen": "1:1",
+        "_variant": "简繁日内封",
+        "_rid": "r-6a6b4e3db87145f6ac1525cb60e7ad8c",
+        "_fallback": true,
+        "pub_dt": "2026-11-11T20:48:05+08:00"
+      },
+      "ready_at": "2026-12-21T02:55:29.005301+00:00",
+      "ready": false
+    }
+  },
   "rule_health": {
     "kurumi-lvcha": {
       "successful_sources": 1,
@@ -255,7 +371,14 @@
       "51": "03"
     },
     "r-abe3333a695445369ff39b5c5c9cf539": {},
-    "r-f2da5e76bf8a45adb493023e6d1b5b3e": {}
+    "r-f2da5e76bf8a45adb493023e6d1b5b3e": {},
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
+      "59": "11",
+      "58": "10",
+      "57": "09",
+      "56": "08",
+      "55": "07"
+    }
   },
   "deliveries": {
     "seitokai-nekomoe|03|喵萌奶茶屋": {
@@ -484,6 +607,9 @@
     "seitokai-nekomoe": [
       "nekomoekissaten",
       "喵萌奶茶屋"
+    ],
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c": [
+      "喵萌奶茶屋"
     ]
   },
   "broadcast_news": {
@@ -565,6 +691,21 @@
           "pause_date_jst": "2026-11-28"
         }
       ],
+      "sequel": null,
+      "completion": null
+    },
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
+      "signature": "8d08b56ca1c1770dca0da8e29b3293d1603cda17036c3276df6b989a49dc9bc8",
+      "news_version": 5,
+      "sources": [],
+      "aliases": [
+        "药屋少女的呢喃"
+      ],
+      "status": "needs_source",
+      "errors": [],
+      "checked_at": "2026-12-14T02:55:28.827032+00:00",
+      "next_check": "2026-12-14T03:55:28.827032+00:00",
+      "events": [],
       "sequel": null,
       "completion": null
     }
