@@ -32,6 +32,7 @@ class TargetedSearch(unittest.TestCase):
         self.assertEqual(queries, ['demo', 'demo S3', 'demo Primary'])
         self.assertCountEqual([(x['_rid'], x['episode']) for x in result],
                               [('r','01'), ('r','07'), ('s','07')])
+        self.assertEqual(result.ambiguous, {})
         self.assertEqual(result.rule_sources['s']['successful_sources'], 3)
 
     def test_any_group_and_short_feed(self):

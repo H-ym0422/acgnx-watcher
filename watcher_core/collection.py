@@ -82,6 +82,7 @@ def collect(cfg: dict, *, api) -> list[dict]:
                 search(rule, kw, q)
             if kw in full_queries:
                 saturated.append((rule, kw))
+    broad_ids = set(all_items)
     for rule, kw in saturated:
         season = rule.get('season')
         if season:
@@ -111,7 +112,10 @@ def collect(cfg: dict, *, api) -> list[dict]:
             it['episode'] = api.release_identity.canonical_episode(it, rule, mapping)
             relaxed = dict(rule, season=0)
             if rule.get('season') and it['_season_evidence'] is None and (not rule.get('allow_unmarked_season')) and api.match_rule(it, relaxed):
-                ambiguous.setdefault(rid, []).append(it.get('episode') or it['btih'])
+                # Narrow queries often reach earlier seasons. Do not flag
+                # their unverified releases as new user-facing ambiguities.
+                if it['btih'] in broad_ids:
+                    ambiguous.setdefault(rid, []).append(it.get('episode') or it['btih'])
             if not api.episode_allowed(it.get('episode') or '', api.release_identity.effective_floor(rule, mapping)):
                 continue
             if api.match_rule(it, rule):
