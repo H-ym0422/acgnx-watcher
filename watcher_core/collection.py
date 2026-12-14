@@ -1,5 +1,6 @@
 """Fetch RSS sources, match rules and report per-rule source health."""
 from __future__ import annotations
+from collections import Counter
 from .rss_search import fetch_search_feed
 
 
@@ -41,32 +42,60 @@ def collect(cfg: dict, *, api) -> list[dict]:
                 seen.add(k)
                 uniq.append(k)
         return uniq[:4]
+    # The RSS endpoint returns at most 50 recent releases, including variants.
+    full_queries = {}
+
+    def search(rule, kw, q):
+        nonlocal successful_sources, failed_sources
+        rule_queries[rule['id']].add(q)
+        if q in seen_kw:
+            return
+        seen_kw.add(q)
+        body = fetch_search_feed(base, q, timeout, retry, proxy, api=api)
+        query_health[q] = api.valid_feed(body)
+        if api.valid_feed(body):
+            successful_sources += 1
+        else:
+            failed_sources += 1
+        got = api.parse_feed(body or '')
+        if body is None:
+            api.log.warning('关键词「%s」RSS 搜索失败：未获得有效订阅，不能视为没有资源', q)
+        elif not got and q == kw:
+            api.log.info('关键词「%s」本轮返回 0 条（站点偶发空结果，下轮重试）', kw)
+        for it in got:
+            if it['btih'] in all_items:
+                all_items[it['btih']]['from'].add('search')
+            else:
+                it['from'] = {'search'}
+                all_items[it['btih']] = it
+        api.time.sleep(0.5)
+        if len(got) >= 50 or (body and body.count('<item') >= 50):
+            full_queries[q] = got
+
+    # Fetch the broad feeds first so a slow supplemental search cannot starve
+    # the next subscription. Keep the original title for cross-group evidence.
+    saturated = []
     for rule in rules:
         rule_queries[rule['id']] = set()
         for kw in rule.get('keywords') or []:
             for q in _variants(kw):
-                rule_queries[rule['id']].add(q)
-                if q in seen_kw:
-                    continue
-                seen_kw.add(q)
-                body = fetch_search_feed(base, q, timeout, retry, proxy, api=api)
-                query_health[q] = api.valid_feed(body)
-                if api.valid_feed(body):
-                    successful_sources += 1
-                else:
-                    failed_sources += 1
-                got = api.parse_feed(body or '')
-                if body is None:
-                    api.log.warning('关键词「%s」RSS 搜索失败：未获得有效订阅，不能视为没有资源', q)
-                elif not got and q == kw:
-                    api.log.info('关键词「%s」本轮返回 0 条（站点偶发空结果，下轮重试）', kw)
-                for it in got:
-                    if it['btih'] in all_items:
-                        all_items[it['btih']]['from'].add('search')
-                    else:
-                        it['from'] = {'search'}
-                        all_items[it['btih']] = it
-            api.time.sleep(0.5)
+                search(rule, kw, q)
+            if kw in full_queries:
+                saturated.append((rule, kw))
+    for rule, kw in saturated:
+        season = rule.get('season')
+        if season:
+            search(rule, kw, f'{kw} S{season}')
+        groups = rule.get('group') or []
+        if not groups:
+            # Probe frequent groups without changing unrestricted selection.
+            names = Counter(api.actual_group(it) for it in full_queries[kw]
+                            if api.release_identity.is_animation(it))
+            groups = [name for name, _ in names.most_common() if name][:2]
+        for group in groups:
+            name = group.rstrip('*').strip()
+            if name:
+                search(rule, kw, f'{kw} {name}')
     skip_trad = s.get('skip_traditional_only', True)
     matched: list[dict] = []
     ambiguous = {}
