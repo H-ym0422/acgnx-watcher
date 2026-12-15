@@ -172,13 +172,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-15T14:56:03+08:00",
+    "last_check": "2026-12-15T15:02:22+08:00",
     "matched": 175,
     "successful_sources": 18,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-15T14:56:03+08:00",
+    "last_successful_check": "2026-12-15T15:02:22+08:00",
     "last_delivery": "2026-12-14T11:07:03+08:00"
   },
   "primary_episodes": {
@@ -263,38 +263,38 @@
     "kurumi-lvcha": {
       "successful_sources": 3,
       "failed_sources": 0,
-      "last_check": "2026-12-15T14:56:03+08:00",
+      "last_check": "2026-12-15T15:02:22+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-15T14:56:03+08:00"
+      "last_successful_check": "2026-12-15T15:02:22+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 2,
       "failed_sources": 0,
-      "last_check": "2026-12-15T14:56:03+08:00",
+      "last_check": "2026-12-15T15:02:22+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-15T14:56:03+08:00"
+      "last_successful_check": "2026-12-15T15:02:22+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 6,
       "failed_sources": 0,
-      "last_check": "2026-12-15T14:56:03+08:00",
+      "last_check": "2026-12-15T15:02:22+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-15T14:56:03+08:00"
+      "last_successful_check": "2026-12-15T15:02:22+08:00"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "successful_sources": 6,
       "failed_sources": 0,
-      "last_check": "2026-12-15T14:56:03+08:00",
+      "last_check": "2026-12-15T15:02:22+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-15T14:56:03+08:00"
+      "last_successful_check": "2026-12-15T15:02:22+08:00"
     }
   },
   "season_ambiguous": {},
@@ -723,8 +723,8 @@
       ],
       "status": "needs_source",
       "errors": [],
-      "checked_at": "2026-12-15T06:01:20.680495+00:00",
-      "next_check": "2026-12-15T07:01:20.680495+00:00",
+      "checked_at": "2026-12-15T07:02:22.649172+00:00",
+      "next_check": "2026-12-15T08:02:22.649172+00:00",
       "events": [],
       "sequel": null,
       "completion": null
