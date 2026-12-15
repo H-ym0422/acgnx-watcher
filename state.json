@@ -173,11 +173,11 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-16T05:10:24+08:00",
+    "last_check": "2026-12-16T05:15:33+08:00",
     "matched": 0,
     "successful_sources": 0,
     "failed_sources": 3,
-    "failures": 1,
+    "failures": 2,
     "status": "failed",
     "last_successful_check": "2026-12-16T05:05:50+08:00",
     "last_delivery": "2026-12-15T22:15:51+08:00"
@@ -241,36 +241,36 @@
     "kurumi-lvcha": {
       "successful_sources": 0,
       "failed_sources": 3,
-      "last_check": "2026-12-16T05:10:24+08:00",
+      "last_check": "2026-12-16T05:15:33+08:00",
       "ambiguous_episodes": [],
-      "failures": 1,
+      "failures": 2,
       "status": "failed",
       "last_successful_check": "2026-12-16T05:05:50+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 0,
       "failed_sources": 3,
-      "last_check": "2026-12-16T05:10:24+08:00",
+      "last_check": "2026-12-16T05:15:33+08:00",
       "ambiguous_episodes": [],
-      "failures": 1,
+      "failures": 2,
       "status": "failed",
       "last_successful_check": "2026-12-16T05:05:50+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 0,
       "failed_sources": 3,
-      "last_check": "2026-12-16T05:10:24+08:00",
+      "last_check": "2026-12-16T05:15:33+08:00",
       "ambiguous_episodes": [],
-      "failures": 1,
+      "failures": 2,
       "status": "failed",
       "last_successful_check": "2026-12-16T05:05:50+08:00"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "successful_sources": 0,
       "failed_sources": 3,
-      "last_check": "2026-12-16T05:10:24+08:00",
+      "last_check": "2026-12-16T05:15:33+08:00",
       "ambiguous_episodes": [],
-      "failures": 1,
+      "failures": 2,
       "status": "failed",
       "last_successful_check": "2026-12-16T05:05:50+08:00"
     }
