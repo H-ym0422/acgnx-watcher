@@ -22,7 +22,7 @@ def validate_config(cfg):
     for field, (lo, hi) in ranges.items():
         if field in settings and (type(settings[field]) is not int or not lo <= settings[field] <= hi):
             raise ConfigError(f'settings.{field}: 必须是 {lo}..{hi} 的整数')
-    for field in ['watch_global_feed', 'skip_traditional_only', 'broadcast_news_enabled']:
+    for field in ['resources_feishu_only', 'watch_global_feed', 'skip_traditional_only', 'broadcast_news_enabled']:
         if field in settings and type(settings[field]) is not bool:
             raise ConfigError(f'settings.{field}: 必须是布尔值')
     for field in ['proxy', 'title_prefix', 'webhook_url', 'pushplus_token', 'serverchan_sendkey',

@@ -252,7 +252,7 @@ class ResourceSafetyTests(unittest.TestCase):
         state = {}
         self.queue(state, item(btih='a' * 40), 'first')
         self.assertEqual(self.deliver(state), 1)
-        self.queue(state, item(btih='b' * 40), 'upgraded')
+        self.queue(state, dict(item(btih='b' * 40), _rev=2, _seen='1:2'), 'upgraded')
         self.assertEqual(self.deliver(state), 1)
         self.queue(state, item(btih='a' * 40), 'first again')
         self.assertEqual(self.deliver(state), 0)

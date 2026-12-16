@@ -312,6 +312,10 @@ def send_notification(title: str, body: str, s: dict) -> tuple[bool, str]:
     order = CHANNEL_ORDER if channel == "auto" else [channel]
 
     targets = [ch for ch in order if ch in CHANNEL_SENDER and (s.get(CHANNEL_FIELDS[ch]) or "").strip()]
+    if s.get("feishu_only"):
+        host = urllib.parse.urlparse((s.get("webhook_url") or "").strip()).hostname
+        targets = [ch for ch in targets if ch == "feishu_app" or
+                   (ch == "webhook" and host in {"open.feishu.cn", "open.larksuite.com"})]
     if not targets:
         log.warning("没有配置任何推送渠道，本条消息只打印到控制台：\n%s\n%s\n%s",
                     title, body, "-" * 60)
@@ -325,7 +329,8 @@ def send_notification(title: str, body: str, s: dict) -> tuple[bool, str]:
             ok, mid = bool(r), ""
         if ok:
             from .telegram_sync import mirror
-            mirror(title, body)
+            if not s.get("feishu_only"):
+                mirror(title, body)
             return True, mid
         log.warning("渠道「%s」没成功，尝试下一个…", CHANNEL_LABEL.get(ch, ch))
     return False, ""

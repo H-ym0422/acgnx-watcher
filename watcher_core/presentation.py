@@ -47,6 +47,8 @@ def build_push_content(item: dict, rule: dict, prefix: str, update: str='', *, a
         lines.append('集数：合集（标题里没写具体范围）')
     else:
         lines.append(f'集数：第 {ep} 集')
+    if item.get('_new_episodes'):
+        lines.append('新增集数：' + item['_new_episodes'])
     if item.get('size'):
         lines.append(f"大小：{item['size']}")
     if item.get('pub_dt'):
