@@ -145,6 +145,28 @@
       "fallback_any_group": true,
       "note": "",
       "season": 3
+    },
+    {
+      "id": "kusuriya-s3-half-baked-nyaa",
+      "name": "药屋少女的呢喃",
+      "enabled": true,
+      "keywords": [
+        "Kusuriya Half"
+      ],
+      "include_any": [
+        "Kusuriya no Hitorigoto",
+        "The Apothecary Diaries"
+      ],
+      "exclude_any": [],
+      "group": [
+        "Half-Baked"
+      ],
+      "season": 3,
+      "nyaa_only": true,
+      "fallback_any_group": false,
+      "variant_prefer": [],
+      "note": "仅 Nyaa · 从第 12 集起",
+      "from_episode": 12
     }
   ]
 }
