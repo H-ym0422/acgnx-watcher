@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 from .parsing import actual_group
+from . import coverage
 from .broadcast_news import record_notice_sent, notice_allowed
 from . import season_status, sequel, group_policy, broadcast_news
 
 
 def resource_receipt(item, state_key):
-    return {'state_key': state_key, 'group': actual_group(item), 'fallback': bool(item.get('_fallback')),
+    return {'state_key': state_key, 'medium': coverage.medium(item),
+            'version': f"{item['_tier']}:{item['_rev']}" if '_tier' in item and '_rev' in item else None, 'group': actual_group(item), 'fallback': bool(item.get('_fallback')),
             'episode_known': bool(item.get('episode')), 'variant': item.get('_variant') or '', 'btih': str(item.get('btih') or '').lower()}
 
 
@@ -58,12 +60,20 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
             continue
         if rule and message.get('source'):
             item = season_status.decorate(state, api.fallback_wait.thaw(message['source'], rule), rule)
+            if message.get('delivery') and '_tier' in item and '_rev' in item:
+                prior, bluray, added = coverage.compare(state, rule, item, message['delivery']['state_key'], sent_only=True)
+                if prior and not bluray and item['_tier'] >= prior[0] and item['_rev'] <= prior[1]:
+                    del pending[key]
+                    api.save_state(state)
+                    continue
+                if added:
+                    item['_new_episodes'] = added
             was_backfill = message['title'].startswith('【资源补档】') and '本季已完结' in message['body']
             abandonment_changed = bool(item.get('_group_abandonment')) and not group_policy.abandonment(state, rule, broadcast_news.now())
             if abandonment_changed:
                 item.pop('_group_abandonment', None)
                 message['source'].pop('_group_abandonment', None)
-            if bool(item.get('_completed_backfill')) != was_backfill or abandonment_changed:
+            if item.get('_new_episodes') or bool(item.get('_completed_backfill')) != was_backfill or abandonment_changed:
                 update = message.get('resource_update')
                 if update is None:
                     update = '·'.join(label for label in ('修正版', '更优字幕') if label in message['title'][:40])
@@ -75,7 +85,9 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
         api.save_state(state)
         budget.mark_attempt()
         try:
-            (ok, _) = api.send_notification(message['title'], message['body'], settings)
+            resource = message.get('delivery') or message.get('summary_delivery') or message.get('source')
+            route = dict(settings, feishu_only=True) if resource and settings.get('resources_feishu_only') else settings
+            (ok, _) = api.send_notification(message['title'], message['body'], route)
         except Exception:
             api.log.exception('Queued notification failed; retained for next cycle')
             ok = False
@@ -97,6 +109,7 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
                 hashes.update(value for value in [previous.get('btih'), delivery.get('btih')] if value)
                 receipts[delivery['state_key']] = {
                     **{k: v for k, v in delivery.items() if k != 'state_key'}, 'time': sent_at,
+                    'medium': 'bd' if previous.get('medium') == 'bd' else delivery.get('medium'),
                     'btih_history': sorted(hashes)}
                 state.setdefault('health', {})['last_delivery'] = sent_at
                 if rule and delivery.get('fallback') and message.get('source'):

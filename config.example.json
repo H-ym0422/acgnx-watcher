@@ -2,6 +2,7 @@
   "settings": {
     "interval_minutes": 5,
     "push_channel": "webhook",
+    "resources_feishu_only": false,
     "pushplus_token": "",
     "serverchan_sendkey": "",
     "webhook_url": "",

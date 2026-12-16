@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 from . import broadcast_news, season_status, sequel, group_policy
 from .outbox import resource_receipt
+from . import coverage
 from .subscription_state import sync_group_selections
 
 
@@ -52,8 +53,15 @@ def run_cycle(cfg: dict, state: dict, dry_run: bool=False, *, api) -> int:
         gk = api.group_key(m, rule_groups)
         groups.setdefault((m['_rid'], ep, gk), []).append(m)
 
-    def date_key(m: dict) -> float:
-        return -(m['pub_dt'].timestamp() if m.get('pub_dt') else 0)
+    def select(items):
+        best = api.best_of(items)
+        if coverage.medium(best) == 'web':
+            bd = [i for i in items if coverage.medium(i) == 'bd'
+                  and bool(i.get('_fallback')) == bool(best.get('_fallback'))
+                  and i['_tier'] == best['_tier'] and i['_rev'] == best['_rev']]
+            if bd:
+                return api.best_of(bd)
+        return best
 
     def ep_num(ep: str) -> int:
         mm = api.re.match('^(\\d+)', ep or '')
@@ -79,14 +87,19 @@ def run_cycle(cfg: dict, state: dict, dry_run: bool=False, *, api) -> int:
     else:
         cand_by_rid: dict[str, list[tuple[str, dict, str, str, str]]] = {}
         for ((rid, ep, gk), items) in groups.items():
-            best = api.best_of(items)
+            best = select(items)
             sk = f'{rid}|{ep}|{gk}' if gk else f'{rid}|{ep}'
             prev = api._seen_pair(api.state_store.previous_episode(policy_state, rid, ep, gk, api.group_eq))
             if api.outbox_policy.already_delivered({'rule_id': rid, 'source': best}, state):
                 continue
-            if prev is not None and best['_tier'] >= prev[0] and (best['_rev'] <= prev[1]):
+            covered, bluray, added = coverage.compare(policy_state, best['_rule'], best, sk)
+            if covered is not None:
+                prev = covered
+            if added:
+                best['_new_episodes'] = added
+            if prev is not None and not bluray and best['_tier'] >= prev[0] and (best['_rev'] <= prev[1]):
                 continue
-            updates = []
+            updates = ['蓝光版'] if bluray else []
             if prev is not None:
                 if best['_rev'] > prev[1]:
                     updates.append('修正版')

@@ -2,6 +2,8 @@
 
 ## Telegram 集成
 
+`outbox.py` 根据资源收据或来源识别资源通知，在发送和重试时读取 `resources_feishu_only`。`notifications.py` 仅对这些消息限定飞书渠道并跳过镜像，不关闭 `HYM_SYNC`。`coverage.py` 对照逐集基线和成功收据；队列复核只看成功收据，避免把等待重试当成送达。
+
 三个通知工作流使用 id-token 写权限申请短期 OIDC 令牌。机器人验证签名、受众、仓库 ID、分支和工作流路径。只有 watch 可以领取和回执私聊任务。Bot Token 与模型密钥保留在 Cloudflare，仓库无需配置。使用模拟凭据运行测试。
 
 ## 本地验证

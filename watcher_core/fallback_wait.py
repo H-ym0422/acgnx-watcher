@@ -29,7 +29,7 @@ def rank(item):
 
 def freeze(item):
     fields = ('title', 'author', 'category', 'episode', 'btih', 'magnet', 'link', 'size', '_fallback_days', '_group_abandonment', '_fallback_first_seen',
-              '_tier', '_rev', '_seen', '_variant', '_rid', '_fallback')
+              '_tier', '_rev', '_new_episodes', '_seen', '_variant', '_rid', '_fallback')
     value = {k: item[k] for k in fields if k in item}
     value['pub_dt'] = item['pub_dt'].isoformat() if item.get('pub_dt') else None
     return value
