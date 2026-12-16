@@ -182,24 +182,7 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {
-    "eae80d22f2ce165c870e48105440d18ad4d51ebc15d25b655562b4ecf84af2e8": {
-      "rule_id": "kusuriya-s3-half-baked-nyaa",
-      "title": "【资源补档】药屋少女的呢喃 第三季（Half-Baked）",
-      "body": "第 01～11 集 · Half-Baked · Nyaa\n01 · 字幕未标注 · 2.8 GiB\nhttps://nyaa.si/view/2171417\nmagnet:?xt=urn:btih:5a58acf3409766c624afb7c329c2929ba59be57a\n\n02 · 字幕未标注 · 2.2 GiB\nhttps://nyaa.si/view/2172789\nmagnet:?xt=urn:btih:5c4e4cb37e9790d23511a191cc1d188344c0104a\n\n03 · 字幕未标注 · 2.0 GiB\nhttps://nyaa.si/view/2175921\nmagnet:?xt=urn:btih:38dfe292bf8deafc41bb76d3ab4df6cf0b70eeb3\n\n04 · 字幕未标注 · 2.2 GiB\nhttps://nyaa.si/view/2178839\nmagnet:?xt=urn:btih:cfbaad0f180361bc8645525877075ecab96a6c7e\n\n05 · 字幕未标注 · 2.2 GiB\nhttps://nyaa.si/view/2181330\nmagnet:?xt=urn:btih:a5fed77dc8cc57524d3f8676f5f53c0de83b63aa\n\n06 · 字幕未标注 · 2.0 GiB\nhttps://nyaa.si/view/2183608\nmagnet:?xt=urn:btih:c474a999c719731ec00c355b7f294d9e8d2d9a53\n\n07 · 字幕未标注 · 2.3 GiB\nhttps://nyaa.si/view/2186461\nmagnet:?xt=urn:btih:7ebe6c477a6bf4aa2a8243168e0054bbd3c42db7\n\n08 · 字幕未标注 · 2.1 GiB\nhttps://nyaa.si/view/2189500\nmagnet:?xt=urn:btih:e441186da900c25efff198b03428875998ab023d\n\n09 · 字幕未标注 · 1.9 GiB\nhttps://nyaa.si/view/2192758\nmagnet:?xt=urn:btih:8ca119d7ea7dc2fb954eee590b7136c2a95debc5\n\n10 · 字幕未标注 · 1.9 GiB\nhttps://nyaa.si/view/2194353\nmagnet:?xt=urn:btih:46a264ab4ec0ca6bd061612f25ae0aee01177960\n\n11 · 字幕未标注 · 2.0 GiB\nhttps://nyaa.si/view/2197132\nmagnet:?xt=urn:btih:8d8d5f18fd1e7d16f9e2b6cf3fda3488415ed763",
-      "summary_delivery": {
-        "state_key": "kusuriya-s3-half-baked-nyaa|11|Half-Baked",
-        "medium": "",
-        "version": "0:1",
-        "group": "Half-Baked",
-        "fallback": false,
-        "episode_known": true,
-        "variant": "",
-        "btih": "8d8d5f18fd1e7d16f9e2b6cf3fda3488415ed763"
-      },
-      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": false, \"from_episode\": 12, \"group\": [\"Half-Baked\"], \"include_any\": [\"Kusuriya no Hitorigoto\", \"The Apothecary Diaries\"], \"keywords\": [\"Kusuriya Half\"], \"season\": 3, \"variant_prefer\": []}"
-    }
-  },
+  "pending_notifications": {},
   "health": {
     "last_check": "2026-12-16T21:00:03+08:00",
     "matched": 347,
@@ -208,7 +191,7 @@
     "failures": 0,
     "status": "ok",
     "last_successful_check": "2026-12-16T21:00:03+08:00",
-    "last_delivery": "2026-12-15T22:15:51+08:00"
+    "last_delivery": "2026-12-16T21:00:06+08:00"
   },
   "primary_episodes": {
     "kurumi-lvcha|01": true,
@@ -674,6 +657,19 @@
       "time": "2026-12-15T22:15:51+08:00",
       "btih_history": [
         "2aebd012f4c716294a0b0b943527709ddaa47ad1"
+      ]
+    },
+    "kusuriya-s3-half-baked-nyaa|11|Half-Baked": {
+      "medium": "",
+      "version": "0:1",
+      "group": "Half-Baked",
+      "fallback": false,
+      "episode_known": true,
+      "variant": "",
+      "btih": "8d8d5f18fd1e7d16f9e2b6cf3fda3488415ed763",
+      "time": "2026-12-16T21:00:06+08:00",
+      "btih_history": [
+        "8d8d5f18fd1e7d16f9e2b6cf3fda3488415ed763"
       ]
     }
   },
