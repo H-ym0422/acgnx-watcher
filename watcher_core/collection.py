@@ -9,7 +9,7 @@ def collect(cfg: dict, *, api) -> list[dict]:
     s = cfg['settings']
     rules = [r for r in cfg['rules'] if r.get('enabled', True)]
     (base, feed_body) = api.pick_base(cfg)
-    if base is None and not s.get('extra_rss_sites'):
+    if base is None and not s.get('extra_rss_sites') and not any(r.get('nyaa_only') for r in rules):
         api.log.error('所有镜像都不可用，本轮跳过（下轮会重试）')
         return api.health.CollectionResult(failed_sources=len(api.BASES))
     successful_sources = 0
@@ -78,15 +78,28 @@ def collect(cfg: dict, *, api) -> list[dict]:
     saturated = []
     for rule in rules:
         rule_queries[rule['id']] = set()
+        if rule.get('nyaa_only'):
+            continue
         for kw in rule.get('keywords') or []:
             for q in _variants(kw):
                 search(rule, kw, q)
             if kw in full_queries:
                 saturated.append((rule, kw))
     supplemental = {}
+    nyaa_items = {}
     for rule in rules:
         for term in (rule.get('keywords') or [rule.get('name')])[:1]:
             if not term:
+                continue
+            if rule.get('nyaa_only'):
+                token = ('nyaa_only', term)
+                rule_queries[rule['id']].add(token)
+                if term not in nyaa_items:
+                    _, rows = next(extra_search(term, dict(s, extra_rss_sites=['nyaa']), api))
+                    query_health[token] = rows is not None
+                    successful_sources += int(rows is not None)
+                    failed_sources += int(rows is None)
+                    nyaa_items[term] = [dict(it, **{'from': {'nyaa'}}) for it in rows or []]
                 continue
             if term not in supplemental:
                 supplemental[term] = list(extra_search(term, s, api))
@@ -126,8 +139,9 @@ def collect(cfg: dict, *, api) -> list[dict]:
         primary = list(rule.get('group') or [])
         use_fallback = bool(primary) and rule.get('fallback_any_group', True)
         mapping = dict(cfg.get('_episode_maps', {}).get(rid, {}))
-        mapping.update(api.release_identity.evidence_map(all_items.values(), rule))
-        for raw in all_items.values():
+        pool = nyaa_items.get((rule.get('keywords') or [rule.get('name')])[0], []) if rule.get('nyaa_only') else all_items.values()
+        mapping.update(api.release_identity.evidence_map(pool, rule))
+        for raw in pool:
             it = dict(raw)
             it['_season_evidence'] = api.release_identity.season_evidence(it, rule, mapping)
             it['episode'] = api.release_identity.canonical_episode(it, rule, mapping)

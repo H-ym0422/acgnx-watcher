@@ -58,6 +58,16 @@ class Management(unittest.TestCase):
             telegram_sync.process()
             self.assertIn('2026-12-01', exchange.call_args.kwargs['text'])
 
+    def test_scoped_source(self):
+        rule = {'id': 'n', 'keywords': ['Show'], 'include_any': ['Show'], 'nyaa_only': True}
+        item = {'title': 'Show - 03', 'episode': '03', 'btih': 'a'*40, 'author': ''}
+        with patch.object(aw, 'pick_base', return_value=(None, None)), patch(
+                'watcher_core.collection.extra_search', return_value=iter([('nyaa', [item])])) as search:
+            result = aw.collect({'settings': {}, 'rules': [rule]})
+            self.assertEqual(search.call_args.args[1]['extra_rss_sites'], ['nyaa'])
+            self.assertEqual(result[0]['from'], {'nyaa'})
+            self.assertEqual(result.rule_sources['n']['successful_sources'], 1)
+
     def test_cross_site(self):
         nyaa = '<item xmlns:n="https://nyaa.si/xmlns/nyaa"><title>Show - 03</title><n:infoHash>' + 'a'*40 + '</n:infoHash></item>'
         mikan = '<item><title>Show - 03</title><link>https://mikanani.me/Home/Episode/' + 'a'*40 + '</link></item>'
