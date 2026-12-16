@@ -42,12 +42,14 @@ class Request:
     backfill: str | None = None
 
     def summary(self):
-        labels = dict(search='仅查询', add='持续追番', pause='暂停', resume='恢复',
+        labels = dict(history='推送历史', resend='手动补发', reset='重置单集', search='仅查询', add='持续追番', pause='暂停', resume='恢复',
                       edit='修改', **{'del': '删除', 'list': '列表'})
         out = [f'识别结果：{labels[self.mode]}', f'番名/规则：{self.term}']
         if self.season is not None:
             out.append(f'季号：第 {self.season} 季')
-        if self.floor is not None:
+        if self.floor is not None and self.mode in ('history', 'reset', 'resend'):
+            out.append(f'集数：第 {self.floor} 集')
+        elif self.floor is not None:
             out.append(f'集数：第 {self.floor} 集' + (f'至第 {self.end} 集' if self.end is not None else '起（含该集）'))
         if self.groups or self.any_group:
             out.append('字幕组：' + ('任意' if self.any_group else '、'.join(self.groups)))
@@ -80,6 +82,27 @@ def normalize_title(title):
 
 def parse(title):
     text = normalize_title(title)
+    command = re.fullmatch(r'(?:请)?(?:帮我)?(重新推送|补发|重置|查询推送历史|推送历史|查看推送历史|查看)(.+)', text)
+    if command:
+        action, term = command[1], command[2].strip()
+        term = re.sub(r'已推送的全部记录$', '推送记录', term)
+        if action == '查看' and not re.search(r'(推送历史|推送记录)$', term):
+            action = ''
+        if action:
+            mode = {'重新推送': 'resend', '补发': 'resend', '重置': 'reset'}.get(action, 'history')
+            term = re.sub(r'(?:的)?(?:全部)?(?:已)?推送(?:历史|记录)$', '', term).strip()
+            ep = re.search(r'第(' + NUM + r')[集话]$', term)
+            if not ep and mode != 'history':
+                raise ValueError('请指定单集，例如：补发学生会有洞第三集')
+            if ep:
+                term = term[:ep.start()].strip()
+            season = re.search(r'第(' + NUM + r')季$', term)
+            if season:
+                term = term[:season.start()].strip()
+            if not term:
+                raise ValueError('请指定番名')
+            n = number(ep[1]) if ep else None
+            return Request(mode, term.strip('《》'), number(season[1]) if season else None, n, n)
     if re.search(r'字幕(?:格式|形式|类型)\s*(?:为|是|[:：])', text):
         raise ValueError('暂不支持在标题中设置字幕格式筛选，未添加或修改规则；请先查看逐集字幕类型再选组')
     polite = text.startswith('请')

@@ -1,7 +1,7 @@
 """Fetch RSS sources, match rules and report per-rule source health."""
 from __future__ import annotations
 from collections import Counter
-from .rss_search import fetch_search_feed
+from .rss_search import fetch_search_feed, extra_search
 
 
 def collect(cfg: dict, *, api) -> list[dict]:
@@ -9,7 +9,7 @@ def collect(cfg: dict, *, api) -> list[dict]:
     s = cfg['settings']
     rules = [r for r in cfg['rules'] if r.get('enabled', True)]
     (base, feed_body) = api.pick_base(cfg)
-    if base is None:
+    if base is None and not s.get('extra_rss_sites'):
         api.log.error('所有镜像都不可用，本轮跳过（下轮会重试）')
         return api.health.CollectionResult(failed_sources=len(api.BASES))
     successful_sources = 0
@@ -51,7 +51,7 @@ def collect(cfg: dict, *, api) -> list[dict]:
         if q in seen_kw:
             return
         seen_kw.add(q)
-        body = fetch_search_feed(base, q, timeout, retry, proxy, api=api)
+        body = fetch_search_feed(base, q, timeout, retry, proxy, api=api) if base else None
         query_health[q] = api.valid_feed(body)
         if api.valid_feed(body):
             successful_sources += 1
@@ -68,7 +68,8 @@ def collect(cfg: dict, *, api) -> list[dict]:
             else:
                 it['from'] = {'search'}
                 all_items[it['btih']] = it
-        api.time.sleep(0.5)
+        if base:
+            api.time.sleep(0.5)
         if len(got) >= 50 or (body and body.count('<item') >= 50):
             full_queries[q] = got
 
@@ -82,6 +83,26 @@ def collect(cfg: dict, *, api) -> list[dict]:
                 search(rule, kw, q)
             if kw in full_queries:
                 saturated.append((rule, kw))
+    supplemental = {}
+    for rule in rules:
+        for term in (rule.get('keywords') or [rule.get('name')])[:1]:
+            if not term:
+                continue
+            if term not in supplemental:
+                supplemental[term] = list(extra_search(term, s, api))
+            for site, items in supplemental[term]:
+                token = (site, term)
+                rule_queries[rule['id']].add(token)
+                if token in query_health:
+                    continue
+                query_health[token] = items is not None
+                if items is None:
+                    failed_sources += 1
+                    api.log.warning('%s RSS 搜索不可用', site)
+                    continue
+                successful_sources += 1
+                for it in items:
+                    all_items.setdefault(it['btih'], dict(it, **{'from': set()}))['from'].add(site)
     broad_ids = set(all_items)
     for rule, kw in saturated:
         season = rule.get('season')

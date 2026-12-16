@@ -40,6 +40,9 @@ def resolve_selector(request, api):
 
 
 def handle(request, event, event_name, api):
+    if request.mode in ('history', 'reset', 'resend'):
+        from .history import handle as manage
+        return manage(request, event, event_name, api)
     if request.mode == 'search':
         # Queries have no form fields: avoid silently ignoring competing conditions.
         if any(v for k, v in api.fields(event['issue'].get('body') or '').items() if not k.startswith('补充说明')):
