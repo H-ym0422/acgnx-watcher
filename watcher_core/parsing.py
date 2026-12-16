@@ -273,6 +273,23 @@ def parse_feed(xml_text: str) -> list[dict]:
             btih = m2.group(1).lower()
 
         when = None
+        nyaa = node.findtext('{https://nyaa.si/xmlns/nyaa}infoHash', '').strip()
+        mikan = re.fullmatch(r'https?://mikanani\.me/Home/Episode/([a-fA-F0-9]{40})', link)
+        if re.fullmatch('[0-9a-fA-F]{40}', nyaa):
+            btih = nyaa.lower()
+            magnet = 'magnet:?xt=urn:btih:' + btih
+            link = txt('guid')
+            size = node.findtext('{https://nyaa.si/xmlns/nyaa}size', size)
+        elif mikan:
+            btih = mikan[1].lower()
+            magnet = 'magnet:?xt=urn:btih:' + btih
+            stamp = node.findtext('./{*}torrent/{*}pubDate')
+            if stamp:
+                try:
+                    when = datetime.fromisoformat(stamp)
+                    when = when.astimezone(TZ8) if when.tzinfo else when.replace(tzinfo=TZ8)
+                except ValueError:
+                    pass
         if pub_raw:
             try:
                 when = parsedate_to_datetime(pub_raw).astimezone(TZ8)

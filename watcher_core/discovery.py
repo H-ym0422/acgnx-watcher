@@ -1,7 +1,7 @@
 """Search releases and build stable group-selection surveys and rules."""
 from __future__ import annotations
 from .subtitle_summary import subtitle_lines
-from .rss_search import fetch_search_feed
+from .rss_search import fetch_search_feed, extra_search
 
 
 def search(term: str, *, api) -> list[dict]:
@@ -16,12 +16,10 @@ def search(term: str, *, api) -> list[dict]:
     实测 50 → 100 条，覆盖明显更全。"""
     cfg = {'settings': {'request_timeout': 15, 'retry': 2, 'proxy': ''}, 'rules': []}
     (base, _) = api.aw.pick_base(cfg)
-    if base is None:
-        print('❌ 所有镜像都连不上，检查一下网络。')
-        return []
+    settings = api.aw.load_config()['settings'] if hasattr(api.aw, 'load_config') else {}
     merged: dict[str, dict] = {}
     successful_queries = 0
-    for kw in api._search_variants(term):
+    for kw in (api._search_variants(term) if base else []):
         body = fetch_search_feed(base, kw, api=api.aw)
         if body is None:
             continue
@@ -30,6 +28,11 @@ def search(term: str, *, api) -> list[dict]:
             merged.setdefault(it['btih'], it)
         if len(merged) >= 400:
             break
+    for site, items in extra_search(term, settings, api.aw):
+        if items is not None:
+            successful_queries += 1
+            for it in items:
+                merged.setdefault(it['btih'], it)
     if not successful_queries:
         raise RuntimeError('RSS 搜索接口不可用，无法查询资源或生成字幕组清单；这不代表没有资源，请稍后重试')
     return list(merged.values())

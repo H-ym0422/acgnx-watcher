@@ -61,7 +61,8 @@ class RssSearchTests(unittest.TestCase):
             self.assertTrue(result.global_feed_available)
             self.assertEqual(result.rule_sources['demo']['successful_sources'], expected)
 
-    def test_group_discovery_uses_shared_search_and_rejects_total_failure(self):
+    @patch.object(aw, 'load_config', return_value={'settings': {}})
+    def test_group_discovery_uses_shared_search_and_rejects_total_failure(self, config):
         with patch.object(aw, 'pick_base', return_value=(self.base, self.empty)), \
              patch.object(aw, 'http_get', return_value=self.fixture) as get:
             self.assertEqual(len(ar.search('示例动画')), 3)

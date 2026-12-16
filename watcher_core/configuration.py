@@ -29,6 +29,9 @@ def validate_config(cfg):
                   'dingtalk_secret', 'feishu_secret', 'feishu_app_id', 'feishu_app_secret', 'feishu_chat_id']:
         if field in settings and not isinstance(settings[field], str):
             raise ConfigError(f'settings.{field}: 必须是字符串')
+    sites = settings.get('extra_rss_sites', [])
+    if not isinstance(sites, list) or any(x not in ('nyaa', 'mikan') for x in sites) or len(set(sites)) != len(sites):
+        raise ConfigError('extra_rss_sites 仅允许 nyaa、mikan 且不能重复')
     if settings.get('first_run_mode', 'latest') not in ('latest', 'all', 'silent'):
         raise ConfigError('settings.first_run_mode: 仅支持 latest/all/silent')
     if settings.get('push_channel', 'auto') not in ('auto', 'webhook', 'pushplus', 'serverchan', 'feishu_app'):

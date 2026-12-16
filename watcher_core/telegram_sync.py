@@ -45,8 +45,10 @@ def process():
         return
     try:
         title = task["title"]
+        if title.startswith(("给我找 推送历史", "给我找 补发", "给我找 重置")):
+            title = title[4:].strip()
         request = parse(title)
-        if not request or request.mode not in ("add", "del", "pause", "resume", "edit", "search"):
+        if not request or request.mode not in ("add", "del", "pause", "resume", "edit", "search", "history", "resend", "reset"):
             raise ValueError("没有识别出追番指令，请写完整番名和操作。")
         if request.mode == "add" and not (request.groups or request.any_group):
             raise ValueError("请重新发送完整指令，并注明字幕组为某组或字幕组为任意。")
@@ -56,9 +58,10 @@ def process():
                  "sender": {"login": "telegram-owner"}}
         result = handle(request, event, "issues", api)
         if result["ok"]:
-            publish()
+            if request.mode not in ("history", "resend"):
+                publish()
             msg = "已执行\n" + request.summary()
-            if request.mode == "search":
+            if request.mode in ("search", "history", "resend", "reset"):
                 msg += "\n" + result["text"][:3000]
         else:
             msg = "执行未成功，请查看追番清单和工作流。"
