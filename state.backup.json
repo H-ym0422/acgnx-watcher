@@ -184,13 +184,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-17T21:06:16+08:00",
-    "matched": 346,
+    "last_check": "2026-12-17T21:12:18+08:00",
+    "matched": 347,
     "successful_sources": 27,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-17T21:06:16+08:00",
+    "last_successful_check": "2026-12-17T21:12:18+08:00",
     "last_delivery": "2026-12-16T21:00:06+08:00"
   },
   "primary_episodes": {
@@ -247,39 +247,63 @@
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|01": true,
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|11": true
   },
-  "fallback_waiting": {},
+  "fallback_waiting": {
+    "kurumi-lvcha|12": {
+      "first_seen": "2026-12-17T13:12:18.242078+00:00",
+      "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"绿茶字幕组\", \"绿茶发布机\"], \"include_any\": [\"久留美\"], \"keywords\": [\"久留美\"], \"season\": null, \"variant_prefer\": [\"简繁日内封\", \"简日内嵌\", \"简日双语\", \"简体\", \"简\"]}",
+      "candidate": {
+        "title": "[Nix-Raws] FX 战士久留美 / FX 战士久留美 / FX戦士くるみちゃん / FX Senshi Kurumi chan S01E12 [CR WEB-DL 1080p AVC AAC][简繁内封]",
+        "author": "MioBT鏡像",
+        "category": "RAW",
+        "episode": "12",
+        "btih": "af0971523a2266905b5039470f633d4481f53842",
+        "magnet": "magnet:?xt=urn:btih:af0971523a2266905b5039470f633d4481f53842",
+        "link": "https://share.acgnx.se/show-af0971523a2266905b5039470f633d4481f53842.html",
+        "size": "845.8MB",
+        "_tier": 4,
+        "_rev": 1,
+        "_seen": "4:1",
+        "_variant": "简繁内封",
+        "_rid": "kurumi-lvcha",
+        "_fallback": true,
+        "pub_dt": "2026-12-17T20:40:36+08:00"
+      },
+      "ready_at": "2026-12-24T13:12:18.242078+00:00",
+      "ready": false
+    }
+  },
   "rule_health": {
     "kurumi-lvcha": {
       "successful_sources": 5,
       "failed_sources": 0,
-      "last_check": "2026-12-17T21:06:16+08:00",
+      "last_check": "2026-12-17T21:12:18+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-17T21:06:16+08:00"
+      "last_successful_check": "2026-12-17T21:12:18+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 4,
       "failed_sources": 0,
-      "last_check": "2026-12-17T21:06:16+08:00",
+      "last_check": "2026-12-17T21:12:18+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-17T21:06:16+08:00"
+      "last_successful_check": "2026-12-17T21:12:18+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 8,
       "failed_sources": 0,
-      "last_check": "2026-12-17T21:06:16+08:00",
+      "last_check": "2026-12-17T21:12:18+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-17T21:06:16+08:00"
+      "last_successful_check": "2026-12-17T21:12:18+08:00"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "successful_sources": 8,
       "failed_sources": 0,
-      "last_check": "2026-12-17T21:06:16+08:00",
+      "last_check": "2026-12-17T21:12:18+08:00",
       "ambiguous_episodes": [
         "25-48",
         "40",
@@ -294,16 +318,16 @@
       ],
       "failures": 0,
       "status": "needs_confirmation",
-      "last_successful_check": "2026-12-17T21:06:16+08:00"
+      "last_successful_check": "2026-12-17T21:12:18+08:00"
     },
     "kusuriya-s3-half-baked-nyaa": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-17T21:06:16+08:00",
+      "last_check": "2026-12-17T21:12:18+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-17T21:06:16+08:00"
+      "last_successful_check": "2026-12-17T21:12:18+08:00"
     }
   },
   "season_ambiguous": {
@@ -798,8 +822,8 @@
       ],
       "status": "needs_source",
       "errors": [],
-      "checked_at": "2026-12-17T12:11:19.338781+00:00",
-      "next_check": "2026-12-17T13:11:19.338781+00:00",
+      "checked_at": "2026-12-17T13:12:17.970550+00:00",
+      "next_check": "2026-12-17T14:12:17.970550+00:00",
       "events": [],
       "sequel": null,
       "completion": null
