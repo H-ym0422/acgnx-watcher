@@ -78,12 +78,12 @@
     "anbu-nekomoe|08|NEST": "1:1",
     "seitokai-nekomoe|08|悠哈璃羽字幕社": "2:1",
     "seitokai-nekomoe|08|喵萌奶茶屋": "0:1",
-    "kurumi-lvcha|10|绿茶字幕组": "1:1",
+    "kurumi-lvcha|10|绿茶字幕组": "0:1",
     "anbu-nekomoe|09|NEST": "1:1",
     "seitokai-nekomoe|955c7db4a0558ec619fb840280d832f962f21606|Nipponsei": "999:1",
     "seitokai-nekomoe|972e4324102272c33fa584bc8806f0e3ebaf4e42|Nipponsei": "999:1",
     "seitokai-nekomoe|09|喵萌奶茶屋": "0:1",
-    "kurumi-lvcha|11|绿茶字幕组": "1:1",
+    "kurumi-lvcha|11|绿茶字幕组": "0:1",
     "seitokai-nekomoe|10|喵萌奶茶屋": "0:1",
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|10|喵萌奶茶屋": "0:1",
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|09|喵萌奶茶屋": "0:1",
@@ -106,7 +106,8 @@
     "kusuriya-s3-half-baked-nyaa|08|Half-Baked": "0:1",
     "kusuriya-s3-half-baked-nyaa|09|Half-Baked": "0:1",
     "kusuriya-s3-half-baked-nyaa|10|Half-Baked": "0:1",
-    "kusuriya-s3-half-baked-nyaa|11|Half-Baked": "0:1"
+    "kusuriya-s3-half-baked-nyaa|11|Half-Baked": "0:1",
+    "kurumi-lvcha|12|绿茶字幕组": "1:1"
   },
   "initialized": true,
   "unparsed": {
@@ -182,15 +183,118 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {},
+  "pending_notifications": {
+    "6388d844c6ca639c1749f57bcd2c74934b77dfb06b755f497b9a42d94391d4d3": {
+      "rule_id": "kurumi-lvcha",
+      "title": "【资源更新】（更优字幕）FX战士久留美 第11集（绿茶字幕组）",
+      "body": "字幕形式：简繁日内封\n集数：第 11 集\n大小：367.9 MiB\n发布：2026-12-18 13:59\n推送：2026-12-18 14:01（北京时间）\n\n发布标题：[绿茶字幕组] FX战士久留美 / FX Senshi Kurumi-chan [11][WebRip][1080p][简繁日内封]\n详情：https://nyaa.si/view/2198525\n磁力：\nmagnet:?xt=urn:btih:cb1bc1698bad8a88588cd2817e90914df89075af",
+      "source": {
+        "title": "[绿茶字幕组] FX战士久留美 / FX Senshi Kurumi-chan [11][WebRip][1080p][简繁日内封]",
+        "author": "",
+        "category": "",
+        "episode": "11",
+        "btih": "cb1bc1698bad8a88588cd2817e90914df89075af",
+        "magnet": "magnet:?xt=urn:btih:cb1bc1698bad8a88588cd2817e90914df89075af",
+        "link": "https://nyaa.si/view/2198525",
+        "size": "367.9 MiB",
+        "_tier": 0,
+        "_rev": 1,
+        "_seen": "0:1",
+        "_variant": "简繁日内封",
+        "_rid": "kurumi-lvcha",
+        "_fallback": false,
+        "pub_dt": "2026-12-18T13:59:19+08:00"
+      },
+      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"绿茶字幕组\", \"绿茶发布机\"], \"include_any\": [\"久留美\"], \"keywords\": [\"久留美\"], \"season\": null, \"variant_prefer\": [\"简繁日内封\", \"简日内嵌\", \"简日双语\", \"简体\", \"简\"]}",
+      "resource_update": "更优字幕",
+      "delivery": {
+        "state_key": "kurumi-lvcha|11|绿茶字幕组",
+        "medium": "web",
+        "version": "0:1",
+        "group": "绿茶字幕组",
+        "fallback": false,
+        "episode_known": true,
+        "variant": "简繁日内封",
+        "btih": "cb1bc1698bad8a88588cd2817e90914df89075af"
+      }
+    },
+    "b2eafa0ae3be03a1a51c01f6214dcb910ec37f4a16a551b7fdeeb3de132225b0": {
+      "rule_id": "kurumi-lvcha",
+      "title": "【资源更新】（更优字幕）FX战士久留美 第10集（绿茶字幕组）",
+      "body": "字幕形式：简繁日内封\n集数：第 10 集\n大小：397.2 MiB\n发布：2026-12-18 13:59\n推送：2026-12-18 14:01（北京时间）\n\n发布标题：[绿茶字幕组] FX战士久留美 / FX Senshi Kurumi-chan [10][WebRip][1080p][简繁日内封]\n详情：https://nyaa.si/view/2198526\n磁力：\nmagnet:?xt=urn:btih:a8647cc0176073ceffd764c5eaece0f3818bd74e",
+      "source": {
+        "title": "[绿茶字幕组] FX战士久留美 / FX Senshi Kurumi-chan [10][WebRip][1080p][简繁日内封]",
+        "author": "",
+        "category": "",
+        "episode": "10",
+        "btih": "a8647cc0176073ceffd764c5eaece0f3818bd74e",
+        "magnet": "magnet:?xt=urn:btih:a8647cc0176073ceffd764c5eaece0f3818bd74e",
+        "link": "https://nyaa.si/view/2198526",
+        "size": "397.2 MiB",
+        "_tier": 0,
+        "_rev": 1,
+        "_seen": "0:1",
+        "_variant": "简繁日内封",
+        "_rid": "kurumi-lvcha",
+        "_fallback": false,
+        "pub_dt": "2026-12-18T13:59:31+08:00"
+      },
+      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"绿茶字幕组\", \"绿茶发布机\"], \"include_any\": [\"久留美\"], \"keywords\": [\"久留美\"], \"season\": null, \"variant_prefer\": [\"简繁日内封\", \"简日内嵌\", \"简日双语\", \"简体\", \"简\"]}",
+      "resource_update": "更优字幕",
+      "delivery": {
+        "state_key": "kurumi-lvcha|10|绿茶字幕组",
+        "medium": "web",
+        "version": "0:1",
+        "group": "绿茶字幕组",
+        "fallback": false,
+        "episode_known": true,
+        "variant": "简繁日内封",
+        "btih": "a8647cc0176073ceffd764c5eaece0f3818bd74e"
+      }
+    },
+    "1f4c4fcb098c840a8403b342c45d75a458908d4ca3152d53a29a7dec8dd14491": {
+      "rule_id": "kurumi-lvcha",
+      "title": "【新番速递】FX战士久留美 第12集（绿茶字幕组）",
+      "body": "字幕形式：简日内嵌\n集数：第 12 集\n大小：328.6 MiB\n发布：2026-12-18 13:58\n推送：2026-12-18 14:01（北京时间）\n\n发布标题：[绿茶字幕组] FX战士久留美 / FX Senshi Kurumi-chan [12][WebRip][1080p][简日内嵌]\n详情：https://nyaa.si/view/2198523\n磁力：\nmagnet:?xt=urn:btih:048001b0d702883f35537d90f9d57db41b81dc15",
+      "source": {
+        "title": "[绿茶字幕组] FX战士久留美 / FX Senshi Kurumi-chan [12][WebRip][1080p][简日内嵌]",
+        "author": "",
+        "category": "",
+        "episode": "12",
+        "btih": "048001b0d702883f35537d90f9d57db41b81dc15",
+        "magnet": "magnet:?xt=urn:btih:048001b0d702883f35537d90f9d57db41b81dc15",
+        "link": "https://nyaa.si/view/2198523",
+        "size": "328.6 MiB",
+        "_tier": 1,
+        "_rev": 1,
+        "_seen": "1:1",
+        "_variant": "简日内嵌",
+        "_rid": "kurumi-lvcha",
+        "_fallback": false,
+        "pub_dt": "2026-12-18T13:58:54+08:00"
+      },
+      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"绿茶字幕组\", \"绿茶发布机\"], \"include_any\": [\"久留美\"], \"keywords\": [\"久留美\"], \"season\": null, \"variant_prefer\": [\"简繁日内封\", \"简日内嵌\", \"简日双语\", \"简体\", \"简\"]}",
+      "resource_update": "",
+      "delivery": {
+        "state_key": "kurumi-lvcha|12|绿茶字幕组",
+        "medium": "web",
+        "version": "1:1",
+        "group": "绿茶字幕组",
+        "fallback": false,
+        "episode_known": true,
+        "variant": "简日内嵌",
+        "btih": "048001b0d702883f35537d90f9d57db41b81dc15"
+      }
+    }
+  },
   "health": {
-    "last_check": "2026-12-18T13:56:20+08:00",
+    "last_check": "2026-12-18T14:01:17+08:00",
     "matched": 342,
     "successful_sources": 27,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-18T13:56:20+08:00",
+    "last_successful_check": "2026-12-18T14:01:17+08:00",
     "last_delivery": "2026-12-16T21:00:06+08:00"
   },
   "primary_episodes": {
@@ -245,65 +349,42 @@
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|03": true,
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|02": true,
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|01": true,
-    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|11": true
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|11": true,
+    "kurumi-lvcha|12": true
   },
-  "fallback_waiting": {
-    "kurumi-lvcha|12": {
-      "first_seen": "2026-12-17T13:12:18.242078+00:00",
-      "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"绿茶字幕组\", \"绿茶发布机\"], \"include_any\": [\"久留美\"], \"keywords\": [\"久留美\"], \"season\": null, \"variant_prefer\": [\"简繁日内封\", \"简日内嵌\", \"简日双语\", \"简体\", \"简\"]}",
-      "candidate": {
-        "title": "[Nix-Raws] FX 战士久留美 / FX 战士久留美 / FX戦士くるみちゃん / FX Senshi Kurumi chan S01E12 [CR WEB-DL 1080p AVC AAC][简繁内封]",
-        "author": "MioBT鏡像",
-        "category": "RAW",
-        "episode": "12",
-        "btih": "af0971523a2266905b5039470f633d4481f53842",
-        "magnet": "magnet:?xt=urn:btih:af0971523a2266905b5039470f633d4481f53842",
-        "link": "https://share.acgnx.se/show-af0971523a2266905b5039470f633d4481f53842.html",
-        "size": "845.8MB",
-        "_tier": 4,
-        "_rev": 1,
-        "_seen": "4:1",
-        "_variant": "简繁内封",
-        "_rid": "kurumi-lvcha",
-        "_fallback": true,
-        "pub_dt": "2026-12-17T20:40:36+08:00"
-      },
-      "ready_at": "2026-12-24T13:12:18.242078+00:00",
-      "ready": false
-    }
-  },
+  "fallback_waiting": {},
   "rule_health": {
     "kurumi-lvcha": {
       "successful_sources": 5,
       "failed_sources": 0,
-      "last_check": "2026-12-18T13:56:20+08:00",
+      "last_check": "2026-12-18T14:01:17+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-18T13:56:20+08:00"
+      "last_successful_check": "2026-12-18T14:01:17+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 4,
       "failed_sources": 0,
-      "last_check": "2026-12-18T13:56:20+08:00",
+      "last_check": "2026-12-18T14:01:17+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-18T13:56:20+08:00"
+      "last_successful_check": "2026-12-18T14:01:17+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 8,
       "failed_sources": 0,
-      "last_check": "2026-12-18T13:56:20+08:00",
+      "last_check": "2026-12-18T14:01:17+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-18T13:56:20+08:00"
+      "last_successful_check": "2026-12-18T14:01:17+08:00"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "successful_sources": 8,
       "failed_sources": 0,
-      "last_check": "2026-12-18T13:56:20+08:00",
+      "last_check": "2026-12-18T14:01:17+08:00",
       "ambiguous_episodes": [
         "25-48",
         "40",
@@ -318,16 +399,16 @@
       ],
       "failures": 0,
       "status": "needs_confirmation",
-      "last_successful_check": "2026-12-18T13:56:20+08:00"
+      "last_successful_check": "2026-12-18T14:01:17+08:00"
     },
     "kusuriya-s3-half-baked-nyaa": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-18T13:56:20+08:00",
+      "last_check": "2026-12-18T14:01:17+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-18T13:56:20+08:00"
+      "last_successful_check": "2026-12-18T14:01:17+08:00"
     }
   },
   "season_ambiguous": {
