@@ -104,4 +104,4 @@ fallback_wait.py 与 outbox_policy.py 共用复播时间下界，普通检查、
 
 周提醒回归包含：提前公告的一周停播只提醒一次、长停播每隔七天最多一次、错过的周不补发、失败不推进计时、兼容已有成功记录、日期变化仍限制频率、复播日停止、未知复播不提醒、发送前强制核对及陈旧／部分成功的资讯不能发送。
 
-完结和续季的回归测试分别位于 `tests/test_season_completion.py` 与 `tests/test_sequel_follow.py`，覆盖完结证据、归档特别篇分类、官宣去重、所有者确认、21 天等待、明确停做、原组资源暂存和确认后补发。续季规则通过 `sequel_parent` 区分；相关状态见[排障说明](recovery.md#官宣了却没收到续季消息)。
+`tests/test_cour.py` 覆盖分割放送、季度官网定位、双组提醒和本地 Git 并发写入。完结和续季的回归测试分别位于 `tests/test_season_completion.py` 与 `tests/test_sequel_follow.py`，覆盖完结证据、归档特别篇分类、官宣去重、所有者确认、21 天等待、明确停做、原组资源暂存和确认后补发。续季规则通过 `sequel_parent` 区分；相关状态见[排障说明](recovery.md#官宣了却没收到续季消息)。

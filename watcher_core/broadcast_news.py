@@ -275,17 +275,24 @@ def _strings(value):
 
 def discover(rule, client):
     query = base_name(rule)
-    keyword = display_name(rule) if rule.get('sequel_parent') else query
-    data = json.loads(client.fetch('https://api.bgm.tv/v0/search/subjects?limit=5',
-                                  {'keyword': keyword, 'filter': {'type': [2]}}))
-    title_key = lambda value: normalized(norm(sequel.unseasoned(value))) if rule.get('sequel_parent') else normalized(norm(value))
-    wanted = title_key(query)
-    candidates = [entry for entry in data.get('data', [])
-                  if wanted in {title_key(entry.get('name', '')), title_key(entry.get('name_cn', ''))}
-                  and (not rule.get('season') or any(extract_season(entry.get(k, '')) == rule['season'] for k in ('name', 'name_cn')))]
-    if not candidates:
+    season = sequel.rule_season(rule)
+    def clean(value):
+        return normalized(norm(sequel.unseasoned(value)))
+    candidates = []
+    for keyword in dict.fromkeys([display_name(rule), query]):
+        data = json.loads(client.fetch('https://api.bgm.tv/v0/search/subjects?limit=5',
+                                      {'keyword': keyword, 'filter': {'type': [2]}}))
+        for entry in data.get('data', []):
+            names = [entry.get(k) or '' for k in ('name', 'name_cn')]
+            seasons = {extract_season(n) for n in names} - {None}
+            if ((seasons or {1}) == {season} and clean(query) in {clean(n) for n in names}
+                    and entry.get('platform') in (None, '', 'TV')):
+                candidates.append(entry)
+        if candidates:
+            break
+    if len(candidates) != 1:
         return [], []
-    selected = max(candidates, key=lambda entry: entry.get('date') or '')
+    selected = candidates[0]
     subject = json.loads(client.fetch('https://api.bgm.tv/v0/subjects/' + str(int(selected['id']))))
     sources, aliases = [], [query, subject.get('name', ''), subject.get('name_cn', '')]
     for info in subject.get('infobox', []):
@@ -303,6 +310,11 @@ def source_news(source, aliases, client, at=None, follow_index=True, completions
     parsed = Page(body)
     source_identity = parsed.text[:500]
     if clues is not None:
+        if (any(norm(a) in norm(parsed.text) for a in aliases if a)
+                and (extract_season(parsed.text) or 1) == (season or 1)):
+            match = re.search(r'第2クール(?:は|[:：])?\s*(20\d\d)年(1[0-2]|0?[1-9])月(?:より|から)?放送', parsed.text)
+            if match:
+                clues['resume'] = {'resume_month': f'{match[1]}-{int(match[2]):02d}', 'source': source}
         finale_evidence.collect(parsed, source, clues)
     def read_document(value, url, identity=''):
         events.extend(parse_notice(value, url, aliases, at))
@@ -386,6 +398,8 @@ def source_news(source, aliases, client, at=None, follow_index=True, completions
 def _signature(rule):
     fields = {'name': base_name(rule), 'season': rule.get('season'),
               'sources': rule.get('broadcast_sources'), 'aliases': rule.get('broadcast_aliases')}
+    if rule.get('cour_break'):
+        fields['cour_break'] = rule['cour_break']
     if rule.get('verified_finale'):
         fields['verified_finale'] = rule['verified_finale']
     return hashlib.sha256(json.dumps(fields, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
@@ -395,6 +409,7 @@ def _refresh_rule(rule, previous, client, at, hours):
     signature = _signature(rule)
     old = previous if previous.get('signature') == signature else {}
     announcements, combined = [], []
+    resume = old.get('cour_resume')
     sources = rule.get('broadcast_sources') or old.get('sources') or []
     aliases = list(dict.fromkeys([base_name(rule), *(rule.get('broadcast_aliases') or []), *(old.get('aliases') or [])]))
     try:
@@ -408,6 +423,7 @@ def _refresh_rule(rule, previous, client, at, hours):
                 clues = {'packages': set(), 'titles': []}
                 found, missed = source_news(source, aliases, client, at, completions=completions,
                                             season=rule.get('season') or extract_season(base_name(rule)), sequels=sequels, announcements=announcements, clues=clues)
+                resume = clues.get('resume', resume)
                 if not announcements and not completions and not rule.get('verified_finale'):
                     evidence = finale_evidence.combine(clues, aliases, rule.get('season') or extract_season(base_name(rule)), client, at)
                     if evidence:
@@ -438,7 +454,7 @@ def _refresh_rule(rule, previous, client, at, hours):
         combined_hint = combined[0]
     else:
         combined_hint = None
-    return {'combined_hint': combined_hint, 'announcement': announcement, 'signature': signature, 'news_version': 5, 'sources': sources, 'aliases': aliases, 'status': status,
+    return {'cour_resume': resume, 'cour_break': rule.get('cour_break') or old.get('cour_break'), 'combined_hint': combined_hint, 'announcement': announcement, 'signature': signature, 'news_version': 5, 'sources': sources, 'aliases': aliases, 'status': status,
             'errors': errors, 'checked_at': at.isoformat(), 'next_check': (at + timedelta(hours=hours if status == 'ok' else 1)).isoformat(),
             'events': list(by_episode.values()),
             'sequel': sequel.merge([old.get('sequel'), *sequels]),
@@ -478,6 +494,8 @@ def refresh(cfg, state, at=None, client=None):
         completion = entry.get('completion') or {}
         latest = max(observed[rule['id']], default=0)
         expected = (entry.get('announcement') or entry.get('combined_hint') or {}).get('final_episode') or entry.get('expected_final')
+        if not expected and entry.get('cour_break'):
+            expected = entry['cour_break']['episode']
         if latest > entry.get('observed_max', 0) and latest >= (expected or 1) and (
                 not completion or latest == completion.get('final_episode')):
             return True
@@ -509,6 +527,20 @@ def refresh(cfg, state, at=None, client=None):
         entry['observed_max'] = max(observed[rid], default=0)
         enabled = rule.get('anibt_only') or ('anibt' in settings.get('extra_rss_sites', []) and not rule.get('nyaa_only'))
         finale.supplement(rule, entry, at, client, observed[rid], use_anibt=enabled)
+        part = entry.get('cour_break')
+        resume = entry.get('cour_resume')
+        if not part and resume and entry.get('expected_final') and entry.get('listing_day'):
+            gap = date.fromisoformat(resume['resume_month'] + '-01') - date.fromisoformat(entry['listing_day'])
+            if gap.days >= 28:
+                part = entry['cour_break'] = dict(resume, episode=entry['expected_final'])
+        if part:
+            expected = entry.get('expected_final')
+            if expected and season_status.final_episode(state, rid, rule, {'final_episode': expected}) <= part['episode']:
+                entry.pop('expected_final')
+            for key in ('completion', 'announcement', 'combined_hint'):
+                record = entry.get(key)
+                if record and season_status.final_episode(state, rid, rule, record) <= part['episode']:
+                    entry[key] = None
         return entry
 
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -528,6 +560,9 @@ def resume_floor(state, rid, episode):
         return None
     dates = [datetime.fromisoformat(event['resume_at']) for event in state.get('broadcast_news', {}).get(rid, {}).get('events', [])
              if event.get('resume_at') and (event['episode'] == '*' or wanted.intersection(numbers(event['episode']) or ()))]
+    part = state.get('broadcast_news', {}).get(rid, {}).get('cour_break')
+    if part and max(wanted) > part['episode']:
+        dates.append(datetime.fromisoformat(part['resume_month'] + '-01T00:00:00+09:00'))
     return max(dates) if dates else None
 
 

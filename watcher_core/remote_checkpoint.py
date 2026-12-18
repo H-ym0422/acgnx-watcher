@@ -30,10 +30,33 @@ def publish():
     if run(['status', '--porcelain', '--', *paths]):
         run(['add', '--', *paths])
         run(['commit', '-m', '保存通知检查点 [skip ci]', '--', *paths])
-    # A prior failed push may have left a clean worktree but unpushed commits.
-    run(['fetch', 'origin', 'main', '-q'])
-    if run(['rev-parse', 'HEAD']) == run(['rev-parse', 'origin/main']):
-        return
-    if run(['rev-list', '--count', 'HEAD..origin/main']) != '0':
-        run(['pull', '--rebase', '--autostash', 'origin', 'main'])
-    run(['push', 'origin', 'HEAD:main'])
+    sync(deadline)
+
+
+def sync(deadline=None):
+    deadline = deadline or time.monotonic() + 45
+
+    def run(args):
+        return git(args, deadline)
+
+    for attempt in range(3):
+        run(['fetch', 'origin', 'main', '-q'])
+        if run(['rev-parse', 'HEAD']) == run(['rev-parse', 'origin/main']):
+            return
+        if run(['rev-list', '--count', 'HEAD..origin/main']) != '0':
+            if run(['diff', '--name-only', 'HEAD...origin/main', '--', 'state.json', 'state.backup.json']):
+                raise RuntimeError('远端推送记录已变动，停止本轮，避免覆盖其他任务的收据')
+            if run(['diff', '--cached', '--name-only']):
+                raise RuntimeError('存在未提交的暂存文件，已停止状态写入')
+            try:
+                run(['merge', '--no-edit', '-m', '同步主分支并保留推送记录 [skip ci]', 'origin/main'])
+            except RuntimeError:
+                if Path('.git/MERGE_HEAD').exists():
+                    run(['merge', '--abort'])
+                raise
+        try:
+            run(['push', 'origin', 'HEAD:main'])
+            return
+        except RuntimeError:
+            if attempt == 2:
+                raise

@@ -3,7 +3,7 @@ from __future__ import annotations
 from .rules import display_name
 from .broadcast_news import note as broadcast_note
 from .delete_confirmation import delete_url
-from . import season_status, sequel
+from . import season_status, sequel, finale
 
 
 def last_delivery(deliveries, rid):
@@ -81,6 +81,11 @@ def render_watchlist(*, api) -> str:
         url = delete_url(r, repository)
         label = name + (f' · [删除]({url})' if url else '')
         status = '本季已完结·继续补档' if completed else '监听中'
+        part = finale.part_for(st, r)
+        if part and not completed and finale.delivered(st, r, part['episode']):
+            if st.get('broadcast_news', {}).get(rid, {}).get('observed_max', 0) <= part['episode']:
+                status = '阶段完结·等待续播'
+                notes.append(f"[{finale.part_text(part)}]({part['source']})")
         if not r.get('enabled', True):
             status = '已暂停（本季已完结）' if completed else '已暂停'
         out.append('| ' + ' | '.join(map(safe, [label, status, grp, latest, str(len(eps)), delivery_text, '、'.join(notes) or '—'])) + ' |')

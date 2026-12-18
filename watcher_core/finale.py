@@ -14,11 +14,15 @@ def listing(rule, client, at, *, anibt=False):
     name = display_name(rule)
     season = sequel.rule_season(rule)
 
+    def title_key(value):
+        return normalized(norm(sequel.unseasoned(value)))
+
+    titles = {title_key(value) for value in [name, *rule.get('broadcast_aliases', [])] if value}
+
     def matches_name(names):
         seasons = {extract_season(n) for n in names} - {None}
         return ((seasons or {1}) == {season}
-                and any(normalized(norm(sequel.unseasoned(n))) == normalized(norm(sequel.unseasoned(name)))
-                        for n in names))
+                and any(title_key(n) in titles for n in names))
 
     def matches(subject):
         return (subject.get('platform') == 'TV' and subject.get('type') == 2
@@ -76,13 +80,13 @@ def supplement(rule, entry, at, client, observed, *, use_anibt=False):
     if not observed or entry.get('completion'):
         return
     try:
-        record = listing(rule, client, at)
+        record = listing(dict(rule, broadcast_aliases=entry.get('aliases') or rule.get('broadcast_aliases', [])), client, at)
     except Exception as exc:
         entry['listing_error'] = type(exc).__name__
         record = None
     if not record and use_anibt:
         try:
-            record = listing(rule, client, at, anibt=True)
+            record = listing(dict(rule, broadcast_aliases=entry.get('aliases') or rule.get('broadcast_aliases', [])), client, at, anibt=True)
             if record:
                 entry.pop('listing_error', None)
                 entry['listing_lookup'] = 'anibt'
@@ -104,6 +108,19 @@ def supplement(rule, entry, at, client, observed, *, use_anibt=False):
             if not resume or resume.astimezone(JST).date() >= at.astimezone(JST).date():
                 return
     entry['completion'] = record
+
+
+def part_for(state, rule):
+    from . import broadcast_news as news
+    entry = state.get('broadcast_news', {}).get(rule['id'], {})
+    if entry.get('signature') == news._signature(rule) and entry.get('cour_break'):
+        return entry['cour_break']
+    return rule.get('cour_break')
+
+
+def part_text(part):
+    year, month = part['resume_month'].split('-')
+    return f'第一部分已结束，第二部分预计于{year}年{int(month)}月播出。原订阅将继续追更。'
 
 
 def announced_final(state, rule):
@@ -133,6 +150,9 @@ def announced_final(state, rule):
     if not record:
         return None
     final = season_status.final_episode(state, rule['id'], rule, record)
+    part = part_for(state, rule)
+    if part and final <= part['episode']:
+        return None
     if entry.get('observed_max', 0) > final:
         return None
     for event in entry.get('events', []):
@@ -150,6 +170,9 @@ def identity(state, rule, early=False):
     final = season_status.final_episode(state, rule['id'], rule, record) if record else None
     if not final and early:
         final = announced_final(state, rule)
+    part = part_for(state, rule)
+    if part and not final and state.get('broadcast_news', {}).get(rule['id'], {}).get('observed_max', 0) <= part['episode']:
+        return f"cour|{normalized(norm(sequel.unseasoned(display_name(rule))))}|{sequel.rule_season(rule)}|{part['episode']}"
     if final:
         return f"{normalized(norm(sequel.unseasoned(display_name(rule))))}|{sequel.rule_season(rule)}|{final}"
 
@@ -172,5 +195,9 @@ def enqueue_late(state, rules, enqueue):
         if key:
             total = key.split('|')[-1]
             title = f'【最终话】{display_name(rule)} 第{total}集（全{total}集）'
-            mid = enqueue(state, rule['id'], title, '本季已完结。最终话资源已推送，后续继续监听补档、修正版和特别篇。')
+            body = '本季已完结。最终话资源已推送，后续继续监听补档、修正版和特别篇。'
+            if key.startswith('cour|'):
+                title = f'【阶段完结】{display_name(rule)} 第{total}集'
+                body = part_text(part_for(state, rule))
+            mid = enqueue(state, rule['id'], title, body)
             state['pending_notifications'][mid]['finale_notice'] = key

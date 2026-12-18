@@ -79,14 +79,7 @@ jobs:
             git add state.json "我的番剧.md"
             if [ -f state.backup.json ]; then git add state.backup.json; fi
             git commit -m "更新进度 [skip ci]"
-            # ⚠️ 必须 rebase 后再推：每 5 分钟的 watcher 也会往 main 提交「更新进度」，
-            #    直接 push 会 non-fast-forward 失败 —— 而失败意味着**规则没存进仓库**，
-            #    但飞书通知已经发出去了，看着像成功了（2026-10-17 实测踩到）
-            git push 2>/dev/null || {
-              echo "首次推送被拒（可能有并发提交），rebase 后重试…"
-              git pull --rebase origin "${GITHUB_REF_NAME:-main}"
-              git push
-            }
+            python -c "from watcher_core.remote_checkpoint import sync; sync()"
             git fetch origin "${GITHUB_REF_NAME:-main}" -q
             if git diff --quiet HEAD "origin/${GITHUB_REF_NAME:-main}" -- config.json state.json "我的番剧.md"; then
               :
@@ -96,6 +89,7 @@ jobs:
             fi
             echo "state.json updated"
           else
-            echo "state.json unchanged, nothing to commit"
+            python -c "from watcher_core.remote_checkpoint import sync; sync()"
+            echo "state.json unchanged, checked pending commits"
           fi
 

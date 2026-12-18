@@ -128,6 +128,10 @@
     {
       "id": "r-6a6b4e3db87145f6ac1525cb60e7ad8c",
       "name": "药屋少女的呢喃",
+      "broadcast_sources": ["https://kusuriyanohitorigoto.jp/season3/onair/", "https://kusuriyanohitorigoto.jp/news/"],
+      "broadcast_aliases": ["薬屋のひとりごと", "薬屋のひとりごと 第3期"],
+      "season_start_episode": 49,
+      "cour_break": {"episode": 12, "resume_month": "2027-04", "source": "https://kusuriyanohitorigoto.jp/season3/onair/"},
       "enabled": true,
       "keywords": [
         "药屋少女的呢喃"
@@ -155,6 +159,10 @@
     {
       "id": "kusuriya-s3-half-baked-nyaa",
       "name": "药屋少女的呢喃",
+      "broadcast_sources": ["https://kusuriyanohitorigoto.jp/season3/onair/", "https://kusuriyanohitorigoto.jp/news/"],
+      "broadcast_aliases": ["薬屋のひとりごと", "薬屋のひとりごと 第3期"],
+      "season_start_episode": 49,
+      "cour_break": {"episode": 12, "resume_month": "2027-04", "source": "https://kusuriyanohitorigoto.jp/season3/onair/"},
       "enabled": true,
       "keywords": [
         "Kusuriya Half"

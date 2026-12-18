@@ -109,6 +109,9 @@ def confirmed(state, rid, rule=None, at=None):
         return None
     if datetime.fromisoformat(record['verified_at']) < datetime.fromisoformat(record['completed_after']):
         return None
+    part = (rule or {}).get('cour_break') or entry.get('cour_break')
+    if part and final_episode(state, rid, rule or {}, record) <= part['episode']:
+        return None
     return record
 
 

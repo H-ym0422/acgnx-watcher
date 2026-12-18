@@ -11,7 +11,9 @@ def build_push_content(item: dict, rule: dict, prefix: str, update: str='', *, a
     ep = item.get('episode') or ''
     rev = item.get('_rev', 1)
     completed = item.get('_completed_backfill')
-    if item.get('_finale'):
+    if item.get('_cour_text'):
+        prefix = '【阶段完结】'
+    elif item.get('_finale'):
         prefix = '【最终话】'
     elif completed:
         prefix = '【资源补档】'
@@ -27,7 +29,7 @@ def build_push_content(item: dict, rule: dict, prefix: str, update: str='', *, a
         episode = f'｜{label}'
         name = name if name.startswith('《') and name.endswith('》') else f'《{name}》'
     title = ' '.join(f'{prefix}{tag}{name}{episode}（{src}）'.split())[:120]
-    lines = []
+    lines = [item['_cour_text']] if item.get('_cour_text') else []
     if completed:
         lines.append('本季已完结，本次补档为动画特别篇。' if special else
                      f'状态：本季已完结（最终第{completed:02d}集）；本条为补档资源。')
