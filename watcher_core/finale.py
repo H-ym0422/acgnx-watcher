@@ -1,0 +1,113 @@
+"""Cross-check TV episode lists and deduplicate season finale notices."""
+from datetime import date, datetime, time, timedelta
+import json
+
+from . import season_status, sequel
+from .parsing import norm, extract_season
+from .rules import display_name, normalized
+from .release_identity import numbers
+
+
+def listing(rule, client, at):
+    from .broadcast_news import JST
+    name = display_name(rule)
+    season = sequel.rule_season(rule)
+
+    def matches(subject):
+        names = [subject.get(field) or '' for field in ('name_cn', 'name')]
+        seasons = {extract_season(n) for n in names} - {None}
+        return (subject.get('platform') == 'TV' and subject.get('type') == 2
+                and (seasons or {1}) == {season}
+                and any(normalized(norm(sequel.unseasoned(n))) == normalized(norm(sequel.unseasoned(name)))
+                        for n in names))
+
+    root = 'https://api.bgm.tv/v0/'
+    data = json.loads(client.fetch(root + 'search/subjects?limit=5',
+                                   {'keyword': name, 'filter': {'type': [2]}}))
+    candidates = [s for s in data['data'] if matches(s)]
+    if len(candidates) != 1:
+        return None
+    sid = int(candidates[0]['id'])
+    subject = json.loads(client.fetch(root + f'subjects/{sid}'))
+    total = subject.get('eps') or subject.get('total_episodes')
+    if not matches(subject) or not isinstance(total, int) or not 1 <= total <= 100:
+        return None
+    if subject.get('total_episodes') not in (None, 0, total):
+        return None
+    result = json.loads(client.fetch(root + f'episodes?subject_id={sid}&type=0&limit=100'))
+    rows = result['data']
+    if (result['total'] != total or len(rows) != total or any(e['type'] != 0 for e in rows)
+            or {e.get('ep') or e['sort'] for e in rows} != set(range(1, total + 1))):
+        return None
+    last = next(e for e in rows if (e.get('ep') or e['sort']) == total)
+    day = date.fromisoformat(last['airdate'])
+    if any(date.fromisoformat(e['airdate']) > day for e in rows):
+        return None
+    return {'final_episode': total, 'season': season, 'source': f'https://bgm.tv/subject/{sid}/ep',
+            'published_on': day.isoformat(), 'kind': 'listing', 'verified_at': at.isoformat(),
+            'completed_after': datetime.combine(day + timedelta(days=1), time(), JST).isoformat()}
+
+
+def supplement(rule, entry, at, client, observed):
+    from .broadcast_news import JST, event_time
+    manual = rule.get('verified_finale')
+    if manual and manual['title'] == display_name(rule):
+        boundary = datetime.combine(date.fromisoformat(manual['confirmed_on']), time(), JST)
+        if any(e['episode'] in ('*', f"{manual['episode']:02d}") and
+               (not event_time(e) or event_time(e) >= boundary) for e in entry.get('events', [])):
+            return
+        if boundary <= at and not entry.get('completion'):
+            entry['completion'] = dict(final_episode=manual['episode'], season=sequel.rule_season(rule),
+                                       source=manual['source'], published_on=manual['confirmed_on'],
+                                       kind='verified', verified_at=at.isoformat(), completed_after=boundary.isoformat())
+        return
+    if not observed or entry.get('completion'):
+        return
+    try:
+        record = listing(rule, client, at)
+    except Exception as exc:
+        entry['listing_error'] = type(exc).__name__
+        return
+    if not record:
+        return
+    final = record['final_episode']
+    entry['expected_final'] = final
+    if final not in observed or max(observed) > final or at < datetime.fromisoformat(record['completed_after']):
+        return
+    for event in entry.get('events', []):
+        if event['episode'] in ('*', f'{final:02d}'):
+            resume = event_time(event)
+            if not resume or resume.astimezone(JST).date() >= at.astimezone(JST).date():
+                return
+    entry['completion'] = record
+
+
+def identity(state, rule):
+    if not rule or not rule.get('enabled', True):
+        return None
+    record = season_status.confirmed(state, rule['id'], rule)
+    if record:
+        final = season_status.final_episode(state, rule['id'], rule, record)
+        return f"{normalized(norm(sequel.unseasoned(display_name(rule))))}|{sequel.rule_season(rule)}|{final}"
+
+
+def delivered(state, rule, final):
+    return any(k.startswith(rule['id'] + '|') and final in (numbers(k.split('|')[1]) or ())
+               for k in state.get('deliveries', {}))
+
+
+def due(state, rule, late):
+    key = identity(state, rule)
+    if key and key not in state.get('finale_notifications', {}):
+        if delivered(state, rule, int(key.split('|')[-1])) == late:
+            return key
+
+
+def enqueue_late(state, rules, enqueue):
+    for rule in rules:
+        key = due(state, rule, True)
+        if key:
+            total = key.split('|')[-1]
+            title = f'【最终话】{display_name(rule)} 第{total}集（全{total}集）'
+            mid = enqueue(state, rule['id'], title, '本季已完结。最终话资源已推送，后续继续监听补档、修正版和特别篇。')
+            state['pending_notifications'][mid]['finale_notice'] = key

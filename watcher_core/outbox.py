@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from .parsing import actual_group
-from . import coverage
+from . import coverage, finale
 from .broadcast_news import record_notice_sent, notice_allowed
 from . import season_status, sequel, group_policy, broadcast_news
 
@@ -56,6 +56,11 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
             api.log.info('资源季度或播出日程待确认，暂缓该集兜底重试')
             continue
         rule = active.get(message['rule_id']) if active else None
+        marker = message.get('finale_notice')
+        if marker and marker != finale.due(state, rule, True):
+            del pending[key]
+            api.save_state(state)
+            continue
         if rule and group_policy.premature(state, rule, message, broadcast_news.now()):
             continue
         if rule and message.get('source'):
@@ -73,7 +78,13 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
             if abandonment_changed:
                 item.pop('_group_abandonment', None)
                 message['source'].pop('_group_abandonment', None)
-            if item.get('_new_episodes') or bool(item.get('_completed_backfill')) != was_backfill or abandonment_changed:
+            final = item.get('_completed_backfill')
+            if (final and str(item.get('episode')).isdigit() and int(item['episode']) == final
+                    and not item.get('_fallback') and not message.get('resource_update') and item.get('_rev', 1) <= 1):
+                marker = finale.due(state, rule, False)
+                if marker:
+                    item['_finale'] = item.pop('_completed_backfill')
+            if marker or message['title'].startswith('【最终话】') or item.get('_new_episodes') or bool(item.get('_completed_backfill')) != was_backfill or abandonment_changed:
                 update = message.get('resource_update')
                 if update is None:
                     update = '·'.join(label for label in ('修正版', '更优字幕') if label in message['title'][:40])
@@ -85,13 +96,15 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
         api.save_state(state)
         budget.mark_attempt()
         try:
-            resource = message.get('delivery') or message.get('summary_delivery') or message.get('source')
+            resource = marker or message.get('delivery') or message.get('summary_delivery') or message.get('source')
             route = dict(settings, feishu_only=True) if resource and settings.get('resources_feishu_only') else settings
             (ok, _) = api.send_notification(message['title'], message['body'], route)
         except Exception:
             api.log.exception('Queued notification failed; retained for next cycle')
             ok = False
         if ok:
+            if marker:
+                state.setdefault('finale_notifications', {})[marker] = api.health.now()
             if message.get('sequel_notice'):
                 state.setdefault('sequel_notifications', {})[message['sequel_notice']] = api.health.now()
             if message.get('group_return_notice'):

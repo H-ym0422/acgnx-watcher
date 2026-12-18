@@ -11,7 +11,9 @@ def build_push_content(item: dict, rule: dict, prefix: str, update: str='', *, a
     ep = item.get('episode') or ''
     rev = item.get('_rev', 1)
     completed = item.get('_completed_backfill')
-    if completed:
+    if item.get('_finale'):
+        prefix = '【最终话】'
+    elif completed:
         prefix = '【资源补档】'
     elif item.get('_sequel_special_news'):
         prefix = '【新番速递】'
@@ -46,7 +48,10 @@ def build_push_content(item: dict, rule: dict, prefix: str, update: str='', *, a
     elif ep == '合集':
         lines.append('集数：合集（标题里没写具体范围）')
     else:
-        lines.append(f'集数：第 {ep} 集')
+        if item.get('_finale'):
+            lines.extend([f"集数：第{ep}集（全{item['_finale']}集）", '本季已完结，继续监听补档、修正版和特别篇。'])
+        else:
+            lines.append(f'集数：第 {ep} 集')
     if item.get('_new_episodes'):
         lines.append('新增集数：' + item['_new_episodes'])
     if item.get('size'):

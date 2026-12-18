@@ -57,6 +57,17 @@ def validate_config(cfg):
             if field == 'group' and any('|' in x for x in value):
                 raise ConfigError(f'{prefix}.group: 组名不能包含 |')
         from .broadcast_news import safe_url
+        if 'verified_finale' in rule:
+            from datetime import date
+            record = rule['verified_finale']
+            try:
+                if (not isinstance(record, dict) or type(record['episode']) is not int
+                        or not 1 <= record['episode'] <= 9999 or not isinstance(record['title'], str)
+                        or not isinstance(record['source'], str) or not safe_url(record['source'])):
+                    raise ValueError
+                date.fromisoformat(record['confirmed_on'])
+            except (ValueError, KeyError, TypeError):
+                raise ConfigError(f'{prefix}.verified_finale: 请核对番名、集号、确认日期与 HTTPS 出处')
         if any(not safe_url(url) for url in rule.get('broadcast_sources', [])):
             raise ConfigError(f'{prefix}.broadcast_sources: 必须是公开 HTTPS 地址')
         channels = rule.get('group_notice_sources', {})

@@ -371,6 +371,8 @@ def source_news(source, aliases, client, at=None, follow_index=True, completions
 def _signature(rule):
     fields = {'name': base_name(rule), 'season': rule.get('season'),
               'sources': rule.get('broadcast_sources'), 'aliases': rule.get('broadcast_aliases')}
+    if rule.get('verified_finale'):
+        fields['verified_finale'] = rule['verified_finale']
     return hashlib.sha256(json.dumps(fields, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
@@ -429,6 +431,16 @@ def refresh(cfg, state, at=None, client=None):
                 state.setdefault('broadcast_reminders', {}).setdefault(rid + '|' + event['episode'], {
                     'first_sent': legacy, 'last_sent': legacy, 'event_id': ident, 'resume_at': event.get('resume_at')})
     rules = [rule for rule in cfg.get('rules', []) if rule.get('enabled', True)]
+    observed = {r['id']: set() for r in rules}
+    for key in state.get('deliveries', {}):
+        rid, _, tail = key.partition('|')
+        if rid in observed:
+            observed[rid].update(numbers(tail.split('|')[0]) or ())
+    for item in cfg.get('_matches', []):
+        if (item.get('_rid') in observed and not item.get('_fallback')
+                and (extract_season(item.get('title', '')) or sequel.rule_season(item['_rule'])) == sequel.rule_season(item['_rule'])):
+            observed[item['_rid']].update(numbers(item.get('episode')) or ())
+
     def is_due(rule):
         entry = cache.get(rule['id'], {})
         if entry.get('news_version') != 5:
@@ -436,6 +448,9 @@ def refresh(cfg, state, at=None, client=None):
         if entry.get('signature') != _signature(rule):
             return True
         completion = entry.get('completion') or {}
+        latest = max(observed[rule['id']], default=0)
+        if not completion and latest > entry.get('observed_max', 0) and latest >= (entry.get('expected_final') or 1):
+            return True
         if entry.get('status') == 'ok' and completion.get('completed_after'):
             boundary = datetime.fromisoformat(completion['completed_after'])
             if datetime.fromisoformat(completion['verified_at']) < boundary <= at:
@@ -457,8 +472,16 @@ def refresh(cfg, state, at=None, client=None):
         return
     client = client or Client(settings.get('proxy', ''))
     hours = settings.get('broadcast_news_check_hours', 6)
+    def check(rule):
+        from . import finale
+        rid = rule['id']
+        entry = _refresh_rule(rule, cache.get(rid, {}), client, at, hours)
+        entry['observed_max'] = max(observed[rid], default=0)
+        finale.supplement(rule, entry, at, client, observed[rid])
+        return entry
+
     with ThreadPoolExecutor(max_workers=3) as pool:
-        jobs = [(rule, pool.submit(_refresh_rule, rule, cache.get(rule['id'], {}), client, at, hours)) for rule in due[:6]]
+        jobs = [(rule, pool.submit(check, rule)) for rule in due[:6]]
         for rule, job in jobs:
             try:
                 cache[rule['id']] = job.result()
