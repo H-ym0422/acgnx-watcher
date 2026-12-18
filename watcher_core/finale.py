@@ -104,6 +104,12 @@ def announced_final(state, rule):
         record = entry['completion']
     if not record and expected and entry.get('listing_day', '9999-12-31') <= at.astimezone(news.JST).date().isoformat():
         record = {'final_episode': expected}
+    if not record and not expected and entry.get('combined_hint'):
+        hint = entry['combined_hint']
+        day = date.fromisoformat(hint['event_day'])
+        if not 0 <= (at.astimezone(news.JST).date() - day).days <= 6:
+            return None
+        record = hint
     if not record:
         return None
     final = season_status.final_episode(state, rule['id'], rule, record)

@@ -205,6 +205,37 @@ class CompletionDeliveryTests(unittest.TestCase):
         entry.update(events=[], expected_final=13)
         self.assertIsNone(finale.announced_final(self.state, self.rule))
 
+    def test_fx_official_clues_without_manual_override_or_bangumi(self):
+        from watcher_core import finale
+        at = datetime.fromisoformat('2026-12-18T14:01:00+08:00')
+        root = 'https://fxkurumi-info.com/'
+        r = dict(self.rule, name='FX战士久留美', broadcast_sources=[root], broadcast_aliases=['FX戦士くるみちゃん'])
+        cfg = dict(settings={'broadcast_news_enabled': True}, rules=[r])
+        tv = dict(uniqueId='tv', title='TVアニメ「FX戦士くるみちゃん」最終回直前！上映会', date_y=2026, date_m=11, date_d=19)
+        live = dict(uniqueId='live', title='12月17日(木)20時30分よりWEBラジオ最終回直前生配信すたーと！',
+                    date_y=2026, date_m=12, date_d=14)
+        discs = 'FX戦士くるみちゃん 全巻購入特典 第1巻 収録内容：第1話〜第4話 第2巻 収録内容：第5話〜第8話 第3巻 収録内容：第9話〜第12話'
+
+        def simulate(rows, catalogue=discs):
+            state = {'deliveries': {'r|11|Primary': {}}}
+            pages = {root: '<nav><a href="/pkg/">Blu-ray</a></nav><script src="/news.module.js"></script>',
+                     root + 'news/newslist.json': json.dumps(rows), root + 'pkg/': catalogue}
+            bn.refresh(cfg, state, at, FakeClient(pages))
+            return state
+
+        with patch.object(bn, 'now', return_value=at):
+            state = simulate([tv, live])
+            self.assertEqual(finale.announced_final(state, r), 12)
+            self.assertIsNone(ss.confirmed(state, 'r', r, at))
+            entry = state['broadcast_news']['r']
+            entry['events'] = [dict(episode='12', resume_at=None)]
+            self.assertIsNone(finale.announced_final(state, r))
+            for rows, package in [([live], discs), ([tv], discs), ([tv, dict(live, date_y=2025)], discs),
+                                  ([tv, live], discs.replace('第5話', '第6話')),
+                                  ([tv, live], discs.replace('くるみちゃん', '別作品')),
+                                  ([tv, live], discs.replace('第3巻', '第4巻'))]:
+                self.assertIsNone(finale.announced_final(simulate(rows, package), r))
+
     def test_primary_group_first_finale(self):
         self.state['episodes'] = {'r|11|Primary': '1:1'}
         send = self.cycle([self.release()])
