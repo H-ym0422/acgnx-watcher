@@ -1,6 +1,7 @@
 """Cross-check TV episode lists and deduplicate season finale notices."""
 from datetime import date, datetime, time, timedelta
 import json
+from urllib.parse import quote
 
 from . import season_status, sequel
 from .parsing import norm, extract_season
@@ -8,31 +9,42 @@ from .rules import display_name, normalized
 from .release_identity import numbers
 
 
-def listing(rule, client, at):
+def listing(rule, client, at, *, anibt=False):
     from .broadcast_news import JST
     name = display_name(rule)
     season = sequel.rule_season(rule)
 
-    def matches(subject):
-        names = [subject.get(field) or '' for field in ('name_cn', 'name')]
+    def matches_name(names):
         seasons = {extract_season(n) for n in names} - {None}
-        return (subject.get('platform') == 'TV' and subject.get('type') == 2
-                and (seasons or {1}) == {season}
+        return ((seasons or {1}) == {season}
                 and any(normalized(norm(sequel.unseasoned(n))) == normalized(norm(sequel.unseasoned(name)))
                         for n in names))
 
+    def matches(subject):
+        return (subject.get('platform') == 'TV' and subject.get('type') == 2
+                and matches_name([subject.get(field) or '' for field in ('name_cn', 'name')]))
+
     root = 'https://api.bgm.tv/v0/'
-    data = json.loads(client.fetch(root + 'search/subjects?limit=5',
-                                   {'keyword': name, 'filter': {'type': [2]}}))
-    candidates = [s for s in data['data'] if matches(s)]
-    if len(candidates) != 1:
-        return None
-    sid = int(candidates[0]['id'])
+    expected = None
+    if anibt:
+        result = json.loads(client.fetch('https://anibt.net/api/bgm/search?q=' + quote(name, safe='')))
+        candidates = [s for s in result['data'] if matches_name([s.get('nameCn') or '', s.get('name') or ''])]
+        if result.get('ok') is not True or len(candidates) != 1:
+            return None
+        sid = int(candidates[0]['bgmId'])
+        expected = candidates[0].get('totalEpisodes')
+    else:
+        data = json.loads(client.fetch(root + 'search/subjects?limit=5',
+                                       {'keyword': name, 'filter': {'type': [2]}}))
+        candidates = [s for s in data['data'] if matches(s)]
+        if len(candidates) != 1:
+            return None
+        sid = int(candidates[0]['id'])
     subject = json.loads(client.fetch(root + f'subjects/{sid}'))
     total = subject.get('eps') or subject.get('total_episodes')
     if not matches(subject) or not isinstance(total, int) or not 1 <= total <= 100:
         return None
-    if subject.get('total_episodes') not in (None, 0, total):
+    if expected not in (None, 0, total) or subject.get('total_episodes') not in (None, 0, total):
         return None
     result = json.loads(client.fetch(root + f'episodes?subject_id={sid}&type=0&limit=100'))
     rows = result['data']
@@ -48,7 +60,7 @@ def listing(rule, client, at):
             'completed_after': datetime.combine(day + timedelta(days=1), time(), JST).isoformat()}
 
 
-def supplement(rule, entry, at, client, observed):
+def supplement(rule, entry, at, client, observed, *, use_anibt=False):
     from .broadcast_news import JST, event_time
     manual = rule.get('verified_finale')
     if manual and manual['title'] == display_name(rule):
@@ -67,7 +79,15 @@ def supplement(rule, entry, at, client, observed):
         record = listing(rule, client, at)
     except Exception as exc:
         entry['listing_error'] = type(exc).__name__
-        return
+        record = None
+    if not record and use_anibt:
+        try:
+            record = listing(rule, client, at, anibt=True)
+            if record:
+                entry.pop('listing_error', None)
+                entry['listing_lookup'] = 'anibt'
+        except Exception as exc:
+            entry['anibt_lookup_error'] = type(exc).__name__
     if not record:
         return
     final = record['final_episode']

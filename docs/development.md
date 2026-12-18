@@ -20,7 +20,7 @@ python check_workflows.py --require-bash
 
 ## 模块
 
-history.py 复用所有者校验和已确认的私聊任务。补发直接调用飞书，不写自动推送收据。rss_search.py 只访问固定补充站点；parsing.py 读取 Nyaa 的 infoHash 和蜜柑详情页哈希，合并后沿用原有规则。测试见 tests/test_history_sites.py。
+history.py 复用所有者校验和已确认的私聊任务。补发直接调用飞书，不写自动推送收据。rss_search.py 只访问固定补充站点；parsing.py 读取 Nyaa 的 infoHash、蜜柑详情页哈希和 AniBT 的 torrent/infohash，按站点与关键词复用请求，合并后沿用原有规则。测试见 tests/test_history_sites.py。
 
 | 文件 | 职责 |
 |---|---|

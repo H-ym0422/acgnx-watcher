@@ -1,6 +1,6 @@
 # ACGNX Watcher
 
-从 ACGNX、Nyaa 和蜜柑计划查找新番资源，按季度、集数和字幕组筛选。你可以只查一次，也可以持续追番，在有更新时收到提醒。
+从 ACGNX、Nyaa、蜜柑计划和 [AniBT](https://anibt.net/)查找新番资源，按季度、集数和字幕组筛选。你可以只查一次，也可以持续追番，在有更新时收到提醒。
 
 [我的番剧](我的番剧.md) · [完整指南](GUIDE.md) · [纯文本版](https://raw.githubusercontent.com/H-ym0422/acgnx-watcher/main/GUIDE.md)
 
@@ -37,7 +37,7 @@
 
 [查询、暂停、恢复和删除示例](GUIDE.md#自然语言操作)
 
-在同一季追多个发布组时，可以单独配置[仅限 Nyaa 的监听规则](docs/usage.md#自然语言标题)，其他订阅继续使用原来的来源。
+在同一季追多个发布组时，可以单独配置[仅限 Nyaa 或 AniBT 的监听规则](docs/usage.md#自然语言标题)，其他订阅继续使用原来的来源。
 
 ## 字幕组与等待期
 

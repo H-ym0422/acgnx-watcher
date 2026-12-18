@@ -30,8 +30,8 @@ def validate_config(cfg):
         if field in settings and not isinstance(settings[field], str):
             raise ConfigError(f'settings.{field}: 必须是字符串')
     sites = settings.get('extra_rss_sites', [])
-    if not isinstance(sites, list) or any(x not in ('nyaa', 'mikan') for x in sites) or len(set(sites)) != len(sites):
-        raise ConfigError('extra_rss_sites 仅允许 nyaa、mikan 且不能重复')
+    if not isinstance(sites, list) or any(x not in ('nyaa', 'mikan', 'anibt') for x in sites) or len(set(sites)) != len(sites):
+        raise ConfigError('extra_rss_sites 仅允许 nyaa、mikan、anibt 且不能重复')
     if settings.get('first_run_mode', 'latest') not in ('latest', 'all', 'silent'):
         raise ConfigError('settings.first_run_mode: 仅支持 latest/all/silent')
     if settings.get('push_channel', 'auto') not in ('auto', 'webhook', 'pushplus', 'serverchan', 'feishu_app'):
@@ -80,7 +80,9 @@ def validate_config(cfg):
             value = rule.get(field, 0)
             if type(value) is not int or not 0 <= value <= 9999:
                 raise ConfigError(f'{prefix}.{field}: 必须是 0..9999 的整数')
-        for field in ['nyaa_only', 'enabled', 'fallback_any_group', 'allow_unmarked_season']:
+        if rule.get('nyaa_only') and rule.get('anibt_only'):
+            raise ConfigError(f'{prefix}: nyaa_only 和 anibt_only 不能同时启用')
+        for field in ['nyaa_only', 'anibt_only', 'enabled', 'fallback_any_group', 'allow_unmarked_season']:
             if field in rule and type(rule[field]) is not bool:
                 raise ConfigError(f'{prefix}.{field}: 必须是布尔值')
     return cfg

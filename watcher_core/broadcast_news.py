@@ -507,7 +507,8 @@ def refresh(cfg, state, at=None, client=None):
         rid = rule['id']
         entry = _refresh_rule(rule, cache.get(rid, {}), client, at, hours)
         entry['observed_max'] = max(observed[rid], default=0)
-        finale.supplement(rule, entry, at, client, observed[rid])
+        enabled = rule.get('anibt_only') or ('anibt' in settings.get('extra_rss_sites', []) and not rule.get('nyaa_only'))
+        finale.supplement(rule, entry, at, client, observed[rid], use_anibt=enabled)
         return entry
 
     with ThreadPoolExecutor(max_workers=3) as pool:

@@ -4,12 +4,20 @@ from collections import Counter
 from .rss_search import fetch_search_feed, extra_search
 
 
+def exclusive(rule):
+    if rule.get('nyaa_only'):
+        return 'nyaa'
+    if rule.get('anibt_only'):
+        return 'anibt'
+    return None
+
+
 def collect(cfg: dict, *, api) -> list[dict]:
     """跑一轮抓取，返回所有命中的条目（已标注规则）。"""
     s = cfg['settings']
     rules = [r for r in cfg['rules'] if r.get('enabled', True)]
-    (base, feed_body) = api.pick_base(cfg)
-    if base is None and not s.get('extra_rss_sites') and not any(r.get('nyaa_only') for r in rules):
+    base, feed_body = (None, None) if rules and all(map(exclusive, rules)) else api.pick_base(cfg)
+    if base is None and not s.get('extra_rss_sites') and not any(map(exclusive, rules)):
         api.log.error('所有镜像都不可用，本轮跳过（下轮会重试）')
         return api.health.CollectionResult(failed_sources=len(api.BASES))
     successful_sources = 0
@@ -78,42 +86,38 @@ def collect(cfg: dict, *, api) -> list[dict]:
     saturated = []
     for rule in rules:
         rule_queries[rule['id']] = set()
-        if rule.get('nyaa_only'):
+        if exclusive(rule):
             continue
         for kw in rule.get('keywords') or []:
             for q in _variants(kw):
                 search(rule, kw, q)
             if kw in full_queries:
                 saturated.append((rule, kw))
-    supplemental = {}
-    nyaa_items = {}
+    supplemental, isolated, merged = {}, {}, set()
     for rule in rules:
-        for term in (rule.get('keywords') or [rule.get('name')])[:1]:
-            if not term:
-                continue
-            if rule.get('nyaa_only'):
-                token = ('nyaa_only', term)
-                rule_queries[rule['id']].add(token)
-                if term not in nyaa_items:
-                    _, rows = next(extra_search(term, dict(s, extra_rss_sites=['nyaa']), api))
-                    query_health[token] = rows is not None
-                    successful_sources += int(rows is not None)
-                    failed_sources += int(rows is None)
-                    nyaa_items[term] = [dict(it, **{'from': {'nyaa'}}) for it in rows or []]
-                continue
-            if term not in supplemental:
-                supplemental[term] = list(extra_search(term, s, api))
-            for site, items in supplemental[term]:
+        term = (rule.get('keywords') or [rule.get('name')])[0]
+        if not term:
+            continue
+        only = exclusive(rule)
+        sites = [only] if only else s.get('extra_rss_sites', [])
+        missing = [site for site in sites if (site, term) not in supplemental]
+        if missing:
+            for site, rows in extra_search(term, dict(s, extra_rss_sites=missing), api):
                 token = (site, term)
-                rule_queries[rule['id']].add(token)
-                if token in query_health:
-                    continue
-                query_health[token] = items is not None
-                if items is None:
-                    failed_sources += 1
+                supplemental[token] = rows
+                query_health[token] = rows is not None
+                successful_sources += int(rows is not None)
+                failed_sources += int(rows is None)
+                if rows is None:
                     api.log.warning('%s RSS 搜索不可用', site)
-                    continue
-                successful_sources += 1
+        for site in sites:
+            token = (site, term)
+            rule_queries[rule['id']].add(token)
+            items = supplemental.get(token) or []
+            if only:
+                isolated[rule['id']] = [dict(it, **{'from': {site}}) for it in items]
+            elif token not in merged:
+                merged.add(token)
                 for it in items:
                     all_items.setdefault(it['btih'], dict(it, **{'from': set()}))['from'].add(site)
     broad_ids = set(all_items)
@@ -139,7 +143,7 @@ def collect(cfg: dict, *, api) -> list[dict]:
         primary = list(rule.get('group') or [])
         use_fallback = bool(primary) and rule.get('fallback_any_group', True)
         mapping = dict(cfg.get('_episode_maps', {}).get(rid, {}))
-        pool = nyaa_items.get((rule.get('keywords') or [rule.get('name')])[0], []) if rule.get('nyaa_only') else all_items.values()
+        pool = isolated.get(rid, []) if exclusive(rule) else all_items.values()
         mapping.update(api.release_identity.evidence_map(pool, rule))
         for raw in pool:
             it = dict(raw)
@@ -162,15 +166,15 @@ def collect(cfg: dict, *, api) -> list[dict]:
             if fallback and primary:
                 if api.group_key(it, primary) in primary:
                     fallback = False
-            variant = api.extract_variant(it['title'])
+            variant = api.extract_variant(it['title']) or it.get('_variant', '')
             if skip_trad and api.is_traditional_only(variant):
                 continue
             m = dict(it)
             m['_rule'] = rule
             m['_rid'] = rid
-            m['_tier'] = api.get_variant_tier(it['title'], rule.get('variant_prefer') or [])
+            m['_tier'] = api.get_variant_tier(it['title'] + (' ' + variant if it.get('_anibt') else ''), rule.get('variant_prefer') or [])
             m['_variant'] = variant
-            m['_rev'] = api.get_revision(it['title'])
+            m['_rev'] = max(api.get_revision(it['title']), it.get('_anibt_revision', 1))
             m['_seen'] = f"{m['_tier']}:{m['_rev']}"
             m['_fallback'] = fallback
             matched.append(m)
