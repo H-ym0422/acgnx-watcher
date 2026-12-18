@@ -185,13 +185,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-19T00:36:23+08:00",
+    "last_check": "2026-12-19T00:41:26+08:00",
     "matched": 398,
     "successful_sources": 31,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-19T00:36:23+08:00",
+    "last_successful_check": "2026-12-19T00:41:26+08:00",
     "last_delivery": "2026-12-18T14:01:49+08:00"
   },
   "primary_episodes": {
@@ -278,20 +278,20 @@
       "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"NEST\"], \"include_any\": [\"暗部\"], \"keywords\": [\"暗部\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简体\", \"简\"]}",
       "candidate": {
         "title": "[Nix-Raws] 某暗部的少女共栖 / 暗部共生少女 / とある暗部の少女共栖 / Toaru Anbu no Shoujo Kyousei S01E10 [CR WEB-DL 1080p AVC AAC][简繁内封]",
-        "author": "",
-        "category": "",
+        "author": "MioBT鏡像",
+        "category": "RAW",
         "episode": "10",
         "btih": "6b5153ea7d709b283b81e3edb659c0a18b9472bb",
         "magnet": "magnet:?xt=urn:btih:6b5153ea7d709b283b81e3edb659c0a18b9472bb",
-        "link": "https://mikanani.me/Home/Episode/6b5153ea7d709b283b81e3edb659c0a18b9472bb",
-        "size": "",
+        "link": "https://share.acgnx.se/show-6b5153ea7d709b283b81e3edb659c0a18b9472bb.html",
+        "size": "868.8MB",
         "_tier": 3,
         "_rev": 1,
         "_seen": "3:1",
         "_variant": "简繁内封",
         "_rid": "anbu-nekomoe",
         "_fallback": true,
-        "pub_dt": "2026-12-18T23:35:11.586197+08:00"
+        "pub_dt": "2026-12-19T00:00:50+08:00"
       },
       "broadcast_not_before": "2026-12-25T15:00:00+00:00",
       "ready_at": "2026-12-25T15:36:21.821357+00:00",
@@ -302,34 +302,34 @@
     "kurumi-lvcha": {
       "successful_sources": 6,
       "failed_sources": 0,
-      "last_check": "2026-12-19T00:36:23+08:00",
+      "last_check": "2026-12-19T00:41:26+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-19T00:36:23+08:00"
+      "last_successful_check": "2026-12-19T00:41:26+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 5,
       "failed_sources": 0,
-      "last_check": "2026-12-19T00:36:23+08:00",
+      "last_check": "2026-12-19T00:41:26+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-19T00:36:23+08:00"
+      "last_successful_check": "2026-12-19T00:41:26+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-19T00:36:23+08:00",
+      "last_check": "2026-12-19T00:41:26+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-19T00:36:23+08:00"
+      "last_successful_check": "2026-12-19T00:41:26+08:00"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-19T00:36:23+08:00",
+      "last_check": "2026-12-19T00:41:26+08:00",
       "ambiguous_episodes": [
         "25-48",
         "40",
@@ -344,16 +344,16 @@
       ],
       "failures": 0,
       "status": "needs_confirmation",
-      "last_successful_check": "2026-12-19T00:36:23+08:00"
+      "last_successful_check": "2026-12-19T00:41:26+08:00"
     },
     "kusuriya-s3-half-baked-nyaa": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-19T00:36:23+08:00",
+      "last_check": "2026-12-19T00:41:26+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-19T00:36:23+08:00"
+      "last_successful_check": "2026-12-19T00:41:26+08:00"
     }
   },
   "season_ambiguous": {
