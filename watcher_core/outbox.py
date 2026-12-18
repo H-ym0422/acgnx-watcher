@@ -78,12 +78,13 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
             if abandonment_changed:
                 item.pop('_group_abandonment', None)
                 message['source'].pop('_group_abandonment', None)
-            final = item.get('_completed_backfill')
+            final = item.get('_completed_backfill') or finale.announced_final(state, rule)
             if (final and str(item.get('episode')).isdigit() and int(item['episode']) == final
                     and not item.get('_fallback') and not message.get('resource_update') and item.get('_rev', 1) <= 1):
                 marker = finale.due(state, rule, False)
                 if marker:
-                    item['_finale'] = item.pop('_completed_backfill')
+                    item['_finale'] = final
+                    item['_season_finished'] = bool(item.pop('_completed_backfill', None))
             if marker or message['title'].startswith('【最终话】') or item.get('_new_episodes') or bool(item.get('_completed_backfill')) != was_backfill or abandonment_changed:
                 update = message.get('resource_update')
                 if update is None:

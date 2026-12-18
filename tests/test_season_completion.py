@@ -178,6 +178,33 @@ class CompletionDeliveryTests(unittest.TestCase):
             bn.refresh(dict(self.cfg, _matches=[self.release()]), snapshot, AT, FakeClient(pages))
             self.assertEqual(bool(ss.confirmed(snapshot, 'r', self.rule, AT)), expected)
 
+    def test_official_embedded_post_marks_release_before_completion_without_second_notice(self):
+        source = self.rule['broadcast_sources'][0]
+        post = '<blockquote class="twitter-tweet">TVアニメ 生徒会にも穴はある AT-X 最終回 第十二話 放送開始！</blockquote>'
+        self.cfg['settings']['broadcast_news_enabled'] = True
+        bn.refresh(self.cfg, self.state, AT, FakeClient({source: post}))
+        self.cfg['settings']['broadcast_news_enabled'] = False
+        entry = self.state['broadcast_news']['r']
+        entry['completion'] = None
+        self.assertEqual(entry['announcement']['final_episode'], 12)
+        send = self.cycle([self.release()])
+        send.assert_called_once()
+        title, body, _ = send.call_args.args
+        self.assertIn('【最终话】', title)
+        self.assertIn('全12集', body)
+        self.assertNotIn('已完结', body)
+        self.state['broadcast_news']['r']['completion'] = state_for()['broadcast_news']['r']['completion']
+        self.cycle([]).assert_not_called()
+
+    def test_delayed_or_conflicting_announcement_is_not_used_for_early_release(self):
+        entry = self.state['broadcast_news']['r']
+        entry.update(completion=None, announcement={'final_episode': 12},
+                     events=[dict(episode='12', resume_at=None)])
+        from watcher_core import finale
+        self.assertIsNone(finale.announced_final(self.state, self.rule))
+        entry.update(events=[], expected_final=13)
+        self.assertIsNone(finale.announced_final(self.state, self.rule))
+
     def test_primary_group_first_finale(self):
         self.state['episodes'] = {'r|11|Primary': '1:1'}
         send = self.cycle([self.release()])

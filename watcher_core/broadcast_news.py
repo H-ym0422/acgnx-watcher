@@ -293,7 +293,7 @@ def discover(rule, client):
     return list(dict.fromkeys(sources))[:2], list(dict.fromkeys(alias for alias in aliases if alias))
 
 
-def source_news(source, aliases, client, at=None, follow_index=True, completions=None, season=None, sequels=None):
+def source_news(source, aliases, client, at=None, follow_index=True, completions=None, season=None, sequels=None, announcements=None):
     body = client.fetch(source)
     events, candidates, failures = [], [], 0
     endings, upcoming = [], []
@@ -302,7 +302,7 @@ def source_news(source, aliases, client, at=None, follow_index=True, completions
     def read_document(value, url, identity=''):
         events.extend(parse_notice(value, url, aliases, at))
         if completions is not None:
-            record = season_status.parse(value, url, aliases, at or now(), season)
+            record = season_status.parse(value, url, aliases, at or now(), season, announcements)
             if record:
                 completions.append(record)
         if sequels is not None:
@@ -311,6 +311,9 @@ def source_news(source, aliases, client, at=None, follow_index=True, completions
                 sequels.append(record)
     if re.search(r'article_id=|[?&]id=|/index\d+[.]html|/details/|/news/detail[_/-]', source) or re.search(r'news[_-]detail[^>]*content|newsArticle__cont', body):
         read_document(body, source)
+    if announcements is not None:
+        for post in re.findall(r'<blockquote[^>]*twitter-tweet[^>]*>(.*?)</blockquote>', body, re.I | re.S):
+            season_status.parse(post, source, aliases, at or now(), season, announcements)
     for href, title in parsed.links:
         target = urllib.parse.urljoin(source, href)
         if (CHANGE.search(title) or PAUSE.search(title) or re.search(r'放送再開|恢复播出|恢復播出|复播|復播', title)) and safe_url(target) and urllib.parse.urlsplit(target).netloc == urllib.parse.urlsplit(source).netloc:
@@ -327,7 +330,7 @@ def source_news(source, aliases, client, at=None, follow_index=True, completions
                                     and urllib.parse.urljoin(source, href) != source))
         for index in indexes[:2]:
             try:
-                found, missed = source_news(index, aliases, client, at, follow_index=False, completions=completions, season=season, sequels=sequels)
+                found, missed = source_news(index, aliases, client, at, follow_index=False, completions=completions, season=season, sequels=sequels, announcements=announcements)
                 events.extend(found)
                 failures += missed
             except Exception:
@@ -379,6 +382,7 @@ def _signature(rule):
 def _refresh_rule(rule, previous, client, at, hours):
     signature = _signature(rule)
     old = previous if previous.get('signature') == signature else {}
+    announcements = []
     sources = rule.get('broadcast_sources') or old.get('sources') or []
     aliases = list(dict.fromkeys([base_name(rule), *(rule.get('broadcast_aliases') or []), *(old.get('aliases') or [])]))
     try:
@@ -390,7 +394,7 @@ def _refresh_rule(rule, previous, client, at, hours):
         for source in sources[:2]:
             try:
                 found, missed = source_news(source, aliases, client, at, completions=completions,
-                                            season=rule.get('season') or extract_season(base_name(rule)), sequels=sequels)
+                                            season=rule.get('season') or extract_season(base_name(rule)), sequels=sequels, announcements=announcements)
                 events.extend(found)
                 successes += 1
                 failures += missed
@@ -410,7 +414,10 @@ def _refresh_rule(rule, previous, client, at, hours):
     whole = by_episode.get('*')
     if whole and whole.get('resume_at'):
         by_episode = {ep: event for ep, event in by_episode.items() if event.get('resume_at') or event['published_on'] > whole['published_on']}
-    return {'signature': signature, 'news_version': 5, 'sources': sources, 'aliases': aliases, 'status': status,
+    announcement = old.get('announcement')
+    if announcements:
+        announcement = announcements[0] if len({a['final_episode'] for a in announcements}) == 1 else None
+    return {'announcement': announcement, 'signature': signature, 'news_version': 5, 'sources': sources, 'aliases': aliases, 'status': status,
             'errors': errors, 'checked_at': at.isoformat(), 'next_check': (at + timedelta(hours=hours if status == 'ok' else 1)).isoformat(),
             'events': list(by_episode.values()),
             'sequel': sequel.merge([old.get('sequel'), *sequels]),
@@ -449,7 +456,9 @@ def refresh(cfg, state, at=None, client=None):
             return True
         completion = entry.get('completion') or {}
         latest = max(observed[rule['id']], default=0)
-        if not completion and latest > entry.get('observed_max', 0) and latest >= (entry.get('expected_final') or 1):
+        expected = (entry.get('announcement') or {}).get('final_episode') or entry.get('expected_final')
+        if latest > entry.get('observed_max', 0) and latest >= (expected or 1) and (
+                not completion or latest == completion.get('final_episode')):
             return True
         if entry.get('status') == 'ok' and completion.get('completed_after'):
             boundary = datetime.fromisoformat(completion['completed_after'])
