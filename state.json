@@ -183,14 +183,7 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {
-    "8363d0a50180ef2d078971a195d8c0eddcb6a4b96af5a2c85cc9a36bc59e0771": {
-      "rule_id": "kurumi-lvcha",
-      "title": "【最终话】FX战士久留美 第12集（全12集）",
-      "body": "本季已完结。最终话资源已推送，后续继续监听补档、修正版和特别篇。",
-      "finale_notice": "fx战士久留美|1|12"
-    }
-  },
+  "pending_notifications": {},
   "health": {
     "last_check": "2026-12-18T14:31:11+08:00",
     "matched": 330,
@@ -868,5 +861,8 @@
       "event_id": "38e3ffd9424e82723325f68faeeb8d846577b2141c3f52583d6905e303db9563",
       "resume_at": "2026-12-05T15:30:00+00:00"
     }
+  },
+  "finale_notifications": {
+    "fx战士久留美|1|12": "2026-12-18T14:31:14+08:00"
   }
 }
