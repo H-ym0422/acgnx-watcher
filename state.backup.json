@@ -185,13 +185,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-18T23:16:32+08:00",
+    "last_check": "2026-12-18T23:21:37+08:00",
     "matched": 397,
     "successful_sources": 31,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-18T23:16:32+08:00",
+    "last_successful_check": "2026-12-18T23:21:37+08:00",
     "last_delivery": "2026-12-18T14:01:49+08:00"
   },
   "primary_episodes": {
@@ -249,39 +249,63 @@
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|11": true,
     "kurumi-lvcha|12": true
   },
-  "fallback_waiting": {},
+  "fallback_waiting": {
+    "r-6a6b4e3db87145f6ac1525cb60e7ad8c|12": {
+      "first_seen": "2026-12-18T15:21:37.332366+00:00",
+      "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\"], \"include_any\": [\"药屋少女的呢喃\", \"药师少女的独语\", \"Kusuriya no Hitorigoto\"], \"keywords\": [\"药屋少女的呢喃\"], \"season\": 3, \"season_start_episode\": 49, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简日内嵌\", \"简体\", \"简\"]}",
+      "candidate": {
+        "title": "[Nix-Raws] 药屋少女的呢喃 第三季 / 药师少女的独语 第三季 / 薬屋のひとりごと 第3期 / Kusuriya no Hitorigoto S01E60 [CR WEB-DL 1080p AVC AAC][简繁内封]",
+        "author": "",
+        "category": "",
+        "episode": "12",
+        "btih": "a5c259add5a9650cbe7049edf68384cddd27e012",
+        "magnet": "magnet:?xt=urn:btih:a5c259add5a9650cbe7049edf68384cddd27e012",
+        "link": "https://mikanani.me/Home/Episode/a5c259add5a9650cbe7049edf68384cddd27e012",
+        "size": "",
+        "_tier": 4,
+        "_rev": 1,
+        "_seen": "4:1",
+        "_variant": "简繁内封",
+        "_rid": "r-6a6b4e3db87145f6ac1525cb60e7ad8c",
+        "_fallback": true,
+        "pub_dt": "2026-12-18T23:07:00.924946+08:00"
+      },
+      "ready_at": "2026-12-25T15:21:37.332366+00:00",
+      "ready": false
+    }
+  },
   "rule_health": {
     "kurumi-lvcha": {
       "successful_sources": 6,
       "failed_sources": 0,
-      "last_check": "2026-12-18T23:16:32+08:00",
+      "last_check": "2026-12-18T23:21:37+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-18T23:16:32+08:00"
+      "last_successful_check": "2026-12-18T23:21:37+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 5,
       "failed_sources": 0,
-      "last_check": "2026-12-18T23:16:32+08:00",
+      "last_check": "2026-12-18T23:21:37+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-18T23:16:32+08:00"
+      "last_successful_check": "2026-12-18T23:21:37+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-18T23:16:32+08:00",
+      "last_check": "2026-12-18T23:21:37+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-18T23:16:32+08:00"
+      "last_successful_check": "2026-12-18T23:21:37+08:00"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-18T23:16:32+08:00",
+      "last_check": "2026-12-18T23:21:37+08:00",
       "ambiguous_episodes": [
         "25-48",
         "40",
@@ -296,16 +320,16 @@
       ],
       "failures": 0,
       "status": "needs_confirmation",
-      "last_successful_check": "2026-12-18T23:16:32+08:00"
+      "last_successful_check": "2026-12-18T23:21:37+08:00"
     },
     "kusuriya-s3-half-baked-nyaa": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-18T23:16:32+08:00",
+      "last_check": "2026-12-18T23:21:37+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-18T23:16:32+08:00"
+      "last_successful_check": "2026-12-18T23:21:37+08:00"
     }
   },
   "season_ambiguous": {
