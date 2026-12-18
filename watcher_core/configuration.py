@@ -57,6 +57,16 @@ def validate_config(cfg):
             if field == 'group' and any('|' in x for x in value):
                 raise ConfigError(f'{prefix}.group: 组名不能包含 |')
         from .broadcast_news import safe_url
+        if 'cour_break' in rule:
+            from datetime import date
+            part = rule['cour_break']
+            try:
+                if (type(part['episode']) is not int or not 1 <= part['episode'] <= 9999
+                        or not isinstance(part['source'], str) or not safe_url(part['source'])
+                        or date.fromisoformat(part['resume_month'] + '-01').isoformat()[:7] != part['resume_month']):
+                    raise ValueError
+            except (ValueError, TypeError, KeyError):
+                raise ConfigError(f'{prefix}.cour_break: 请填写阶段末集、复播月份 YYYY-MM 与 HTTPS 出处')
         if 'verified_finale' in rule:
             from datetime import date
             record = rule['verified_finale']

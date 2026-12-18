@@ -79,13 +79,18 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
                 item.pop('_group_abandonment', None)
                 message['source'].pop('_group_abandonment', None)
             final = item.get('_completed_backfill') or finale.announced_final(state, rule)
+            part = finale.part_for(state, rule)
+            if part and not final:
+                final = part['episode']
             if (final and str(item.get('episode')).isdigit() and int(item['episode']) == final
                     and not item.get('_fallback') and not message.get('resource_update') and item.get('_rev', 1) <= 1):
                 marker = finale.due(state, rule, False)
-                if marker:
+                if marker and marker.startswith('cour|'):
+                    item['_cour_text'] = finale.part_text(part)
+                elif marker:
                     item['_finale'] = final
                     item['_season_finished'] = bool(item.pop('_completed_backfill', None))
-            if marker or message['title'].startswith('【最终话】') or item.get('_new_episodes') or bool(item.get('_completed_backfill')) != was_backfill or abandonment_changed:
+            if marker or message['title'].startswith(('【最终话】', '【阶段完结】')) or item.get('_new_episodes') or bool(item.get('_completed_backfill')) != was_backfill or abandonment_changed:
                 update = message.get('resource_update')
                 if update is None:
                     update = '·'.join(label for label in ('修正版', '更优字幕') if label in message['title'][:40])
