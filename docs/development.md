@@ -34,6 +34,7 @@ history.py 复用所有者校验和已确认的私聊任务。补发直接调用
 | watcher_core/parsing.py | RSS、集数、字幕、季号、组名解析 |
 | watcher_core/matching.py | 规则匹配、普通兜底抑制 |
 | watcher_core/broadcast_news.py | 官网资讯发现、公告缓存、延期保护和播出变更通知 |
+| watcher_core/finale.py | Bangumi 正片目录核验、人工出处与最终话跨组去重 |
 | watcher_core/season_status.py | 官方最终集与播完证据、完结标记和补档分类 |
 | watcher_core/sequel.py | 官网续季识别、一次性通知及所有者确认加追 |
 | watcher_core/group_policy.py | 续季 21 天兜底、公开停做声明与恢复原组确认 |

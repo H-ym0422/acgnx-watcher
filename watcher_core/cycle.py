@@ -21,7 +21,9 @@ def run_cycle(cfg: dict, state: dict, dry_run: bool=False, *, api) -> int:
     probe = dict(cfg, _episode_maps=policy_state.get('episode_maps', {}))
     matched = api.collect(probe)
     if not dry_run:
-        broadcast_news.refresh(cfg, state)
+        from . import finale
+        broadcast_news.refresh(dict(cfg, _matches=matched), state)
+        finale.enqueue_late(state, rules, api.enqueue_notification)
         broadcast_news.enqueue_notices(cfg, state, api.enqueue_notification)
         sequel.enqueue_notices(cfg, state, api.enqueue_notification, os.environ.get('GITHUB_REPOSITORY', ''))
         group_policy.refresh(state, rules, matched, settings, broadcast_news.now())

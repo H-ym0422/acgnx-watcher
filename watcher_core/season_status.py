@@ -172,4 +172,5 @@ def note(state, rule, at=None):
     if not record:
         return ''
     final = final_episode(state, rule['id'], rule, record)
-    return f"[官方完结公告]({record['source']})，最终第{final:02d}集；继续监听补档、修正版及OVA/OAD"
+    label = '完结依据' if record.get('kind') else '官方完结公告'
+    return f"[{label}]({record['source']})，最终第{final:02d}集；继续监听补档、修正版及OVA/OAD"

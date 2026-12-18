@@ -158,13 +158,46 @@ class CompletionDeliveryTests(unittest.TestCase):
             aw.run_cycle(self.cfg, self.state, dry_run=dry)
         return send
 
-    def test_primary_group_missing_finale_is_still_sent_as_backfill(self):
+    def test_listing_rechecked_when_final_arrives_before_next_poll(self):
+        subject = dict(type=2, platform='TV', name_cn=self.rule['name'], id=1, eps=12)
+        rows = [dict(type=0, ep=i, airdate='2026-12-09') for i in range(1, 13)]
+        root = 'https://api.bgm.tv/v0/'
+        pages = {self.rule['broadcast_sources'][0]: '<html></html>',
+                 root + 'search/subjects?limit=5': json.dumps(dict(data=[subject])),
+                 root + 'subjects/1': json.dumps(subject),
+                 root + 'episodes?subject_id=1&type=0&limit=100': json.dumps(dict(data=rows, total=12))}
+        self.cfg['settings']['broadcast_news_enabled'] = True
+        state = {}
+        bn.refresh(dict(self.cfg, _matches=[self.release('11')]), state, AT, FakeClient(pages))
+        self.assertEqual(state['broadcast_news']['r']['expected_final'], 12)
+        self.assertIsNone(ss.confirmed(state, 'r', self.rule, AT))
+        for day, expected in [('2026-12-12', False), ('2026-12-09', True)]:
+            snapshot = copy.deepcopy(state)
+            rows[-1]['airdate'] = day
+            pages[root + 'episodes?subject_id=1&type=0&limit=100'] = json.dumps(dict(data=rows, total=12))
+            bn.refresh(dict(self.cfg, _matches=[self.release()]), snapshot, AT, FakeClient(pages))
+            self.assertEqual(bool(ss.confirmed(snapshot, 'r', self.rule, AT)), expected)
+
+    def test_primary_group_first_finale(self):
         self.state['episodes'] = {'r|11|Primary': '1:1'}
         send = self.cycle([self.release()])
         send.assert_called_once()
         title, body, _ = send.call_args.args
-        self.assertTrue(title.startswith('【资源补档】'))
-        self.assertIn('本季已完结（最终第12集）', body)
+        self.assertTrue(title.startswith('【最终话】'))
+        self.assertIn('第12集（全12集）', body)
+        self.cycle([]).assert_not_called()
+
+    def test_late_confirmation_retries_once_without_resource(self):
+        self.state['deliveries'] = {'r|12|Primary': {'group': 'Primary'}}
+        self.cfg['settings']['resources_feishu_only'] = True
+        self.cycle([], ok=False).assert_called_once()
+        send = self.cycle([])
+        send.assert_called_once()
+        title, body, route = send.call_args.args
+        self.assertIn('【最终话】', title)
+        self.assertTrue(route['feishu_only'])
+        self.assertNotIn('magnet:', body)
+        self.cycle([]).assert_not_called()
         self.assertNotIn('仍未检测到', body)
 
     def test_older_batch_and_specials_are_all_backfills(self):

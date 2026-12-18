@@ -28,6 +28,12 @@
   "rules": [
     {
       "id": "kurumi-lvcha",
+      "verified_finale": {
+        "title": "FX战士久留美",
+        "episode": 12,
+        "confirmed_on": "2026-12-18",
+        "source": "https://thetv.jp/program/0001078552/12/"
+      },
       "name": "FX战士久留美",
       "enabled": true,
       "keywords": [
