@@ -2,7 +2,8 @@ from __future__ import annotations
 from urllib.parse import quote
 import re
 
-SITES = {'nyaa': 'https://nyaa.si/?page=rss&c=1_0&q=',
+SITES = {'anibt': 'https://anibt.net/rss/magnets.xml?q=',
+         'nyaa': 'https://nyaa.si/?page=rss&c=1_0&q=',
          'mikan': 'https://mikanani.me/RSS/Search?searchstr='}
 
 
@@ -14,7 +15,7 @@ def extra_search(keyword, settings, api):
             yield site, None
             continue
         items = [it for it in api.parse_feed(body)
-                 if re.fullmatch('[a-f0-9]{40}', it['btih']) and it.get('title')]
+                 if (site != 'anibt' or it.get('_anibt')) and re.fullmatch('[a-f0-9]{40}', it['btih']) and it.get('title')]
         yield site, None if not items and '<item' in body else items
 
 

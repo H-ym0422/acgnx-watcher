@@ -2,7 +2,7 @@
   "settings": {
     "interval_minutes": 5,
     "push_channel": "webhook",
-    "extra_rss_sites": ["nyaa", "mikan"],
+    "extra_rss_sites": ["nyaa", "mikan", "anibt"],
     "resources_feishu_only": true,
     "pushplus_token": "",
     "serverchan_sendkey": "",

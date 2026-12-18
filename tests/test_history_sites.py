@@ -78,3 +78,59 @@ class Management(unittest.TestCase):
                                  'rules': [{'id': 'r', 'keywords': ['Show'], 'include_any': ['Show']}]})
             self.assertEqual(len(result), 1)
             self.assertEqual(result[0]['from'], {'nyaa', 'mikan'})
+
+
+class AniBT(unittest.TestCase):
+    feed = """<rss xmlns:a="https://anibt.net/xmlns/rss/1.0/"><channel><item>
+    <title>Show</title><link>https://anibt.net/release/rel_test</link>
+    <a:type>anime</a:type><a:episode>3</a:episode><a:version>v2</a:version>
+    <a:groupName>ExampleSubs</a:groupName><a:fileSize>1048576</a:fileSize>
+    <a:language>CHS</a:language><a:language>JP</a:language><a:subtitle>INTERNAL</a:subtitle>
+    <torrent xmlns="https://anibt.moe/xmlns/0.1/"><infohash>""" + 'A'*40 + """</infohash></torrent>
+    <enclosure url="https://anibt.net/api/torrent/rel_test.torrent"/>
+    </item></channel></rss>"""
+    rule = dict(id='a', keywords=['Show'], include_any=['Show'], anibt_only=True)
+
+    def test_anibt_only_uses_structured_fields_and_no_other_sites(self):
+        with patch.object(aw, 'pick_base') as base, patch.object(aw, 'http_get', return_value=self.feed) as get:
+            result = aw.collect(dict(settings={}, rules=[self.rule]))
+            base.assert_not_called()
+            self.assertEqual(get.call_args.args[0], 'https://anibt.net/rss/magnets.xml?q=Show')
+            row, = result
+            self.assertEqual((row['episode'], row['author'], row['_variant'], row['_rev']),
+                             ('03', 'ExampleSubs', '简日内封', 2))
+            self.assertEqual(row['magnet'], 'magnet:?xt=urn:btih:' + 'a'*40)
+            self.assertEqual(row['size'], '1.0 MiB')
+
+    def test_shared_search_and_isolation(self):
+        nyaa = '<rss><channel><item xmlns:n="https://nyaa.si/xmlns/nyaa"><title>Show - 03</title><n:infoHash>' + 'a'*40 + '</n:infoHash></item></channel></rss>'
+        rules = [dict(self.rule, id='all', anibt_only=False), self.rule, dict(self.rule, id='n', anibt_only=False, nyaa_only=True)]
+        with patch.object(aw, 'pick_base', return_value=(None, None)), patch.object(aw, 'http_get',
+                side_effect=lambda url, **kw: nyaa if 'nyaa.si' in url else self.feed) as get:
+            rows = aw.collect(dict(settings={'extra_rss_sites': ['nyaa', 'anibt']}, rules=rules))
+            self.assertEqual(get.call_count, 2)
+            self.assertEqual([r['from'] for r in rows], [{'nyaa', 'anibt'}, {'anibt'}, {'nyaa'}])
+
+    def test_bad_hash_is_not_an_empty_success_or_description_magnet(self):
+        body = self.feed.replace('A'*40, 'bad').replace('<title>', '<description>magnet:?xt=urn:btih:' + 'b'*40 + '</description><title>')
+        with patch.object(aw, 'http_get', return_value=body):
+            rows = aw.collect(dict(settings={}, rules=[self.rule]))
+            self.assertFalse(rows)
+            self.assertEqual(rows.rule_sources['a']['failed_sources'], 1)
+
+    def test_metadata_requires_matching_bangumi_episode_list(self):
+        import json
+        from datetime import datetime, timezone
+        from watcher_core import finale
+        from test_broadcast_news import FakeClient
+        subject = dict(type=2, platform='TV', name='Show', eps=2)
+        pages = {'https://anibt.net/api/bgm/search?q=Show': json.dumps(dict(ok=True, data=[dict(name='Show', bgmId=7, totalEpisodes=2)])),
+                 'https://api.bgm.tv/v0/subjects/7': json.dumps(subject),
+                 'https://api.bgm.tv/v0/episodes?subject_id=7&type=0&limit=100': json.dumps(dict(total=2, data=[
+                     dict(type=0, ep=i, airdate='2026-12-01') for i in (1, 2)]))}
+        entry = {}
+        finale.supplement(dict(name='Show'), entry, datetime(2026, 12, 2, tzinfo=timezone.utc), FakeClient(pages), {2}, use_anibt=True)
+        self.assertEqual(entry['listing_lookup'], 'anibt')
+        self.assertEqual(entry['completion']['final_episode'], 2)
+        pages['https://api.bgm.tv/v0/subjects/7'] = json.dumps(dict(subject, eps=3))
+        self.assertIsNone(finale.listing(dict(name='Show'), FakeClient(pages), None, anibt=True))

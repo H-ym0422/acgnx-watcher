@@ -275,7 +275,30 @@ def parse_feed(xml_text: str) -> list[dict]:
         when = None
         nyaa = node.findtext('{https://nyaa.si/xmlns/nyaa}infoHash', '').strip()
         mikan = re.fullmatch(r'https?://mikanani\.me/Home/Episode/([a-fA-F0-9]{40})', link)
-        if re.fullmatch('[0-9a-fA-F]{40}', nyaa):
+        metadata = {}
+        if re.fullmatch(r'https://anibt[.]net/release/[a-zA-Z0-9_-]+', link):
+            ns = '{https://anibt.net/xmlns/rss/1.0/}'
+            digest = txt('./{*}torrent/{*}infohash')
+            if txt(ns + 'type') not in ('', 'anime') or not re.fullmatch('[0-9a-fA-F]{40}', digest):
+                continue
+            btih = digest.lower()
+            magnet = 'magnet:?xt=urn:btih:' + btih
+            author = txt(ns + 'groupName') or author
+            length = txt(ns + 'fileSize') or txt('./{*}torrent/{*}contentLength')
+            if re.fullmatch('[0-9]{1,18}', length):
+                size = f'{int(length) / 1048576:.1f} MiB'
+            metadata['_anibt'] = True
+            version = re.fullmatch(r'[vV]([1-9][0-9]?)', txt(ns + 'version'))
+            if version:
+                metadata['_anibt_revision'] = int(version[1])
+            langs = {el.text for el in node.findall(ns + 'language')}
+            label = ''.join(v for k, v in [('CHS', '简'), ('CHT', '繁'), ('JP', '日')] if k in langs)
+            mode = {'INTERNAL': '内封', 'EMBEDDED': '内嵌', 'EXTERNAL': '外挂'}.get(txt(ns + 'subtitle'), '')
+            metadata['_variant'] = extract_variant(title) or label + mode
+            number = txt(ns + 'episode')
+            if not extract_episode(title) and not RE_BATCH_HINT.search(title) and re.fullmatch('[0-9]{1,4}', number):
+                metadata['episode'] = number.zfill(2)
+        elif re.fullmatch('[0-9a-fA-F]{40}', nyaa):
             btih = nyaa.lower()
             magnet = 'magnet:?xt=urn:btih:' + btih
             link = txt('guid')
@@ -307,6 +330,7 @@ def parse_feed(xml_text: str) -> list[dict]:
             "pub_dt": when,
             "pub_raw": pub_raw,
             "episode": extract_episode(title),
+            **metadata,
         })
     return items
 
