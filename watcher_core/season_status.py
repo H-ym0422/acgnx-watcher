@@ -10,7 +10,7 @@ BOOK_END = re.compile(r'(?:漫画|漫畫|コミック|小説|小说|小說)[^。
 GAP = re.compile(r'[\s()（）\[\]【】:：/・]*(?:となる)?[\s()（）\[\]【】:：/・]*')
 
 
-def parse(body, url, aliases, at, season=None):
+def parse(body, url, aliases, at, season=None, announcements=None):
     from . import broadcast_news as news
     text = news.Page(body).text
     if (not NEWS_HINT.search(text) or BOOK_END.search(text) or special_episode(text)
@@ -43,6 +43,9 @@ def parse(body, url, aliases, at, season=None):
     final, begin, end = candidates[0]
     if not 1 <= final <= 9999:
         return None
+    if (announcements is not None and not news.PAUSE.search(text)
+            and not re.search(r'最終(?:回|話)ではない|最終(?:回|話)直前|并非最终|不是最终|再放送', text)):
+        announcements.append(dict(final_episode=final, source=url, verified_at=at.isoformat()))
     published = news.FULL_DATE.search(text)
     try:
         published_on = date(*map(int, published.groups())) if published else at.astimezone(news.JST).date()

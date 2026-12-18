@@ -72,6 +72,10 @@ def supplement(rule, entry, at, client, observed):
         return
     final = record['final_episode']
     entry['expected_final'] = final
+    entry['listing_day'] = record['published_on']
+    announced = entry.get('announcement')
+    if announced and announced['final_episode'] != final:
+        return
     if final not in observed or max(observed) > final or at < datetime.fromisoformat(record['completed_after']):
         return
     for event in entry.get('events', []):
@@ -82,12 +86,45 @@ def supplement(rule, entry, at, client, observed):
     entry['completion'] = record
 
 
-def identity(state, rule):
+def announced_final(state, rule):
+    from . import broadcast_news as news
+    entry = state.get('broadcast_news', {}).get(rule['id'], {})
+    if entry.get('signature') != news._signature(rule):
+        return None
+    at = news.now()
+    record = entry.get('announcement')
+    expected = entry.get('expected_final')
+    if record and expected and record['final_episode'] != expected:
+        return None
+    if entry.get('completion'):
+        if not entry['completion'].get('completed_after'):
+            return None
+        if record and entry['completion']['final_episode'] != record['final_episode']:
+            return None
+        record = entry['completion']
+    if not record and expected and entry.get('listing_day', '9999-12-31') <= at.astimezone(news.JST).date().isoformat():
+        record = {'final_episode': expected}
+    if not record:
+        return None
+    final = season_status.final_episode(state, rule['id'], rule, record)
+    if entry.get('observed_max', 0) > final:
+        return None
+    for event in entry.get('events', []):
+        if event['episode'] in ('*', f'{final:02d}'):
+            resume = news.event_time(event)
+            if not resume or resume > at:
+                return None
+    return final
+
+
+def identity(state, rule, early=False):
     if not rule or not rule.get('enabled', True):
         return None
     record = season_status.confirmed(state, rule['id'], rule)
-    if record:
-        final = season_status.final_episode(state, rule['id'], rule, record)
+    final = season_status.final_episode(state, rule['id'], rule, record) if record else None
+    if not final and early:
+        final = announced_final(state, rule)
+    if final:
         return f"{normalized(norm(sequel.unseasoned(display_name(rule))))}|{sequel.rule_season(rule)}|{final}"
 
 
@@ -97,7 +134,7 @@ def delivered(state, rule, final):
 
 
 def due(state, rule, late):
-    key = identity(state, rule)
+    key = identity(state, rule, early=not late)
     if key and key not in state.get('finale_notifications', {}):
         if delivered(state, rule, int(key.split('|')[-1])) == late:
             return key

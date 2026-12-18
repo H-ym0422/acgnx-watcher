@@ -49,7 +49,9 @@ def build_push_content(item: dict, rule: dict, prefix: str, update: str='', *, a
         lines.append('集数：合集（标题里没写具体范围）')
     else:
         if item.get('_finale'):
-            lines.extend([f"集数：第{ep}集（全{item['_finale']}集）", '本季已完结，继续监听补档、修正版和特别篇。'])
+            lines.append(f"集数：第{ep}集（全{item['_finale']}集）")
+            if item.get('_season_finished'):
+                lines.append('本季已完结，继续监听补档、修正版和特别篇。')
         else:
             lines.append(f'集数：第 {ep} 集')
     if item.get('_new_episodes'):
