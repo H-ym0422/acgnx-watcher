@@ -186,13 +186,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-20T06:31:04+08:00",
+    "last_check": "2026-12-20T06:36:00+08:00",
     "matched": 404,
     "successful_sources": 31,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-20T06:31:04+08:00",
+    "last_successful_check": "2026-12-20T06:36:00+08:00",
     "last_delivery": "2026-12-19T11:11:19+08:00"
   },
   "primary_episodes": {
@@ -279,21 +279,21 @@
       "first_seen": "2026-12-19T16:06:36.866111+00:00",
       "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\", \"nekomoekissaten\"], \"include_any\": [\"学生会有洞\", \"也有洞\", \"seitokainimoana\"], \"keywords\": [\"Seitokai\", \"学生会\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简体\", \"简\"]}",
       "candidate": {
-        "title": "[ToonsHub] Even the Student Council Has Its Holes S01E11 1080p UNCENSORED OV WEB-DL AAC2.0 H.264 (Seitokai ni mo Ana wa Aru!, English-Sub)",
+        "title": "[Judas] Seitokai ni mo Ana wa Aru! {Even the Student Council Has Its Holes) - S01E11 [1080p][HEVC x265 10bit][Multi-Subs] (Weekly)",
         "author": "",
         "category": "",
         "episode": "11",
-        "btih": "224c6b55c7536047d402712a50c2344ec2ba5b69",
-        "magnet": "magnet:?xt=urn:btih:224c6b55c7536047d402712a50c2344ec2ba5b69",
-        "link": "https://nyaa.si/view/2199197",
-        "size": "328.1 MiB",
+        "btih": "3cd127ef278f009050ebec75d55022b4fe0c292c",
+        "magnet": "magnet:?xt=urn:btih:3cd127ef278f009050ebec75d55022b4fe0c292c",
+        "link": "https://nyaa.si/view/2199249",
+        "size": "259.7 MiB",
         "_tier": 999,
         "_rev": 1,
         "_seen": "999:1",
         "_variant": "",
         "_rid": "seitokai-nekomoe",
         "_fallback": true,
-        "pub_dt": "2026-12-20T02:02:38+08:00"
+        "pub_dt": "2026-12-20T06:31:18+08:00"
       },
       "ready_at": "2026-12-26T16:06:36.866111+00:00",
       "ready": false
@@ -303,34 +303,34 @@
     "kurumi-lvcha": {
       "successful_sources": 6,
       "failed_sources": 0,
-      "last_check": "2026-12-20T06:31:04+08:00",
+      "last_check": "2026-12-20T06:36:00+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-20T06:31:04+08:00"
+      "last_successful_check": "2026-12-20T06:36:00+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 5,
       "failed_sources": 0,
-      "last_check": "2026-12-20T06:31:04+08:00",
+      "last_check": "2026-12-20T06:36:00+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-20T06:31:04+08:00"
+      "last_successful_check": "2026-12-20T06:36:00+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-20T06:31:04+08:00",
+      "last_check": "2026-12-20T06:36:00+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-20T06:31:04+08:00"
+      "last_successful_check": "2026-12-20T06:36:00+08:00"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-20T06:31:04+08:00",
+      "last_check": "2026-12-20T06:36:00+08:00",
       "ambiguous_episodes": [
         "25-48",
         "40",
@@ -345,16 +345,16 @@
       ],
       "failures": 0,
       "status": "needs_confirmation",
-      "last_successful_check": "2026-12-20T06:31:04+08:00"
+      "last_successful_check": "2026-12-20T06:36:00+08:00"
     },
     "kusuriya-s3-half-baked-nyaa": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-20T06:31:04+08:00",
+      "last_check": "2026-12-20T06:36:00+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-20T06:31:04+08:00"
+      "last_successful_check": "2026-12-20T06:36:00+08:00"
     }
   },
   "season_ambiguous": {
