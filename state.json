@@ -108,7 +108,8 @@
     "kusuriya-s3-half-baked-nyaa|10|Half-Baked": "0:1",
     "kusuriya-s3-half-baked-nyaa|11|Half-Baked": "0:1",
     "kurumi-lvcha|12|绿茶字幕组": "1:1",
-    "anbu-nekomoe|10|NEST": "1:1"
+    "anbu-nekomoe|10|NEST": "1:1",
+    "kusuriya-s3-half-baked-nyaa|12|Half-Baked": "0:1"
   },
   "initialized": true,
   "unparsed": {
@@ -184,15 +185,50 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {},
+  "pending_notifications": {
+    "84e7ba0a4c5ac9d87671078468631f561a11498c16301a8fb27c4e63680bb795": {
+      "rule_id": "kusuriya-s3-half-baked-nyaa",
+      "title": "【新番速递】药屋少女的呢喃 第三季 第12集（Half-Baked）",
+      "body": "字幕形式：未标注，请查看发布说明\n集数：第 12 集\n大小：2.2 GiB\n发布：2026-12-21 03:44\n推送：2026-12-21 03:51（北京时间）\n\n发布标题：[Half-Baked] The Apothecary Diaries - S03E12 [WEB 1080p HEVC AAC] | Kusuriya no Hitorigoto - 60 | The Apothecary Diaries Season 3 - 12\n详情：https://nyaa.si/view/2199649\n磁力：\nmagnet:?xt=urn:btih:fbabbef732df283bba85b9425fc89ac456830a9e\n备注：仅 Nyaa · 从第 12 集起",
+      "source": {
+        "title": "[Half-Baked] The Apothecary Diaries - S03E12 [WEB 1080p HEVC AAC] | Kusuriya no Hitorigoto - 60 | The Apothecary Diaries Season 3 - 12",
+        "author": "",
+        "category": "",
+        "episode": "12",
+        "btih": "fbabbef732df283bba85b9425fc89ac456830a9e",
+        "magnet": "magnet:?xt=urn:btih:fbabbef732df283bba85b9425fc89ac456830a9e",
+        "link": "https://nyaa.si/view/2199649",
+        "size": "2.2 GiB",
+        "_tier": 0,
+        "_rev": 1,
+        "_seen": "0:1",
+        "_variant": "",
+        "_rid": "kusuriya-s3-half-baked-nyaa",
+        "_fallback": false,
+        "pub_dt": "2026-12-21T03:44:35+08:00"
+      },
+      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": false, \"from_episode\": 12, \"group\": [\"Half-Baked\"], \"include_any\": [\"Kusuriya no Hitorigoto\", \"The Apothecary Diaries\"], \"keywords\": [\"Kusuriya Half\"], \"season\": 3, \"season_start_episode\": 49, \"variant_prefer\": []}",
+      "resource_update": "",
+      "delivery": {
+        "state_key": "kusuriya-s3-half-baked-nyaa|12|Half-Baked",
+        "medium": "",
+        "version": "0:1",
+        "group": "Half-Baked",
+        "fallback": false,
+        "episode_known": true,
+        "variant": "",
+        "btih": "fbabbef732df283bba85b9425fc89ac456830a9e"
+      }
+    }
+  },
   "health": {
-    "last_check": "2026-12-21T03:46:01+08:00",
-    "matched": 403,
+    "last_check": "2026-12-21T03:51:03+08:00",
+    "matched": 404,
     "successful_sources": 31,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-21T03:46:01+08:00",
+    "last_successful_check": "2026-12-21T03:51:03+08:00",
     "last_delivery": "2026-12-19T11:11:19+08:00"
   },
   "primary_episodes": {
@@ -249,7 +285,8 @@
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|01": true,
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|11": true,
     "kurumi-lvcha|12": true,
-    "anbu-nekomoe|10": true
+    "anbu-nekomoe|10": true,
+    "kusuriya-s3-half-baked-nyaa|12": true
   },
   "fallback_waiting": {
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|12": {
@@ -303,34 +340,34 @@
     "kurumi-lvcha": {
       "successful_sources": 6,
       "failed_sources": 0,
-      "last_check": "2026-12-21T03:46:01+08:00",
+      "last_check": "2026-12-21T03:51:03+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-21T03:46:01+08:00"
+      "last_successful_check": "2026-12-21T03:51:03+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 5,
       "failed_sources": 0,
-      "last_check": "2026-12-21T03:46:01+08:00",
+      "last_check": "2026-12-21T03:51:03+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-21T03:46:01+08:00"
+      "last_successful_check": "2026-12-21T03:51:03+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-21T03:46:01+08:00",
+      "last_check": "2026-12-21T03:51:03+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-21T03:46:01+08:00"
+      "last_successful_check": "2026-12-21T03:51:03+08:00"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-21T03:46:01+08:00",
+      "last_check": "2026-12-21T03:51:03+08:00",
       "ambiguous_episodes": [
         "25-48",
         "40",
@@ -345,16 +382,16 @@
       ],
       "failures": 0,
       "status": "needs_confirmation",
-      "last_successful_check": "2026-12-21T03:46:01+08:00"
+      "last_successful_check": "2026-12-21T03:51:03+08:00"
     },
     "kusuriya-s3-half-baked-nyaa": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-21T03:46:01+08:00",
+      "last_check": "2026-12-21T03:51:03+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-21T03:46:01+08:00"
+      "last_successful_check": "2026-12-21T03:51:03+08:00"
     }
   },
   "season_ambiguous": {
@@ -942,12 +979,12 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-20T19:35:56.511929+00:00",
-      "next_check": "2026-12-21T01:35:56.511929+00:00",
+      "checked_at": "2026-12-20T19:51:01.226391+00:00",
+      "next_check": "2026-12-21T01:51:01.226391+00:00",
       "events": [],
       "sequel": null,
       "completion": null,
-      "observed_max": 11,
+      "observed_max": 12,
       "listing_day": "2026-12-18"
     }
   },
