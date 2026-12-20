@@ -185,42 +185,7 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {
-    "84e7ba0a4c5ac9d87671078468631f561a11498c16301a8fb27c4e63680bb795": {
-      "rule_id": "kusuriya-s3-half-baked-nyaa",
-      "title": "【阶段完结】药屋少女的呢喃 第三季 第12集（Half-Baked）",
-      "body": "第一部分已结束，第二部分预计于2027年4月播出。原订阅将继续追更。\n字幕形式：未标注，请查看发布说明\n集数：第 12 集\n大小：2.2 GiB\n发布：2026-12-21 03:44\n推送：2026-12-21 03:51（北京时间）\n\n发布标题：[Half-Baked] The Apothecary Diaries - S03E12 [WEB 1080p HEVC AAC] | Kusuriya no Hitorigoto - 60 | The Apothecary Diaries Season 3 - 12\n详情：https://nyaa.si/view/2199649\n磁力：\nmagnet:?xt=urn:btih:fbabbef732df283bba85b9425fc89ac456830a9e\n备注：仅 Nyaa · 从第 12 集起",
-      "source": {
-        "title": "[Half-Baked] The Apothecary Diaries - S03E12 [WEB 1080p HEVC AAC] | Kusuriya no Hitorigoto - 60 | The Apothecary Diaries Season 3 - 12",
-        "author": "",
-        "category": "",
-        "episode": "12",
-        "btih": "fbabbef732df283bba85b9425fc89ac456830a9e",
-        "magnet": "magnet:?xt=urn:btih:fbabbef732df283bba85b9425fc89ac456830a9e",
-        "link": "https://nyaa.si/view/2199649",
-        "size": "2.2 GiB",
-        "_tier": 0,
-        "_rev": 1,
-        "_seen": "0:1",
-        "_variant": "",
-        "_rid": "kusuriya-s3-half-baked-nyaa",
-        "_fallback": false,
-        "pub_dt": "2026-12-21T03:44:35+08:00"
-      },
-      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": false, \"from_episode\": 12, \"group\": [\"Half-Baked\"], \"include_any\": [\"Kusuriya no Hitorigoto\", \"The Apothecary Diaries\"], \"keywords\": [\"Kusuriya Half\"], \"season\": 3, \"season_start_episode\": 49, \"variant_prefer\": []}",
-      "resource_update": "",
-      "delivery": {
-        "state_key": "kusuriya-s3-half-baked-nyaa|12|Half-Baked",
-        "medium": "",
-        "version": "0:1",
-        "group": "Half-Baked",
-        "fallback": false,
-        "episode_known": true,
-        "variant": "",
-        "btih": "fbabbef732df283bba85b9425fc89ac456830a9e"
-      }
-    }
-  },
+  "pending_notifications": {},
   "health": {
     "last_check": "2026-12-21T03:51:03+08:00",
     "matched": 404,
@@ -229,7 +194,7 @@
     "failures": 0,
     "status": "ok",
     "last_successful_check": "2026-12-21T03:51:03+08:00",
-    "last_delivery": "2026-12-19T11:11:19+08:00"
+    "last_delivery": "2026-12-21T03:51:06+08:00"
   },
   "primary_episodes": {
     "kurumi-lvcha|01": true,
@@ -795,6 +760,19 @@
       "btih_history": [
         "39b4886ad6a092b3d3a0566c64b20726dd8bf529"
       ]
+    },
+    "kusuriya-s3-half-baked-nyaa|12|Half-Baked": {
+      "medium": "",
+      "version": "0:1",
+      "group": "Half-Baked",
+      "fallback": false,
+      "episode_known": true,
+      "variant": "",
+      "btih": "fbabbef732df283bba85b9425fc89ac456830a9e",
+      "time": "2026-12-21T03:51:06+08:00",
+      "btih_history": [
+        "fbabbef732df283bba85b9425fc89ac456830a9e"
+      ]
     }
   },
   "rule_group_selections": {
@@ -1007,6 +985,7 @@
     }
   },
   "finale_notifications": {
-    "fx战士久留美|1|12": "2026-12-18T14:31:14+08:00"
+    "fx战士久留美|1|12": "2026-12-18T14:31:14+08:00",
+    "cour|药屋少女的呢喃|3|12": "2026-12-21T03:51:06+08:00"
   }
 }
