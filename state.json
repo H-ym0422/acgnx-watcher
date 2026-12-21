@@ -109,7 +109,8 @@
     "kusuriya-s3-half-baked-nyaa|11|Half-Baked": "0:1",
     "kurumi-lvcha|12|绿茶字幕组": "1:1",
     "anbu-nekomoe|10|NEST": "1:1",
-    "kusuriya-s3-half-baked-nyaa|12|Half-Baked": "0:1"
+    "kusuriya-s3-half-baked-nyaa|12|Half-Baked": "0:1",
+    "seitokai-nekomoe|11|喵萌奶茶屋": "0:1"
   },
   "initialized": true,
   "unparsed": {
@@ -185,15 +186,50 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {},
+  "pending_notifications": {
+    "1bd43bdd7567cd00937155acdcf52bf6e0e701696b689270bd083d115e41e302": {
+      "rule_id": "seitokai-nekomoe",
+      "title": "【新番速递】学生会有洞 第11集（喵萌奶茶屋）",
+      "body": "字幕形式：简日双语\n集数：第 11 集\n大小：372.9 MiB\n发布：2026-12-21 15:06\n推送：2026-12-21 15:11（北京时间）\n\n发布标题：【喵萌奶茶屋】★10月新番★[学生会也有洞 / Seitokai ni mo Ana wa Aru!][11][1080p][简日双语]\n详情：https://nyaa.si/view/2199711\n磁力：\nmagnet:?xt=urn:btih:e42232c0d4863377fe80d62181530213b0f7b3e0",
+      "source": {
+        "title": "【喵萌奶茶屋】★10月新番★[学生会也有洞 / Seitokai ni mo Ana wa Aru!][11][1080p][简日双语]",
+        "author": "",
+        "category": "",
+        "episode": "11",
+        "btih": "e42232c0d4863377fe80d62181530213b0f7b3e0",
+        "magnet": "magnet:?xt=urn:btih:e42232c0d4863377fe80d62181530213b0f7b3e0",
+        "link": "https://nyaa.si/view/2199711",
+        "size": "372.9 MiB",
+        "_tier": 0,
+        "_rev": 1,
+        "_seen": "0:1",
+        "_variant": "简日双语",
+        "_rid": "seitokai-nekomoe",
+        "_fallback": false,
+        "pub_dt": "2026-12-21T15:06:55+08:00"
+      },
+      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\", \"nekomoekissaten\"], \"include_any\": [\"学生会有洞\", \"也有洞\", \"seitokainimoana\"], \"keywords\": [\"Seitokai\", \"学生会\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简体\", \"简\"]}",
+      "resource_update": "",
+      "delivery": {
+        "state_key": "seitokai-nekomoe|11|喵萌奶茶屋",
+        "medium": "",
+        "version": "0:1",
+        "group": "喵萌奶茶屋",
+        "fallback": false,
+        "episode_known": true,
+        "variant": "简日双语",
+        "btih": "e42232c0d4863377fe80d62181530213b0f7b3e0"
+      }
+    }
+  },
   "health": {
-    "last_check": "2026-12-21T15:06:25+08:00",
-    "matched": 404,
+    "last_check": "2026-12-21T15:11:36+08:00",
+    "matched": 403,
     "successful_sources": 31,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-21T15:06:25+08:00",
+    "last_successful_check": "2026-12-21T15:11:36+08:00",
     "last_delivery": "2026-12-21T03:51:06+08:00"
   },
   "primary_episodes": {
@@ -251,7 +287,8 @@
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|11": true,
     "kurumi-lvcha|12": true,
     "anbu-nekomoe|10": true,
-    "kusuriya-s3-half-baked-nyaa|12": true
+    "kusuriya-s3-half-baked-nyaa|12": true,
+    "seitokai-nekomoe|11": true
   },
   "fallback_waiting": {
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|12": {
@@ -276,63 +313,40 @@
       },
       "ready_at": "2026-12-25T15:21:37.332366+00:00",
       "ready": false
-    },
-    "seitokai-nekomoe|11": {
-      "first_seen": "2026-12-19T16:06:36.866111+00:00",
-      "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\", \"nekomoekissaten\"], \"include_any\": [\"学生会有洞\", \"也有洞\", \"seitokainimoana\"], \"keywords\": [\"Seitokai\", \"学生会\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简体\", \"简\"]}",
-      "candidate": {
-        "title": "[Judas] Seitokai ni mo Ana wa Aru! {Even the Student Council Has Its Holes) - S01E11 [1080p][HEVC x265 10bit][Multi-Subs] (Weekly)",
-        "author": "",
-        "category": "",
-        "episode": "11",
-        "btih": "3cd127ef278f009050ebec75d55022b4fe0c292c",
-        "magnet": "magnet:?xt=urn:btih:3cd127ef278f009050ebec75d55022b4fe0c292c",
-        "link": "https://nyaa.si/view/2199249",
-        "size": "259.7 MiB",
-        "_tier": 999,
-        "_rev": 1,
-        "_seen": "999:1",
-        "_variant": "",
-        "_rid": "seitokai-nekomoe",
-        "_fallback": true,
-        "pub_dt": "2026-12-20T06:31:18+08:00"
-      },
-      "ready_at": "2026-12-26T16:06:36.866111+00:00",
-      "ready": false
     }
   },
   "rule_health": {
     "kurumi-lvcha": {
       "successful_sources": 6,
       "failed_sources": 0,
-      "last_check": "2026-12-21T15:06:25+08:00",
+      "last_check": "2026-12-21T15:11:36+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-21T15:06:25+08:00"
+      "last_successful_check": "2026-12-21T15:11:36+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 5,
       "failed_sources": 0,
-      "last_check": "2026-12-21T15:06:25+08:00",
+      "last_check": "2026-12-21T15:11:36+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-21T15:06:25+08:00"
+      "last_successful_check": "2026-12-21T15:11:36+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-21T15:06:25+08:00",
+      "last_check": "2026-12-21T15:11:36+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-21T15:06:25+08:00"
+      "last_successful_check": "2026-12-21T15:11:36+08:00"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-21T15:06:25+08:00",
+      "last_check": "2026-12-21T15:11:36+08:00",
       "ambiguous_episodes": [
         "25-48",
         "40",
@@ -347,16 +361,16 @@
       ],
       "failures": 0,
       "status": "needs_confirmation",
-      "last_successful_check": "2026-12-21T15:06:25+08:00"
+      "last_successful_check": "2026-12-21T15:11:36+08:00"
     },
     "kusuriya-s3-half-baked-nyaa": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-21T15:06:25+08:00",
+      "last_check": "2026-12-21T15:11:36+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-21T15:06:25+08:00"
+      "last_successful_check": "2026-12-21T15:11:36+08:00"
     }
   },
   "season_ambiguous": {
@@ -811,8 +825,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-21T01:06:48.280693+00:00",
-      "next_check": "2026-12-21T07:06:48.280693+00:00",
+      "checked_at": "2026-12-21T07:11:35.083842+00:00",
+      "next_check": "2026-12-21T13:11:35.083842+00:00",
       "events": [],
       "sequel": null,
       "completion": {
@@ -879,8 +893,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-21T01:06:48.280693+00:00",
-      "next_check": "2026-12-21T07:06:48.280693+00:00",
+      "checked_at": "2026-12-21T07:11:35.083842+00:00",
+      "next_check": "2026-12-21T13:11:35.083842+00:00",
       "events": [
         {
           "episode": "09",
@@ -891,13 +905,13 @@
           "source": "https://nama-anaru.com/news/?article_id=71767",
           "reason": "当周改播特别节目",
           "summary": "第 09 集官方播出日程变更",
-          "verified_at": "2026-12-21T01:06:48.280693+00:00",
+          "verified_at": "2026-12-21T07:11:35.083842+00:00",
           "pause_date_jst": "2026-11-28"
         }
       ],
       "sequel": null,
       "completion": null,
-      "observed_max": 10
+      "observed_max": 11
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "cour_resume": {
