@@ -190,13 +190,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-26T22:06:58+08:00",
+    "last_check": "2026-12-26T22:10:22+08:00",
     "matched": 416,
     "successful_sources": 31,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-26T22:06:58+08:00",
+    "last_successful_check": "2026-12-26T22:10:22+08:00",
     "last_delivery": "2026-12-26T20:30:55+08:00"
   },
   "primary_episodes": {
@@ -311,34 +311,34 @@
     "kurumi-lvcha": {
       "successful_sources": 6,
       "failed_sources": 0,
-      "last_check": "2026-12-26T22:06:58+08:00",
+      "last_check": "2026-12-26T22:10:22+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-26T22:06:58+08:00"
+      "last_successful_check": "2026-12-26T22:10:22+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 5,
       "failed_sources": 0,
-      "last_check": "2026-12-26T22:06:58+08:00",
+      "last_check": "2026-12-26T22:10:22+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-26T22:06:58+08:00"
+      "last_successful_check": "2026-12-26T22:10:22+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-26T22:06:58+08:00",
+      "last_check": "2026-12-26T22:10:22+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-26T22:06:58+08:00"
+      "last_successful_check": "2026-12-26T22:10:22+08:00"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-26T22:06:58+08:00",
+      "last_check": "2026-12-26T22:10:22+08:00",
       "ambiguous_episodes": [
         "25-48",
         "40",
@@ -353,16 +353,16 @@
       ],
       "failures": 0,
       "status": "needs_confirmation",
-      "last_successful_check": "2026-12-26T22:06:58+08:00"
+      "last_successful_check": "2026-12-26T22:10:22+08:00"
     },
     "kusuriya-s3-half-baked-nyaa": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-26T22:06:58+08:00",
+      "last_check": "2026-12-26T22:10:22+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-26T22:06:58+08:00"
+      "last_successful_check": "2026-12-26T22:10:22+08:00"
     }
   },
   "season_ambiguous": {
@@ -856,8 +856,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-26T14:06:56.360989+00:00",
-      "next_check": "2026-12-27T14:06:56.360989+00:00",
+      "checked_at": "2026-12-26T14:10:20.793382+00:00",
+      "next_check": "2026-12-27T14:10:20.793382+00:00",
       "events": [],
       "sequel": null,
       "completion": {
@@ -876,15 +876,22 @@
           "id": 622288,
           "total": 12,
           "title": "FX戦士くるみちゃん",
-          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+          "last_good_total": 12,
+          "checked_at": "2026-12-26T14:10:20.793382+00:00"
         },
         "bangumi": {
           "id": 622288,
-          "total": null,
+          "total": 12,
           "title": "FX戦士くるみちゃん",
           "start": "2026-10-01",
-          "reason": "conflicting_totals",
-          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+          "counts": {
+            "eps": 12,
+            "total_episodes": 14
+          },
+          "reason": "directory_resolved",
+          "end": "2026-12-17",
+          "last_good_total": 12,
+          "checked_at": "2026-12-26T14:10:20.793382+00:00"
         },
         "anilist": {
           "id": 206401,
@@ -893,12 +900,15 @@
           "status": "FINISHED",
           "start": "2026-10-01",
           "end": "2026-12-17",
-          "checked_at": "2026-12-26T14:06:56.360989+00:00"
-        }
+          "last_good_total": 12,
+          "checked_at": "2026-12-26T14:10:20.793382+00:00"
+        },
+        "total": 12,
+        "last_success": "2026-12-26T14:10:20.793382+00:00"
       },
       "checks": {
         "anibt": "ok",
-        "bangumi": "conflicting_totals",
+        "bangumi": "directory_resolved",
         "anilist": "ok",
         "official": "ok",
         "release": "no_end_hint"
@@ -921,8 +931,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-26T14:06:56.360989+00:00",
-      "next_check": "2026-12-27T14:06:56.360989+00:00",
+      "checked_at": "2026-12-26T14:10:20.793382+00:00",
+      "next_check": "2026-12-27T14:10:20.793382+00:00",
       "events": [
         {
           "episode": "10",
@@ -933,7 +943,7 @@
           "source": "https://toaru-project.com/item/news/index00190000.html",
           "reason": "当周改播特别节目",
           "summary": "第 10 集官方播出日程变更",
-          "verified_at": "2026-12-26T14:06:56.360989+00:00",
+          "verified_at": "2026-12-26T14:10:20.793382+00:00",
           "pause_date_jst": "2026-12-11",
           "replacement_episode": 9
         }
@@ -955,15 +965,22 @@
           "id": 537738,
           "total": 11,
           "title": "とある暗部の少女共棲",
-          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+          "last_good_total": 11,
+          "checked_at": "2026-12-26T14:10:20.793382+00:00"
         },
         "bangumi": {
           "id": 537738,
-          "total": null,
+          "total": 11,
           "title": "とある暗部の少女共棲",
           "start": "2026-10-09",
-          "reason": "conflicting_totals",
-          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+          "counts": {
+            "eps": 11,
+            "total_episodes": 13
+          },
+          "reason": "directory_resolved",
+          "end": "2026-12-25",
+          "last_good_total": 11,
+          "checked_at": "2026-12-26T14:10:20.793382+00:00"
         },
         "anilist": {
           "id": 186742,
@@ -972,12 +989,15 @@
           "status": "FINISHED",
           "start": "2026-10-09",
           "end": "2026-12-25",
-          "checked_at": "2026-12-26T14:06:56.360989+00:00"
-        }
+          "last_good_total": 11,
+          "checked_at": "2026-12-26T14:10:20.793382+00:00"
+        },
+        "total": 11,
+        "last_success": "2026-12-26T14:10:20.793382+00:00"
       },
       "checks": {
         "anibt": "ok",
-        "bangumi": "conflicting_totals",
+        "bangumi": "directory_resolved",
         "anilist": "ok",
         "official": "ok",
         "release": "no_end_hint"
@@ -1000,8 +1020,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-26T14:06:56.360989+00:00",
-      "next_check": "2026-12-26T20:06:56.360989+00:00",
+      "checked_at": "2026-12-26T14:10:20.793382+00:00",
+      "next_check": "2026-12-26T15:10:20.793382+00:00",
       "events": [
         {
           "episode": "09",
@@ -1012,7 +1032,7 @@
           "source": "https://nama-anaru.com/news/?article_id=71767",
           "reason": "当周改播特别节目",
           "summary": "第 09 集官方播出日程变更",
-          "verified_at": "2026-12-26T14:06:56.360989+00:00",
+          "verified_at": "2026-12-26T14:10:20.793382+00:00",
           "pause_date_jst": "2026-11-28"
         }
       ],
@@ -1023,11 +1043,17 @@
       "profile": {
         "bangumi": {
           "id": 554779,
-          "total": null,
+          "total": 12,
           "title": "生徒会にも穴はある！",
           "start": "2026-10-03",
-          "reason": "conflicting_totals",
-          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+          "counts": {
+            "eps": 12,
+            "total_episodes": 16
+          },
+          "reason": "directory_resolved",
+          "end": "2026-12-26",
+          "last_good_total": 12,
+          "checked_at": "2026-12-26T14:10:20.793382+00:00"
         },
         "anilist": {
           "id": 191656,
@@ -1036,12 +1062,15 @@
           "status": "RELEASING",
           "start": "2026-10-04",
           "end": "2026-12-27",
-          "checked_at": "2026-12-26T14:06:56.360989+00:00"
-        }
+          "last_good_total": 12,
+          "checked_at": "2026-12-26T14:10:20.793382+00:00"
+        },
+        "total": 12,
+        "last_success": "2026-12-26T14:10:20.793382+00:00"
       },
       "checks": {
         "anibt": "no_match",
-        "bangumi": "conflicting_totals",
+        "bangumi": "directory_resolved",
         "anilist": "ok",
         "official": "ok",
         "release": "no_end_hint"
