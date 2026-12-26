@@ -23,6 +23,7 @@
     "feishu_app_secret": "",
     "feishu_chat_id": "",
     "broadcast_news_enabled": true,
+    "season_profiles": true,
     "broadcast_news_check_hours": 6
   },
   "rules": [
@@ -65,6 +66,14 @@
     },
     {
       "id": "anbu-nekomoe",
+      "subject_ids": {"bangumi": 537738, "anilist": 186742},
+      "verified_finale": {
+        "title": "某暗部的少女共栖",
+        "episode": 11,
+        "confirmed_on": "2026-12-26",
+        "aired_on": "2026-12-25",
+        "source": "https://bgm.tv/subject/537738/ep"
+      },
       "name": "某暗部的少女共栖",
       "enabled": true,
       "keywords": [
