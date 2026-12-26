@@ -26,6 +26,7 @@
     "max_pushes_per_cycle": 12,
     "send_budget_seconds": 240,
     "broadcast_news_enabled": true,
+    "season_profiles": true,
     "broadcast_news_check_hours": 6
   },
   "rules": [
