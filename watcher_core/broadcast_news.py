@@ -493,7 +493,9 @@ def refresh(cfg, state, at=None, client=None):
 
     def is_due(rule):
         entry = cache.get(rule['id'], {})
-        if settings.get('season_profiles') and 'profile' not in entry:
+        if settings.get('season_profiles') and ('profile' not in entry or (
+                entry.get('checks', {}).get('bangumi') == 'conflicting_totals'
+                and 'counts' not in entry['profile'].get('bangumi', {}))):
             return True
         if hints[rule['id']] - set(entry.get('end_hints', [])) and not entry.get('completion'):
             return True

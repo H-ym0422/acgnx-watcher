@@ -81,20 +81,28 @@ def bangumi(rule, client, sid):
         raise Unverified('identity_mismatch')
     total = count(row.get('eps')) or count(row.get('total_episodes'))
     info = dict(id=sid, total=total, title=row.get('name'), start=row.get('date'))
-    if row.get('total_episodes') not in (None, 0, total):
-        return dict(info, reason='conflicting_totals', total=None)
+    options = {count(row.get('eps')), count(row.get('total_episodes'))} - {None}
+    info['counts'] = {k: row.get(k) for k in ('eps', 'total_episodes')}
+    if len(options) > 1:
+        info.update(total=None, reason='conflicting_totals')
     if not total or total > 100:
         return dict(info, reason='missing_total' if not total else 'directory_limit')
     try:
         result = json.loads(client.fetch(BGM+f'episodes?subject_id={sid}&type=0&limit=100'))
         rows = result['data']
+        if len(options) > 1:
+            total = count(result['total'])
+            if total not in options:
+                return info
         indices = [e.get('ep') or e['sort'] for e in rows]
         if (result['total'] != total or len(rows) != total or any(e['type'] != 0 for e in rows)
                 or set(indices) != set(range(1, total + 1))):
-            return dict(info, reason='incomplete_directory')
+            return info if len(options) > 1 else dict(info, reason='incomplete_directory')
         dates = [date.fromisoformat(e['airdate']) for e in rows]
         if dates[indices.index(total)] != max(dates):
             return dict(info, reason='date_order')
+        if len(options) > 1:
+            info.update(total=total, reason='directory_resolved')
         return dict(info, end=max(dates).isoformat())
     except Exception as exc:
         return dict(info, reason='directory_'+type(exc).__name__)
@@ -118,6 +126,10 @@ def check(rule, entry, client, at, use_anibt):
             data = fetch()
             current[name] = data
             log[name] = data.get('reason') or ('ok' if data.get('total') else 'missing_total')
+            if data.get('total'):
+                data['last_good_total'] = data['total']
+            elif name in profile:
+                data['last_good_total'] = profile[name].get('last_good_total', profile[name].get('total'))
             profile[name] = dict(data, checked_at=at.isoformat())
         except Exception as exc:
             log[name] = str(exc) if isinstance(exc, Unverified) else type(exc).__name__
@@ -149,6 +161,9 @@ def check(rule, entry, client, at, use_anibt):
         entry['decision'] = 'higher_episode_seen'
         return None
     profile.update(total=total, last_success=at.isoformat())
+    if b.get('reason') == 'directory_resolved' and a.get('total') != total:
+        entry['decision'] = 'estimate_only'
+        return None
     day = b.get('end')
     if day and b.get('total') == total:
         url = f"https://bgm.tv/subject/{b['id']}/ep"

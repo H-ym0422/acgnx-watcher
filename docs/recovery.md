@@ -100,7 +100,7 @@ OP／ED Single、音乐分类和独立音频会被过滤；视频标题中的 FL
 
 ## 官宣了却没收到续季消息
 
-漏收最终话时，先看 `broadcast_news` 的 `combined_hint`（活动、日期与蓝光目录线索）、`announcement`（最终集号）、`completion`（播完依据）和 `checks`（各站本轮结果）。`profile` 保存条目 ID、预计总数与上次成功时间，`decision` 说明本轮判断：`conflict` 为来源不一致，`estimate_only` 为仅有估计，`no_current_total` 为本轮未取得总数，`incomplete_directory` 表示站点目录不完整。未启用档案时查看 `listing_error`，再核对 `deliveries`、待发队列及 `finale_notifications`。恢复备份时一并保留这些记录，避免重发。
+漏收最终话时，先看 `broadcast_news` 的 `combined_hint`（活动、日期与蓝光目录线索）、`announcement`（最终集号）、`completion`（播完依据）和 `checks`（各站本轮结果）。`profile.bangumi.counts` 保留两个原始集数，`directory_resolved` 表示正片目录已消除站内歧义，仍需核对 AniList。`profile` 保存条目 ID、预计总数与上次成功时间，`decision` 说明本轮判断：`conflict` 为来源不一致，`estimate_only` 为仅有估计，`no_current_total` 为本轮未取得总数，`incomplete_directory` 表示站点目录不完整。未启用档案时查看 `listing_error`，再核对 `deliveries`、待发队列及 `finale_notifications`。恢复备份时一并保留这些记录，避免重发。
 
 先在《我的番剧》核对旧季是否已确认完结、是否已显示官宣链接，以及新季是否已有订阅。没有匹配到官网、季号或明确官宣证据时，不会先创建下一季。查看 `broadcast_news` 对应规则的 `status`、`completion` 和 `sequel`；只有排期时，最终集播出后还需重新核实。更晚的最终集延期可能取消旧完结边界，换作品、季号或官网后旧记录也不会直接套用。
 

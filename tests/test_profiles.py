@@ -64,3 +64,14 @@ class ProfileTests(unittest.TestCase):
             self.state = {}
             entry, _ = self.run_check(episode)
             self.assertEqual(entry['next_check'], (AT + timedelta(hours=hours)).isoformat())
+
+    def test_disagreeing_counts_require_directory_and_independent_total(self):
+        self.pages[profiles.BGM+'subjects/7'] = json.dumps(dict(self.subject, eps=12, total_episodes=11))
+        entry, _ = self.run_check(11)
+        self.assertEqual(entry['checks']['bangumi'], 'directory_resolved')
+        self.assertEqual(entry['completion']['final_episode'], 11)
+        self.state = {}
+        self.anime['episodes'] = 12
+        entry, _ = self.run_check(11)
+        self.assertEqual(entry['decision'], 'conflict')
+        self.assertIsNone(entry['completion'])
