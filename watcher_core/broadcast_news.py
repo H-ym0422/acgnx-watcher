@@ -398,6 +398,8 @@ def source_news(source, aliases, client, at=None, follow_index=True, completions
 def _signature(rule):
     fields = {'name': base_name(rule), 'season': rule.get('season'),
               'sources': rule.get('broadcast_sources'), 'aliases': rule.get('broadcast_aliases')}
+    if rule.get('subject_ids'):
+        fields['subject_ids'] = rule['subject_ids']
     if rule.get('cour_break'):
         fields['cour_break'] = rule['cour_break']
     if rule.get('verified_finale'):
@@ -480,13 +482,21 @@ def refresh(cfg, state, at=None, client=None):
         rid, _, tail = key.partition('|')
         if rid in observed:
             observed[rid].update(numbers(tail.split('|')[0]) or ())
+    hints = {rid: set() for rid in observed}
     for item in cfg.get('_matches', []):
         if (item.get('_rid') in observed and not item.get('_fallback')
                 and (extract_season(item.get('title', '')) or sequel.rule_season(item['_rule'])) == sequel.rule_season(item['_rule'])):
-            observed[item['_rid']].update(numbers(item.get('episode')) or ())
+            covered = numbers(item.get('episode')) or set()
+            observed[item['_rid']].update(covered)
+            if re.search(r'\b(?:END|FIN|FINAL)\b|完[結结]|最終話|最终[话集]', item.get('title', ''), re.I):
+                hints[item['_rid']].update(covered)
 
     def is_due(rule):
         entry = cache.get(rule['id'], {})
+        if settings.get('season_profiles') and 'profile' not in entry:
+            return True
+        if hints[rule['id']] - set(entry.get('end_hints', [])) and not entry.get('completion'):
+            return True
         if entry.get('news_version') != 5:
             return True
         if entry.get('signature') != _signature(rule):
@@ -494,6 +504,7 @@ def refresh(cfg, state, at=None, client=None):
         completion = entry.get('completion') or {}
         latest = max(observed[rule['id']], default=0)
         expected = (entry.get('announcement') or entry.get('combined_hint') or {}).get('final_episode') or entry.get('expected_final')
+        expected = expected or entry.get('profile', {}).get('total')
         if not expected and entry.get('cour_break'):
             expected = entry['cour_break']['episode']
         if latest > entry.get('observed_max', 0) and latest >= (expected or 1) and (
@@ -524,7 +535,13 @@ def refresh(cfg, state, at=None, client=None):
         from . import finale
         rid = rule['id']
         entry = _refresh_rule(rule, cache.get(rid, {}), client, at, hours)
+        prior = cache.get(rid, {})
+        if prior.get('signature') != entry['signature']:
+            prior = {}
+        entry['end_hints'] = sorted(hints[rid])
         entry['observed_max'] = max(observed[rid], default=0)
+        if settings.get('season_profiles'):
+            entry['profile'] = dict(prior.get('profile', {}))
         enabled = rule.get('anibt_only') or ('anibt' in settings.get('extra_rss_sites', []) and not rule.get('nyaa_only'))
         finale.supplement(rule, entry, at, client, observed[rid], use_anibt=enabled)
         part = entry.get('cour_break')
@@ -541,6 +558,10 @@ def refresh(cfg, state, at=None, client=None):
                 record = entry.get(key)
                 if record and season_status.final_episode(state, rid, rule, record) <= part['episode']:
                     entry[key] = None
+        if 'profile' in entry:
+            entry['checks']['official'] = entry['status']
+            entry['checks']['release'] = 'end_hint' if hints[rid] else 'no_end_hint'
+            finale.profiles.schedule(entry, at, hours)
         return entry
 
     with ThreadPoolExecutor(max_workers=3) as pool:

@@ -22,7 +22,7 @@ def validate_config(cfg):
     for field, (lo, hi) in ranges.items():
         if field in settings and (type(settings[field]) is not int or not lo <= settings[field] <= hi):
             raise ConfigError(f'settings.{field}: 必须是 {lo}..{hi} 的整数')
-    for field in ['resources_feishu_only', 'watch_global_feed', 'skip_traditional_only', 'broadcast_news_enabled']:
+    for field in ['resources_feishu_only', 'watch_global_feed', 'skip_traditional_only', 'broadcast_news_enabled', 'season_profiles']:
         if field in settings and type(settings[field]) is not bool:
             raise ConfigError(f'settings.{field}: 必须是布尔值')
     for field in ['proxy', 'title_prefix', 'webhook_url', 'pushplus_token', 'serverchan_sendkey',
@@ -57,6 +57,9 @@ def validate_config(cfg):
             if field == 'group' and any('|' in x for x in value):
                 raise ConfigError(f'{prefix}.group: 组名不能包含 |')
         from .broadcast_news import safe_url
+        subject_ids = rule.get('subject_ids', {})
+        if not isinstance(subject_ids, dict) or any(k not in ('bangumi', 'anilist') or type(v) is not int or v <= 0 for k, v in subject_ids.items()):
+            raise ConfigError(f'{prefix}.subject_ids: bangumi 和 anilist 必须为正整数')
         if 'cour_break' in rule:
             from datetime import date
             part = rule['cour_break']
@@ -75,7 +78,8 @@ def validate_config(cfg):
                         or not 1 <= record['episode'] <= 9999 or not isinstance(record['title'], str)
                         or not isinstance(record['source'], str) or not safe_url(record['source'])):
                     raise ValueError
-                date.fromisoformat(record['confirmed_on'])
+                if date.fromisoformat(record.get('aired_on', record['confirmed_on'])) > date.fromisoformat(record['confirmed_on']):
+                    raise ValueError
             except (ValueError, KeyError, TypeError):
                 raise ConfigError(f'{prefix}.verified_finale: 请核对番名、集号、确认日期与 HTTPS 出处')
         if any(not safe_url(url) for url in rule.get('broadcast_sources', [])):

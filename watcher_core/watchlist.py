@@ -1,7 +1,8 @@
 """Render rule health, listening status and delivery history."""
 from __future__ import annotations
 from .rules import display_name
-from .broadcast_news import note as broadcast_note
+from .release_identity import canonical_episode
+from .broadcast_news import note as broadcast_note, _signature as finale_signature
 from .delete_confirmation import delete_url
 from . import season_status, sequel, finale
 
@@ -35,7 +36,7 @@ def render_watchlist(*, api) -> str:
     rules = cfg['rules']
     repository = api.os.environ.get('GITHUB_REPOSITORY', '')
     eps_map = st.get('episodes', {})
-    out = ['# 我的追番列表', '', f"**已配置 {len({display_name(r) for r in rules})} 部番，共 {len(rules)} 条规则，其中 {sum((r.get('enabled', True) for r in rules))} 条监听中。**", '', f"兜底等待：{sum((not e.get('ready', False) for e in st.get('fallback_waiting', {}).values()))} 个集号", f"最近检查：{st.get('health', {}).get('last_check', '尚无记录')}", f"抓取状态：{st.get('health', {}).get('status', '待检查')}；连续失败：{st.get('health', {}).get('failures', 0)} 次", f"最近成功推送：{st.get('health', {}).get('last_delivery', '尚无记录')}；待重试：{len(st.get('pending_notifications', {}))} 条", '', '| 番剧 | 状态 | 字幕组 | 已记录到 | 集号数 | 最近推送 | 说明 |', '|---|---|---|---|---|---|---|']
+    out = ['# 我的追番列表', '', f"**已配置 {len({display_name(r) for r in rules})} 部番，共 {len(rules)} 条规则，其中 {sum((r.get('enabled', True) for r in rules))} 条监听中。**", '', f"兜底等待：{sum((not e.get('ready', False) for e in st.get('fallback_waiting', {}).values()))} 个集号", f"最近检查：{st.get('health', {}).get('last_check', '尚无记录')}", f"抓取状态：{st.get('health', {}).get('status', '待检查')}；连续失败：{st.get('health', {}).get('failures', 0)} 次", f"最近成功推送：{st.get('health', {}).get('last_delivery', '尚无记录')}；待重试：{len(st.get('pending_notifications', {}))} 条", '', '| 番剧 | 状态 | 字幕组 | 正片进度 | 集号数 | 最近推送 | 说明 |', '|---|---|---|---|---|---|---|']
     for r in rules:
         rid = r.get('id') or ''
         eps: set[str] = set()
@@ -56,6 +57,20 @@ def render_watchlist(*, api) -> str:
         name = display_name(r)
         notes = []
         completed = season_status.confirmed(st, rid, r)
+        info = st.get('broadcast_news', {}).get(rid, {})
+        profile = info.get('profile', {}) if info.get('signature') == finale_signature(r) else {}
+        part = finale.part_for(st, r)
+        total = season_status.final_episode(st, rid, r, completed) if completed else profile.get('total')
+        if part and total and total <= part['episode']:
+            total = None
+        if not completed and info.get('decision') == 'conflict':
+            total = None
+            notes.append('集数来源冲突，待核实')
+        if profile or completed or part:
+            current = max((int(canonical_episode({'episode': ep.split('-')[-1]}, r, st.get('episode_maps', {}).get(rid, {}))) for ep in eps), default=0)
+            latest = f"{current}/{total or '待定'}"
+            if total and not completed:
+                notes.append('总集数为预计值')
         schedule_note = season_status.note(st, r) if completed else broadcast_note(st, rid)
         if schedule_note:
             notes.append(schedule_note)
@@ -81,7 +96,6 @@ def render_watchlist(*, api) -> str:
         url = delete_url(r, repository)
         label = name + (f' · [删除]({url})' if url else '')
         status = '本季已完结·继续补档' if completed else '监听中'
-        part = finale.part_for(st, r)
         if part and not completed and finale.delivered(st, r, part['episode']):
             if st.get('broadcast_news', {}).get(rid, {}).get('observed_max', 0) <= part['episode']:
                 status = '阶段完结·等待续播'

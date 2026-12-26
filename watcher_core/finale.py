@@ -1,71 +1,27 @@
 """Cross-check TV episode lists and deduplicate season finale notices."""
 from datetime import date, datetime, time, timedelta
-import json
-from urllib.parse import quote
+from . import profiles
 
 from . import season_status, sequel
-from .parsing import norm, extract_season
+from .parsing import norm
 from .rules import display_name, normalized
 from .release_identity import numbers
 
 
 def listing(rule, client, at, *, anibt=False):
-    from .broadcast_news import JST
-    name = display_name(rule)
-    season = sequel.rule_season(rule)
-
-    def title_key(value):
-        return normalized(norm(sequel.unseasoned(value)))
-
-    titles = {title_key(value) for value in [name, *rule.get('broadcast_aliases', [])] if value}
-
-    def matches_name(names):
-        seasons = {extract_season(n) for n in names} - {None}
-        return ((seasons or {1}) == {season}
-                and any(title_key(n) in titles for n in names))
-
-    def matches(subject):
-        return (subject.get('platform') == 'TV' and subject.get('type') == 2
-                and matches_name([subject.get(field) or '' for field in ('name_cn', 'name')]))
-
-    root = 'https://api.bgm.tv/v0/'
-    expected = None
-    if anibt:
-        result = json.loads(client.fetch('https://anibt.net/api/bgm/search?q=' + quote(name, safe='')))
-        candidates = [s for s in result['data'] if matches_name([s.get('nameCn') or '', s.get('name') or ''])]
-        if result.get('ok') is not True or len(candidates) != 1:
-            return None
-        sid = int(candidates[0]['bgmId'])
-        expected = candidates[0].get('totalEpisodes')
-    else:
-        data = json.loads(client.fetch(root + 'search/subjects?limit=5',
-                                       {'keyword': name, 'filter': {'type': [2]}}))
-        candidates = [s for s in data['data'] if matches(s)]
-        if len(candidates) != 1:
-            return None
-        sid = int(candidates[0]['id'])
-    subject = json.loads(client.fetch(root + f'subjects/{sid}'))
-    total = subject.get('eps') or subject.get('total_episodes')
-    if not matches(subject) or not isinstance(total, int) or not 1 <= total <= 100:
+    aux = profiles.anibt(rule, client) if anibt else {}
+    info = profiles.bangumi(rule, client, aux.get('id'))
+    if not info.get('end') or aux.get('total') not in (None, info['total']):
         return None
-    if expected not in (None, 0, total) or subject.get('total_episodes') not in (None, 0, total):
-        return None
-    result = json.loads(client.fetch(root + f'episodes?subject_id={sid}&type=0&limit=100'))
-    rows = result['data']
-    if (result['total'] != total or len(rows) != total or any(e['type'] != 0 for e in rows)
-            or {e.get('ep') or e['sort'] for e in rows} != set(range(1, total + 1))):
-        return None
-    last = next(e for e in rows if (e.get('ep') or e['sort']) == total)
-    day = date.fromisoformat(last['airdate'])
-    if any(date.fromisoformat(e['airdate']) > day for e in rows):
-        return None
-    return {'final_episode': total, 'season': season, 'source': f'https://bgm.tv/subject/{sid}/ep',
-            'published_on': day.isoformat(), 'kind': 'listing', 'verified_at': at.isoformat(),
-            'completed_after': datetime.combine(day + timedelta(days=1), time(), JST).isoformat()}
+    return profiles.record(info['total'], info['end'], f"https://bgm.tv/subject/{info['id']}/ep", rule, at)
 
 
 def supplement(rule, entry, at, client, observed, *, use_anibt=False):
     from .broadcast_news import JST, event_time
+    record = None
+    if 'profile' in entry:
+        query = dict(rule, broadcast_aliases=entry.get('aliases') or rule.get('broadcast_aliases', []))
+        record = profiles.check(query, entry, client, at, use_anibt)
     manual = rule.get('verified_finale')
     if manual and manual['title'] == display_name(rule):
         boundary = datetime.combine(date.fromisoformat(manual['confirmed_on']), time(), JST)
@@ -74,24 +30,25 @@ def supplement(rule, entry, at, client, observed, *, use_anibt=False):
             return
         if boundary <= at and not entry.get('completion'):
             entry['completion'] = dict(final_episode=manual['episode'], season=sequel.rule_season(rule),
-                                       source=manual['source'], published_on=manual['confirmed_on'],
+                                       source=manual['source'], published_on=manual.get('aired_on', manual['confirmed_on']),
                                        kind='verified', verified_at=at.isoformat(), completed_after=boundary.isoformat())
         return
-    if not observed or entry.get('completion'):
+    if entry.get('completion') or (not observed and 'profile' not in entry):
         return
-    try:
-        record = listing(dict(rule, broadcast_aliases=entry.get('aliases') or rule.get('broadcast_aliases', [])), client, at)
-    except Exception as exc:
-        entry['listing_error'] = type(exc).__name__
-        record = None
-    if not record and use_anibt:
+    if 'profile' not in entry:
         try:
-            record = listing(dict(rule, broadcast_aliases=entry.get('aliases') or rule.get('broadcast_aliases', [])), client, at, anibt=True)
-            if record:
-                entry.pop('listing_error', None)
-                entry['listing_lookup'] = 'anibt'
+            record = listing(dict(rule, broadcast_aliases=entry.get('aliases') or rule.get('broadcast_aliases', [])), client, at)
         except Exception as exc:
-            entry['anibt_lookup_error'] = type(exc).__name__
+            entry['listing_error'] = type(exc).__name__
+            record = None
+        if not record and use_anibt:
+            try:
+                record = listing(dict(rule, broadcast_aliases=entry.get('aliases') or rule.get('broadcast_aliases', [])), client, at, anibt=True)
+                if record:
+                    entry.pop('listing_error', None)
+                    entry['listing_lookup'] = 'anibt'
+            except Exception as exc:
+                entry['anibt_lookup_error'] = type(exc).__name__
     if not record:
         return
     final = record['final_episode']
@@ -126,7 +83,7 @@ def part_text(part):
 def announced_final(state, rule):
     from . import broadcast_news as news
     entry = state.get('broadcast_news', {}).get(rule['id'], {})
-    if entry.get('signature') != news._signature(rule):
+    if entry.get('signature') != news._signature(rule) or entry.get('decision') == 'conflict':
         return None
     at = news.now()
     record = entry.get('announcement')
@@ -199,5 +156,10 @@ def enqueue_late(state, rules, enqueue):
             if key.startswith('cour|'):
                 title = f'【阶段完结】{display_name(rule)} 第{total}集'
                 body = part_text(part_for(state, rule))
+            if not key.startswith('cour|'):
+                completion = season_status.confirmed(state, rule['id'], rule)
+                if completion and completion.get('published_on') and completion.get('kind') in ('verified', 'listing'):
+                    day = date.fromisoformat(completion['published_on'])
+                    body = f'本季已于{day.month}月{day.day}日完结。' + body.split('。', 1)[1]
             mid = enqueue(state, rule['id'], title, body)
             state['pending_notifications'][mid]['finale_notice'] = key

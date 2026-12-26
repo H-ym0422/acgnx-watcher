@@ -35,6 +35,7 @@ history.py 复用所有者校验和已确认的私聊任务。补发直接调用
 | watcher_core/matching.py | 规则匹配、普通兜底抑制 |
 | watcher_core/broadcast_news.py | 官网资讯发现、公告缓存、延期保护和播出变更通知 |
 | watcher_core/finale_evidence.py | 同站活动、日期及蓝光目录交叉核对，仅用于首发 |
+| watcher_core/profiles.py | 复用分季条目、独立核验 Bangumi、AniList 和 AniBT，保留查询诊断与检查间隔。测试见 tests/test_profiles.py |
 | watcher_core/finale.py | 区分最终集号与播完状态、Bangumi 正片目录核验、人工出处与最终话跨组去重 |
 | watcher_core/season_status.py | 官方最终集与播完证据、完结标记和补档分类 |
 | watcher_core/sequel.py | 官网续季识别、一次性通知及所有者确认加追 |
