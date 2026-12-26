@@ -188,15 +188,22 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {},
+  "pending_notifications": {
+    "f5ce4f20b9609b3fcc6454269ac8946ce594f155d7c51cfe7fca0d2eefd427ea": {
+      "rule_id": "anbu-nekomoe",
+      "title": "【最终话】某暗部的少女共栖 第11集（全11集）",
+      "body": "本季已于12月25日完结。最终话资源已推送，后续继续监听补档、修正版和特别篇。",
+      "finale_notice": "某暗部的少女共栖|1|11"
+    }
+  },
   "health": {
-    "last_check": "2026-12-26T22:05:51+08:00",
+    "last_check": "2026-12-26T22:06:58+08:00",
     "matched": 416,
     "successful_sources": 31,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-26T22:05:51+08:00",
+    "last_successful_check": "2026-12-26T22:06:58+08:00",
     "last_delivery": "2026-12-26T20:30:55+08:00"
   },
   "primary_episodes": {
@@ -311,34 +318,34 @@
     "kurumi-lvcha": {
       "successful_sources": 6,
       "failed_sources": 0,
-      "last_check": "2026-12-26T22:05:51+08:00",
+      "last_check": "2026-12-26T22:06:58+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-26T22:05:51+08:00"
+      "last_successful_check": "2026-12-26T22:06:58+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 5,
       "failed_sources": 0,
-      "last_check": "2026-12-26T22:05:51+08:00",
+      "last_check": "2026-12-26T22:06:58+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-26T22:05:51+08:00"
+      "last_successful_check": "2026-12-26T22:06:58+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-26T22:05:51+08:00",
+      "last_check": "2026-12-26T22:06:58+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-26T22:05:51+08:00"
+      "last_successful_check": "2026-12-26T22:06:58+08:00"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-26T22:05:51+08:00",
+      "last_check": "2026-12-26T22:06:58+08:00",
       "ambiguous_episodes": [
         "25-48",
         "40",
@@ -353,16 +360,16 @@
       ],
       "failures": 0,
       "status": "needs_confirmation",
-      "last_successful_check": "2026-12-26T22:05:51+08:00"
+      "last_successful_check": "2026-12-26T22:06:58+08:00"
     },
     "kusuriya-s3-half-baked-nyaa": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-26T22:05:51+08:00",
+      "last_check": "2026-12-26T22:06:58+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-26T22:05:51+08:00"
+      "last_successful_check": "2026-12-26T22:06:58+08:00"
     }
   },
   "season_ambiguous": {
@@ -856,8 +863,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-26T08:06:07.582849+00:00",
-      "next_check": "2026-12-26T14:06:07.582849+00:00",
+      "checked_at": "2026-12-26T14:06:56.360989+00:00",
+      "next_check": "2026-12-27T14:06:56.360989+00:00",
       "events": [],
       "sequel": null,
       "completion": {
@@ -869,14 +876,48 @@
         "verified_at": "2026-12-18T06:31:09.555148+00:00",
         "completed_after": "2026-12-18T00:00:00+09:00"
       },
-      "observed_max": 12
+      "end_hints": [],
+      "observed_max": 12,
+      "profile": {
+        "anibt": {
+          "id": 622288,
+          "total": 12,
+          "title": "FX戦士くるみちゃん",
+          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+        },
+        "bangumi": {
+          "id": 622288,
+          "total": null,
+          "title": "FX戦士くるみちゃん",
+          "start": "2026-10-01",
+          "reason": "conflicting_totals",
+          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+        },
+        "anilist": {
+          "id": 206401,
+          "title": "FX戦士くるみちゃん",
+          "total": 12,
+          "status": "FINISHED",
+          "start": "2026-10-01",
+          "end": "2026-12-17",
+          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+        }
+      },
+      "checks": {
+        "anibt": "ok",
+        "bangumi": "conflicting_totals",
+        "anilist": "ok",
+        "official": "ok",
+        "release": "no_end_hint"
+      },
+      "decision": "completed"
     },
     "anbu-nekomoe": {
       "cour_resume": null,
       "cour_break": null,
       "combined_hint": null,
       "announcement": null,
-      "signature": "4209fe96c3e598251d2d4537a486eda2789324f61c5808b6a5672e49ed8a29ad",
+      "signature": "bf4733b3e5488a0a48c7cfd73c8b5f80192d45a4e528e3fde5e7c705db8de252",
       "news_version": 5,
       "sources": [
         "https://toaru-project.com/item/"
@@ -887,8 +928,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-26T12:30:48.530710+00:00",
-      "next_check": "2026-12-26T18:30:48.530710+00:00",
+      "checked_at": "2026-12-26T14:06:56.360989+00:00",
+      "next_check": "2026-12-27T14:06:56.360989+00:00",
       "events": [
         {
           "episode": "10",
@@ -899,14 +940,56 @@
           "source": "https://toaru-project.com/item/news/index00190000.html",
           "reason": "当周改播特别节目",
           "summary": "第 10 集官方播出日程变更",
-          "verified_at": "2026-12-26T12:30:48.530710+00:00",
+          "verified_at": "2026-12-26T14:06:56.360989+00:00",
           "pause_date_jst": "2026-12-11",
           "replacement_episode": 9
         }
       ],
       "sequel": null,
-      "completion": null,
-      "observed_max": 11
+      "completion": {
+        "final_episode": 11,
+        "season": 1,
+        "source": "https://bgm.tv/subject/537738/ep",
+        "published_on": "2026-12-25",
+        "kind": "verified",
+        "verified_at": "2026-12-26T14:06:56.360989+00:00",
+        "completed_after": "2026-12-26T00:00:00+09:00"
+      },
+      "end_hints": [],
+      "observed_max": 11,
+      "profile": {
+        "anibt": {
+          "id": 537738,
+          "total": 11,
+          "title": "とある暗部の少女共棲",
+          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+        },
+        "bangumi": {
+          "id": 537738,
+          "total": null,
+          "title": "とある暗部の少女共棲",
+          "start": "2026-10-09",
+          "reason": "conflicting_totals",
+          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+        },
+        "anilist": {
+          "id": 186742,
+          "title": "とある暗部の少女共棲",
+          "total": 11,
+          "status": "FINISHED",
+          "start": "2026-10-09",
+          "end": "2026-12-25",
+          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+        }
+      },
+      "checks": {
+        "anibt": "ok",
+        "bangumi": "conflicting_totals",
+        "anilist": "ok",
+        "official": "ok",
+        "release": "no_end_hint"
+      },
+      "decision": "completed"
     },
     "seitokai-nekomoe": {
       "cour_resume": null,
@@ -924,8 +1007,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-26T08:06:07.582849+00:00",
-      "next_check": "2026-12-26T14:06:07.582849+00:00",
+      "checked_at": "2026-12-26T14:06:56.360989+00:00",
+      "next_check": "2026-12-26T20:06:56.360989+00:00",
       "events": [
         {
           "episode": "09",
@@ -936,13 +1019,41 @@
           "source": "https://nama-anaru.com/news/?article_id=71767",
           "reason": "当周改播特别节目",
           "summary": "第 09 集官方播出日程变更",
-          "verified_at": "2026-12-26T08:06:07.582849+00:00",
+          "verified_at": "2026-12-26T14:06:56.360989+00:00",
           "pause_date_jst": "2026-11-28"
         }
       ],
       "sequel": null,
       "completion": null,
-      "observed_max": 11
+      "end_hints": [],
+      "observed_max": 11,
+      "profile": {
+        "bangumi": {
+          "id": 554779,
+          "total": null,
+          "title": "生徒会にも穴はある！",
+          "start": "2026-10-03",
+          "reason": "conflicting_totals",
+          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+        },
+        "anilist": {
+          "id": 191656,
+          "title": "生徒会にも穴はある！",
+          "total": 12,
+          "status": "RELEASING",
+          "start": "2026-10-04",
+          "end": "2026-12-27",
+          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+        }
+      },
+      "checks": {
+        "anibt": "no_match",
+        "bangumi": "conflicting_totals",
+        "anilist": "ok",
+        "official": "ok",
+        "release": "no_end_hint"
+      },
+      "decision": "conflict"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "cour_resume": {
@@ -969,14 +1080,49 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-26T09:40:57.154675+00:00",
-      "next_check": "2026-12-26T15:40:57.154675+00:00",
+      "checked_at": "2026-12-26T14:06:56.360989+00:00",
+      "next_check": "2026-12-26T20:06:56.360989+00:00",
       "events": [],
       "sequel": null,
       "completion": null,
+      "end_hints": [],
       "observed_max": 12,
-      "listing_error": "TimeoutError",
-      "anibt_lookup_error": "TimeoutError"
+      "profile": {
+        "anibt": {
+          "id": 568244,
+          "total": 12,
+          "title": "薬屋のひとりごと 第3期",
+          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+        },
+        "bangumi": {
+          "id": 568244,
+          "total": 12,
+          "title": "薬屋のひとりごと 第3期",
+          "start": "2026-10-02",
+          "end": "2026-12-18",
+          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+        },
+        "anilist": {
+          "id": 195516,
+          "title": "薬屋のひとりごと 第3期",
+          "total": 12,
+          "status": "FINISHED",
+          "start": "2026-10-02",
+          "end": "2026-12-18",
+          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+        },
+        "total": 12,
+        "last_success": "2026-12-26T14:06:56.360989+00:00"
+      },
+      "checks": {
+        "anibt": "ok",
+        "bangumi": "ok",
+        "anilist": "ok",
+        "official": "ok",
+        "release": "no_end_hint"
+      },
+      "decision": "cour_break",
+      "listing_day": "2026-12-18"
     },
     "kusuriya-s3-half-baked-nyaa": {
       "cour_resume": {
@@ -1003,12 +1149,41 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-26T08:50:58.015574+00:00",
-      "next_check": "2026-12-26T14:50:58.015574+00:00",
+      "checked_at": "2026-12-26T14:06:56.360989+00:00",
+      "next_check": "2026-12-26T20:06:56.360989+00:00",
       "events": [],
       "sequel": null,
       "completion": null,
+      "end_hints": [],
       "observed_max": 12,
+      "profile": {
+        "bangumi": {
+          "id": 568244,
+          "total": 12,
+          "title": "薬屋のひとりごと 第3期",
+          "start": "2026-10-02",
+          "end": "2026-12-18",
+          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+        },
+        "anilist": {
+          "id": 195516,
+          "title": "薬屋のひとりごと 第3期",
+          "total": 12,
+          "status": "FINISHED",
+          "start": "2026-10-02",
+          "end": "2026-12-18",
+          "checked_at": "2026-12-26T14:06:56.360989+00:00"
+        },
+        "total": 12,
+        "last_success": "2026-12-26T14:06:56.360989+00:00"
+      },
+      "checks": {
+        "bangumi": "ok",
+        "anilist": "ok",
+        "official": "ok",
+        "release": "no_end_hint"
+      },
+      "decision": "cour_break",
       "listing_day": "2026-12-18"
     }
   },
