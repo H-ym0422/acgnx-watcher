@@ -57,8 +57,8 @@ def validate_config(cfg):
             if field == 'group' and any('|' in x for x in value):
                 raise ConfigError(f'{prefix}.group: 组名不能包含 |')
         from .broadcast_news import safe_url
-        ids = rule.get('subject_ids', {})
-        if not isinstance(ids, dict) or any(k not in ('bangumi', 'anilist') or type(v) is not int or v <= 0 for k, v in ids.items()):
+        subject_ids = rule.get('subject_ids', {})
+        if not isinstance(subject_ids, dict) or any(k not in ('bangumi', 'anilist') or type(v) is not int or v <= 0 for k, v in subject_ids.items()):
             raise ConfigError(f'{prefix}.subject_ids: bangumi 和 anilist 必须为正整数')
         if 'cour_break' in rule:
             from datetime import date
