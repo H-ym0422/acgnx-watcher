@@ -190,13 +190,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-27T00:05:53+08:00",
-    "matched": 418,
+    "last_check": "2026-12-27T00:10:58+08:00",
+    "matched": 419,
     "successful_sources": 31,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-27T00:05:53+08:00",
+    "last_successful_check": "2026-12-27T00:10:58+08:00",
     "last_delivery": "2026-12-26T20:30:55+08:00"
   },
   "primary_episodes": {
@@ -287,21 +287,21 @@
       "first_seen": "2026-12-25T18:55:54.819560+00:00",
       "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"喵萌奶茶屋\", \"nekomoekissaten\"], \"include_any\": [\"学生会有洞\", \"也有洞\", \"seitokainimoana\"], \"keywords\": [\"Seitokai\", \"学生会\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简体\", \"简\"]}",
       "candidate": {
-        "title": "[Judas] Seitokai ni mo Ana wa Aru! - S01E12 [1080p][HEVC x265 10bit][Multi-Subs]",
+        "title": "[shincaps] Seitokai ni mo Ana wa Aru! - 12 (BS11 1920x1080 MPEG2 AAC).ts",
         "author": "",
         "category": "",
         "episode": "12",
-        "btih": "e8e141faf43714608f9daeafaf1b46155bf682bf",
-        "magnet": "magnet:?xt=urn:btih:e8e141faf43714608f9daeafaf1b46155bf682bf",
-        "link": "https://nyaa.si/view/2201097",
-        "size": "1.6 MiB",
+        "btih": "bb1e532cb4dd4d18b2c221e7ef30ff1e2c4e8013",
+        "magnet": "magnet:?xt=urn:btih:bb1e532cb4dd4d18b2c221e7ef30ff1e2c4e8013",
+        "link": "https://nyaa.si/view/2201359",
+        "size": "4.1 GiB",
         "_tier": 999,
         "_rev": 1,
         "_seen": "999:1",
         "_variant": "",
         "_rid": "seitokai-nekomoe",
         "_fallback": true,
-        "pub_dt": "2026-12-26T02:52:17+08:00"
+        "pub_dt": "2026-12-27T00:00:47+08:00"
       },
       "ready_at": "2027-01-01T18:55:54.819560+00:00",
       "ready": false
@@ -311,34 +311,34 @@
     "kurumi-lvcha": {
       "successful_sources": 6,
       "failed_sources": 0,
-      "last_check": "2026-12-27T00:05:53+08:00",
+      "last_check": "2026-12-27T00:10:58+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-27T00:05:53+08:00"
+      "last_successful_check": "2026-12-27T00:10:58+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 5,
       "failed_sources": 0,
-      "last_check": "2026-12-27T00:05:53+08:00",
+      "last_check": "2026-12-27T00:10:58+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-27T00:05:53+08:00"
+      "last_successful_check": "2026-12-27T00:10:58+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-27T00:05:53+08:00",
+      "last_check": "2026-12-27T00:10:58+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-27T00:05:53+08:00"
+      "last_successful_check": "2026-12-27T00:10:58+08:00"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-27T00:05:53+08:00",
+      "last_check": "2026-12-27T00:10:58+08:00",
       "ambiguous_episodes": [
         "25-48",
         "40",
@@ -353,16 +353,16 @@
       ],
       "failures": 0,
       "status": "needs_confirmation",
-      "last_successful_check": "2026-12-27T00:05:53+08:00"
+      "last_successful_check": "2026-12-27T00:10:58+08:00"
     },
     "kusuriya-s3-half-baked-nyaa": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-27T00:05:53+08:00",
+      "last_check": "2026-12-27T00:10:58+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-27T00:05:53+08:00"
+      "last_successful_check": "2026-12-27T00:10:58+08:00"
     }
   },
   "season_ambiguous": {
