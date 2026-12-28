@@ -175,16 +175,39 @@ RE_BATCH_HINT = re.compile(r"合集|全集|完結|完结|\bBatch\b|\bFin\b", re.
 RE_SPECIAL = re.compile(r'(?<![A-Za-z])(?:OVA|OAV|OAD)(?![A-Za-z])', re.I)
 
 
+RE_EXTRA = re.compile(
+    r'(?<![A-Za-z])(?:SP|Special|Recap)(?![A-Za-z])|特[别別][篇編编]|[总總総]集[篇編编]', re.I)
+RE_THEME = re.compile(
+    r'(?<![A-Za-z0-9])(?:NC[-_. ]?)?(?:OP|ED)(?:[-_. ]?\d{1,3})?(?:v\d+)?(?![A-Za-z0-9])'
+    r'|片[头頭尾]曲|オープニング|エンディング', re.I)
+
+
+def standalone_theme(title):
+    match = RE_THEME.search(title)
+    if not match:
+        return False
+    return not re.search(r'\d{1,3}\s*[-~～]\s*\d{1,3}[\]】\s+&]*$', title[:match.start()])
+
+
 def special_episode(title):
     match = RE_SPECIAL.search(title)
     if not match:
-        return ''
+        match = RE_EXTRA.search(title)
+        if not match or any(pattern.search(title[:match.start()]) for pattern in
+                            (EP_PATTERNS[1], EP_RANGE_WORD, EP_COMPLETE)):
+            return ''
+        if re.search(r'\d+\s*[-~～]\s*\d+\s*\+\s*$', title[:match.start()]):
+            return ''
     batch = EP_PATTERNS[1].search(title)
     if batch and batch.start() < match.start() < batch.end():
         return ''
     kind = match[0].upper().replace('OAV', 'OVA')
+    if kind not in ('OVA', 'OAD'):
+        kind = '总集篇' if kind.startswith(('总', '總', '総', 'RECAP')) else '特别篇'
     tail = title[match.end():]
     number = re.match(r'\s*[-_# .]?\s*(\d{1,3})(?:v\d+)?(?![\dA-Za-z])(?:\s*[-~～]\s*(\d{1,3})(?!\d))?', tail, re.I)
+    if not number and kind in ('特别篇', '总集篇'):
+        number = EP_PATTERNS[2].search(tail)
     if not number:
         number = EP_PATTERNS[1].search(tail) or EP_PATTERNS[0].search(tail)
     if not number:

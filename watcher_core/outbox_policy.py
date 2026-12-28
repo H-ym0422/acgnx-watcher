@@ -1,5 +1,6 @@
 """Revalidate queued messages against current user choices before every send."""
 from .release_identity import is_animation, fallback_eligible, numbers, primary_covers, canonical_episode, effective_floor, covers
+from .parsing import special_episode
 from .fallback_wait import signature
 from .release_identity import season_evidence
 from .matching import match_rule, fallback_match
@@ -45,7 +46,11 @@ def allowed(message, rule, state):
     delivery = message.get('delivery') or {}
     if delivery:
         parts = delivery['state_key'].split('|')
-        ep = canonical_episode({'episode': parts[1]}, rule, state.get('episode_maps', {}).get(rule['id'], {}))
+        extra = special_episode((source or {}).get('title', ''))
+        ep = extra or canonical_episode({'episode': parts[1]}, rule, state.get('episode_maps', {}).get(rule['id'], {}))
+        if extra and message['source'].get('episode') != extra:
+            message['source']['episode'] = extra
+            message['refresh_episode'] = True
         parts[1] = ep
         delivery['state_key'] = '|'.join(parts)
         covered = numbers(ep)

@@ -141,7 +141,7 @@ def backfill(state, rule, item, at=None):
     covered = numbers(ep)
     maximum = final_episode(state, rule['id'], rule, record)
     if ((covered and min(covered) >= 1 and max(covered) <= maximum) or ep == '合集'
-            or special_episode(item.get('title', '')) or re.fullmatch(r'(?:OVA|OAD)(?:\d{2,3}(?:-\d{2,3})?)?', ep)):
+            or special_episode(item.get('title', '')) or re.fullmatch(r'(?:OVA|OAD|特别篇|总集篇)(?:\d{2,3}(?:-\d{2,3})?)?', ep)):
         return maximum
     return None
 
@@ -149,6 +149,9 @@ def backfill(state, rule, item, at=None):
 def matches_completed_season(state, rule, item):
     record = confirmed(state, rule['id'], rule)
     explicit = extract_season(item.get('title', ''))
+    if explicit and 'profile' in state.get('broadcast_news', {}).get(rule['id'], {}):
+        from .sequel import rule_season
+        return explicit == rule_season(rule)
     return not (record and explicit and explicit != (rule.get('season') or record.get('season') or 1))
 
 

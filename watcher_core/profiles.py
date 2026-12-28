@@ -5,7 +5,7 @@ import re
 from urllib.parse import quote
 
 from . import sequel
-from .parsing import norm, extract_season
+from .parsing import norm, extract_season, special_episode, RE_THEME
 from .rules import display_name, normalized
 
 BGM = 'https://api.bgm.tv/v0/'
@@ -79,32 +79,38 @@ def bangumi(rule, client, sid):
     row = json.loads(client.fetch(BGM+f'subjects/{sid}'))
     if not matches(row):
         raise Unverified('identity_mismatch')
-    total = count(row.get('eps')) or count(row.get('total_episodes'))
-    info = dict(id=sid, total=total, title=row.get('name'), start=row.get('date'))
-    options = {count(row.get('eps')), count(row.get('total_episodes'))} - {None}
-    info['counts'] = {k: row.get(k) for k in ('eps', 'total_episodes')}
-    if len(options) > 1:
-        info.update(total=None, reason='conflicting_totals')
-    if not total or total > 100:
-        return dict(info, reason='missing_total' if not total else 'directory_limit')
+    eps = count(row.get('eps'))
+    chapters = count(row.get('total_episodes'))
+    info = dict(id=sid, total=eps, title=row.get('name'), start=row.get('date'),
+                counts={k: row.get(k) for k in ('eps', 'total_episodes')})
+    result = None
     try:
         result = json.loads(client.fetch(BGM+f'episodes?subject_id={sid}&type=0&limit=100'))
         rows = result['data']
-        if len(options) > 1:
-            total = count(result['total'])
-            if total not in options:
-                return info
+        total = count(result['total'])
+        info['directory_total'] = total
+        if total and total > 100:
+            return dict(info, reason='directory_limit')
+        if not total or len(rows) != total or any(e['type'] != 0 for e in rows):
+            return dict(info, reason='incomplete_directory')
         indices = [e.get('ep') or e['sort'] for e in rows]
-        if (result['total'] != total or len(rows) != total or any(e['type'] != 0 for e in rows)
-                or set(indices) != set(range(1, total + 1))):
-            return info if len(options) > 1 else dict(info, reason='incomplete_directory')
+        if set(indices) != set(range(1, total + 1)):
+            return dict(info, reason='incomplete_directory')
+        if any(special_episode(e.get(k) or '') or RE_THEME.match(e.get(k) or '') for e in rows for k in ('name', 'name_cn')):
+            return dict(info, reason='mixed_directory')
         dates = [date.fromisoformat(e['airdate']) for e in rows]
         if dates[indices.index(total)] != max(dates):
             return dict(info, reason='date_order')
-        if len(options) > 1:
-            info.update(total=total, reason='directory_resolved')
-        return dict(info, end=max(dates).isoformat())
+        if eps != total:
+            if eps and chapters != total:
+                return dict(info, total=None, reason='conflicting_totals')
+            info['reason'] = 'directory_resolved' if eps else 'directory_only'
+        elif chapters and chapters != total:
+            info['reason'] = 'directory_resolved'
+        return dict(info, total=total, end=max(dates).isoformat())
     except Exception as exc:
+        if result is not None:
+            return dict(info, reason='incomplete_directory')
         return dict(info, reason='directory_'+type(exc).__name__)
 
 
@@ -145,7 +151,10 @@ def check(rule, entry, client, at, use_anibt):
             entry['listing_lookup'] = 'anibt'
     lookup('anilist', lambda: anilist(rule, client, ids.get('anilist') or profile.get('anilist', {}).get('id')))
     b, a = current.get('bangumi', {}), current.get('anilist', {})
-    totals = {v['total'] for v in current.values() if v.get('total')}
+    totals = {v['total'] for v in (b, a) if v.get('total')}
+    aux = current.get('anibt', {}).get('total')
+    if aux and not (b.get('end') and aux == b['counts']['total_episodes'] and aux != b['total']):
+        totals.add(aux)
     announced = entry.get('announcement')
     if announced and totals and announced['final_episode'] not in totals:
         entry['decision'] = 'conflict'
@@ -161,7 +170,9 @@ def check(rule, entry, client, at, use_anibt):
         entry['decision'] = 'higher_episode_seen'
         return None
     profile.update(total=total, last_success=at.isoformat())
-    if b.get('reason') == 'directory_resolved' and a.get('total') != total:
+    if b.get('reason') in ('mixed_directory', 'incomplete_directory', 'date_order', 'directory_limit') or (
+            b.get('reason') in ('directory_resolved', 'directory_only')
+            and b['counts']['eps'] != total and a.get('total') != total):
         entry['decision'] = 'estimate_only'
         return None
     day = b.get('end')

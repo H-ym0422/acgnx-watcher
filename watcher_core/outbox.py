@@ -90,7 +90,7 @@ def deliver_pending(state: dict, settings: dict, only: str | None=None, rules: l
                 elif marker:
                     item['_finale'] = final
                     item['_season_finished'] = bool(item.pop('_completed_backfill', None))
-            if marker or message['title'].startswith(('【最终话】', '【阶段完结】')) or item.get('_new_episodes') or bool(item.get('_completed_backfill')) != was_backfill or abandonment_changed:
+            if message.pop('refresh_episode', False) or marker or message['title'].startswith(('【最终话】', '【阶段完结】')) or item.get('_new_episodes') or bool(item.get('_completed_backfill')) != was_backfill or abandonment_changed:
                 update = message.get('resource_update')
                 if update is None:
                     update = '·'.join(label for label in ('修正版', '更优字幕') if label in message['title'][:40])
