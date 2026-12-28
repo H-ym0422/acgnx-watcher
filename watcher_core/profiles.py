@@ -96,7 +96,7 @@ def bangumi(rule, client, sid):
         indices = [e.get('ep') or e['sort'] for e in rows]
         if set(indices) != set(range(1, total + 1)):
             return dict(info, reason='incomplete_directory')
-        if any(special_episode(e.get(k) or '') or RE_THEME.fullmatch(e.get(k) or '') for e in rows for k in ('name', 'name_cn')):
+        if any(special_episode(e.get(k) or '') or RE_THEME.match(e.get(k) or '') for e in rows for k in ('name', 'name_cn')):
             return dict(info, reason='mixed_directory')
         dates = [date.fromisoformat(e['airdate']) for e in rows]
         if dates[indices.index(total)] != max(dates):

@@ -182,6 +182,13 @@ RE_THEME = re.compile(
     r'|片[头頭尾]曲|オープニング|エンディング', re.I)
 
 
+def standalone_theme(title):
+    match = RE_THEME.search(title)
+    if not match:
+        return False
+    return not re.search(r'\d{1,3}\s*[-~～]\s*\d{1,3}[\]】\s+&]*$', title[:match.start()])
+
+
 def special_episode(title):
     match = RE_SPECIAL.search(title)
     if not match:

@@ -107,6 +107,16 @@ class ProfileTests(unittest.TestCase):
                 self.assertFalse(entry['completion'])
                 self.assertNotIn('expected_final', entry)
 
+    def test_retry_reclassifies_old_numeric_extra_before_delivery(self):
+        from watcher_core import outbox_policy
+        source = dict(item('11', fallback=False), title='[Primary] 学生会也有洞 总集篇 [11]')
+        msg = dict(source=source, delivery=dict(state_key='r|11|Primary'))
+        self.assertTrue(outbox_policy.allowed(msg, self.r, {}))
+        self.assertEqual(msg['delivery']['state_key'], 'r|总集篇11|Primary')
+        self.assertEqual(msg['source']['episode'], '总集篇11')
+        source['title'] = '[Primary] 学生会也有洞 OP11'
+        self.assertFalse(outbox_policy.allowed(msg, self.r, {}))
+
     def test_non_main_end_hints_do_not_advance_progress(self):
         matches = [dict(item('11', fallback=False), title='学生会也有洞 '+marker+' [11] END')
                    for marker in ('SP', '总集篇', 'OAD', 'OVA', 'NCED', '第二季')]

@@ -104,7 +104,7 @@ class AniBT(unittest.TestCase):
 
     def test_profiled_feed_separates_extras_and_explicit_seasons(self):
         settings = dict(broadcast_news_enabled=True, season_profiles=True)
-        for marker, expected in [('OP1', []), ('ED', []), ('NCOP01', []), ('NCED02', []),
+        for marker, expected in [('OP1', []), ('ED', []), ('NCOP01', []), ('NCED02', []), ('[01-12+NCOP]', ['01-12']),
                                  ('第二季 - 03', []), ('S02E03', []), ('SP03', ['特别篇03']),
                                  ('総集編 03', ['总集篇03']), ('OAV03', ['OVA03']),
                                  ('OAD03', ['OAD03']), ('[01-12+SP]', ['01-12']),
