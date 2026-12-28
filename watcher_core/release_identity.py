@@ -1,6 +1,6 @@
 """Conservative media classification and evidence-based episode identities."""
 import re
-from .parsing import norm, extract_episode, extract_season, RE_NOT_EPISODE, special_episode
+from .parsing import norm, extract_episode, extract_season, RE_NOT_EPISODE, RE_THEME, special_episode
 
 NON_VIDEO = re.compile(r'漫画|漫畫|コミック|\bmanga\b|\bcomic\b|小[说説說]|\bnovel\b|电子书|電子書|\bebook\b|\.(?:epub|cbz|cbr|pdf)\b', re.I)
 BOOK_TAG = re.compile(r'[\[【(（]\s*(?:漫画|漫畫|コミック|manga|comic|小[说説說]|novel|ebook)\s*[\]】)）]|电子书|電子書|\.(?:epub|cbz|cbr|pdf)\b', re.I)
@@ -14,7 +14,7 @@ DUAL = re.compile(r'[\[【]\s*(\d{1,3})\s*[(（]\s*(\d{1,4})\s*[)）]')
 
 def is_animation(item):
     title = item.get('title', '')
-    if (RE_NOT_EPISODE.search(title) or NON_VIDEO.search(item.get('category', '')) or BOOK_TAG.search(title)
+    if (RE_THEME.search(title) or RE_NOT_EPISODE.search(title) or NON_VIDEO.search(item.get('category', '')) or BOOK_TAG.search(title)
             or MUSIC_CATEGORY.search(item.get('category', '')) or MUSIC_RELEASE.search(title) or AUDIO_FILE.search(title)):
         return False
     return not (BOOK_VOLUME.search(title) and not VIDEO.search(title))
@@ -34,7 +34,7 @@ def fallback_eligible(item):
 
 
 def covers(existing, target):
-    special = re.fullmatch(r'(OVA|OAD)(\d{2,3}(?:-\d{2,3})?)?', str(target))
+    special = re.fullmatch(r'(OVA|OAD|特别篇|总集篇)(\d{2,3}(?:-\d{2,3})?)?', str(target))
     if special:
         if not special[2]:
             return target in existing

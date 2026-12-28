@@ -22,7 +22,7 @@ def build_push_content(item: dict, rule: dict, prefix: str, update: str='', *, a
     elif update:
         prefix = '【资源更新】'
     tag = f'（{update}）' if update and not item.get('_sequel_special_news') else ''
-    special = ep.startswith(('OVA', 'OAD'))
+    special = ep.startswith(('OVA', 'OAD', '特别篇', '总集篇'))
     episode = ' ' + ep if special else f' 第{ep}集' if ep and ep != '合集' else (' 合集' if ep else '')
     if completed and special:
         label = ep[:3] + (' ' + ep[3:] if ep[3:] else '')
@@ -30,7 +30,9 @@ def build_push_content(item: dict, rule: dict, prefix: str, update: str='', *, a
         name = name if name.startswith('《') and name.endswith('》') else f'《{name}》'
     title = ' '.join(f'{prefix}{tag}{name}{episode}（{src}）'.split())[:120]
     lines = [item['_cour_text']] if item.get('_cour_text') else []
-    if completed:
+    if completed and ep.startswith(('总集篇', '特别篇')):
+        lines.append(f'本季已完结，本次补档为{ep[:3]}。')
+    elif completed:
         lines.append('本季已完结，本次补档为动画特别篇。' if special else
                      f'状态：本季已完结（最终第{completed:02d}集）；本条为补档资源。')
     want_list = [g for g in rule.get('group') or [] if not g.endswith('*')]
@@ -44,7 +46,7 @@ def build_push_content(item: dict, rule: dict, prefix: str, update: str='', *, a
         lines.append('集数：合集（标题有合集标记，未识别范围）' if api.RE_BATCH_HINT.search(item['title']) else '集数：暂未识别，请查看发布标题')
     elif special:
         if not completed:
-            lines.append(f'集数：{ep}（动画特别篇）')
+            lines.append(f'类型：{ep}' if ep.startswith(('特别篇', '总集篇')) else f'集数：{ep}（动画特别篇）')
     elif '-' in ep:
         lines.append(f'集数：第 {ep} 集（合集/整季）')
     elif ep == '合集':

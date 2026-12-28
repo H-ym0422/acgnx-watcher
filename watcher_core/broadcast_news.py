@@ -13,8 +13,8 @@ import unicodedata
 import urllib.parse
 import urllib.request
 
-from .parsing import norm, extract_season
-from .release_identity import numbers
+from .parsing import norm, extract_season, special_episode
+from .release_identity import numbers, is_animation
 from .rules import base_name, normalized, display_name
 from . import season_status, sequel, finale_evidence
 
@@ -485,6 +485,7 @@ def refresh(cfg, state, at=None, client=None):
     hints = {rid: set() for rid in observed}
     for item in cfg.get('_matches', []):
         if (item.get('_rid') in observed and not item.get('_fallback')
+                and is_animation(item) and not special_episode(item.get('title', ''))
                 and (extract_season(item.get('title', '')) or sequel.rule_season(item['_rule'])) == sequel.rule_season(item['_rule'])):
             covered = numbers(item.get('episode')) or set()
             observed[item['_rid']].update(covered)

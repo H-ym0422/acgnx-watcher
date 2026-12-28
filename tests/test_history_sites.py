@@ -102,6 +102,21 @@ class AniBT(unittest.TestCase):
             self.assertEqual(row['magnet'], 'magnet:?xt=urn:btih:' + 'a'*40)
             self.assertEqual(row['size'], '1.0 MiB')
 
+    def test_profiled_feed_separates_extras_and_explicit_seasons(self):
+        settings = dict(broadcast_news_enabled=True, season_profiles=True)
+        for marker, expected in [('OP1', []), ('ED', []), ('NCOP01', []), ('NCED02', []),
+                                 ('第二季 - 03', []), ('S02E03', []), ('SP03', ['特别篇03']),
+                                 ('総集編 03', ['总集篇03']), ('OAV03', ['OVA03']),
+                                 ('OAD03', ['OAD03']), ('[01-12+SP]', ['01-12']),
+                                 ('[03] END', ['03'])]:
+            feed = self.feed.replace('>Show<', '>Show '+marker+'<')
+            with self.subTest(marker=marker), patch.object(aw, 'http_get', return_value=feed):
+                rows = aw.collect(dict(settings=settings, rules=[self.rule]))
+                self.assertEqual([r['episode'] for r in rows], expected)
+        with patch.object(aw, 'http_get', return_value=self.feed.replace('>Show<', '>Show S02E03<')):
+            rows = aw.collect(dict(settings=settings, rules=[dict(self.rule, season=2)]))
+            self.assertEqual([r['episode'] for r in rows], ['03'])
+
     def test_shared_search_and_isolation(self):
         nyaa = '<rss><channel><item xmlns:n="https://nyaa.si/xmlns/nyaa"><title>Show - 03</title><n:infoHash>' + 'a'*40 + '</n:infoHash></item></channel></rss>'
         rules = [dict(self.rule, id='all', anibt_only=False), self.rule, dict(self.rule, id='n', anibt_only=False, nyaa_only=True)]

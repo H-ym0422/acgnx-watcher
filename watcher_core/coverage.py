@@ -5,7 +5,7 @@ from .release_identity import numbers
 
 
 def parts(ep):
-    match = re.fullmatch(r'(OVA|OAD)?(\d{1,4}(?:-\d{1,4})?)', str(ep))
+    match = re.fullmatch(r'(OVA|OAD|特别篇|总集篇)?(\d{1,4}(?:-\d{1,4})?)', str(ep))
     if not match:
         return set()
     return {(match[1] or '') + f'{n:02d}' for n in numbers(match[2]) or ()}
@@ -48,7 +48,7 @@ def compare(state, rule, item, key, *, sent_only=False):
             sources.setdefault(n, set()).add(receipt.get('medium'))
     missing = wanted - versions.keys()
     if missing:
-        label = '、'.join(sorted(missing, key=lambda v: int(v.lstrip('OVAD')))) if versions else ''
+        label = '、'.join(sorted(missing, key=lambda v: int(v.lstrip('OVAD特别篇总集')))) if versions else ''
         return None, False, label
     prior = max(t for t, _ in versions.values()), min(r for _, r in versions.values())
     upgrade = medium(item) == 'bd' and any('web' in s and 'bd' not in s for s in sources.values())

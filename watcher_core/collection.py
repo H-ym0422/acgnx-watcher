@@ -1,6 +1,8 @@
 """Fetch RSS sources, match rules and report per-rule source health."""
 from __future__ import annotations
 from collections import Counter
+from .parsing import extract_season
+from .sequel import rule_season
 from .rss_search import fetch_search_feed, extra_search
 
 
@@ -144,6 +146,9 @@ def collect(cfg: dict, *, api) -> list[dict]:
         use_fallback = bool(primary) and rule.get('fallback_any_group', True)
         mapping = dict(cfg.get('_episode_maps', {}).get(rid, {}))
         pool = isolated.get(rid, []) if exclusive(rule) else all_items.values()
+        if s.get('season_profiles') and s.get('broadcast_news_enabled'):
+            season = rule_season(rule)
+            pool = [it for it in pool if extract_season(it['title']) in (None, season)]
         mapping.update(api.release_identity.evidence_map(pool, rule))
         for raw in pool:
             it = dict(raw)

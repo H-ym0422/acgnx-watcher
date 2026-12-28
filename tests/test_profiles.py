@@ -75,3 +75,43 @@ class ProfileTests(unittest.TestCase):
         entry, _ = self.run_check(11)
         self.assertEqual(entry['decision'], 'conflict')
         self.assertIsNone(entry['completion'])
+
+    def test_tv_directory_beats_extra_chapters_even_without_anilist(self):
+        self.pages[profiles.BGM+'subjects/7'] = json.dumps(dict(self.subject, total_episodes=13))
+        self.anime['episodes'] = None
+        entry, _ = self.run_check(11)
+        self.assertEqual(entry['completion']['final_episode'], 11)
+        self.assertEqual(entry['profile']['bangumi']['directory_total'], 11)
+
+    def test_unknown_eps_does_not_use_all_chapters(self):
+        self.pages[profiles.BGM+'subjects/7'] = json.dumps(dict(self.subject, eps=0, total_episodes=13))
+        entry, _ = self.run_check(11)
+        self.assertEqual(entry['completion']['final_episode'], 11)
+        self.state = {}
+        self.anime['episodes'] = None
+        entry, _ = self.run_check(11)
+        self.assertFalse(entry['completion'])
+        self.assertNotIn('expected_final', entry)
+
+    def test_bad_directory_cannot_confirm_even_if_anilist_finished(self):
+        url = profiles.BGM+'episodes?subject_id=7&type=0&limit=100'
+        original = self.pages[url]
+        for change in (dict(type=2), dict(ep=9), dict(airdate=''), dict(name='総集編'),
+                       dict(name='OVA01'), dict(name='OP1')):
+            with self.subTest(change=change):
+                self.state = {}
+                data = json.loads(original)
+                data['data'][-1].update(change)
+                self.pages[url] = json.dumps(data)
+                entry, _ = self.run_check(11)
+                self.assertFalse(entry['completion'])
+                self.assertNotIn('expected_final', entry)
+
+    def test_non_main_end_hints_do_not_advance_progress(self):
+        matches = [dict(item('11', fallback=False), title='学生会也有洞 '+marker+' [11] END')
+                   for marker in ('SP', '总集篇', 'OAD', 'OVA', 'NCED', '第二季')]
+        bn.refresh(dict(self.cfg, _matches=matches), self.state, AT, FakeClient(self.pages))
+        entry = self.state['broadcast_news']['r']
+        self.assertEqual(entry['observed_max'], 0)
+        self.assertFalse(entry['end_hints'])
+        self.assertFalse(entry['completion'])

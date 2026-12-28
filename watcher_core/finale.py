@@ -11,7 +11,8 @@ from .release_identity import numbers
 def listing(rule, client, at, *, anibt=False):
     aux = profiles.anibt(rule, client) if anibt else {}
     info = profiles.bangumi(rule, client, aux.get('id'))
-    if not info.get('end') or aux.get('total') not in (None, info['total']):
+    if (not info.get('end') or info['counts']['eps'] != info['total']
+            or aux.get('total') not in (None, info['total'], info['counts']['total_episodes'])):
         return None
     return profiles.record(info['total'], info['end'], f"https://bgm.tv/subject/{info['id']}/ep", rule, at)
 
