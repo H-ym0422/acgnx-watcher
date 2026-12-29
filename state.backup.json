@@ -192,13 +192,13 @@
   "state_version": 1,
   "pending_notifications": {},
   "health": {
-    "last_check": "2026-12-30T04:40:59+08:00",
+    "last_check": "2026-12-30T04:45:58+08:00",
     "matched": 419,
     "successful_sources": 31,
     "failed_sources": 0,
     "failures": 0,
     "status": "ok",
-    "last_successful_check": "2026-12-30T04:40:59+08:00",
+    "last_successful_check": "2026-12-30T04:45:58+08:00",
     "last_delivery": "2026-12-28T16:26:17+08:00"
   },
   "primary_episodes": {
@@ -268,34 +268,34 @@
     "kurumi-lvcha": {
       "successful_sources": 6,
       "failed_sources": 0,
-      "last_check": "2026-12-30T04:40:59+08:00",
+      "last_check": "2026-12-30T04:45:58+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-30T04:40:59+08:00"
+      "last_successful_check": "2026-12-30T04:45:58+08:00"
     },
     "anbu-nekomoe": {
       "successful_sources": 5,
       "failed_sources": 0,
-      "last_check": "2026-12-30T04:40:59+08:00",
+      "last_check": "2026-12-30T04:45:58+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-30T04:40:59+08:00"
+      "last_successful_check": "2026-12-30T04:45:58+08:00"
     },
     "seitokai-nekomoe": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-30T04:40:59+08:00",
+      "last_check": "2026-12-30T04:45:58+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-30T04:40:59+08:00"
+      "last_successful_check": "2026-12-30T04:45:58+08:00"
     },
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c": {
       "successful_sources": 9,
       "failed_sources": 0,
-      "last_check": "2026-12-30T04:40:59+08:00",
+      "last_check": "2026-12-30T04:45:58+08:00",
       "ambiguous_episodes": [
         "25-48",
         "41",
@@ -309,16 +309,16 @@
       ],
       "failures": 0,
       "status": "needs_confirmation",
-      "last_successful_check": "2026-12-30T04:40:59+08:00"
+      "last_successful_check": "2026-12-30T04:45:58+08:00"
     },
     "kusuriya-s3-half-baked-nyaa": {
       "successful_sources": 1,
       "failed_sources": 0,
-      "last_check": "2026-12-30T04:40:59+08:00",
+      "last_check": "2026-12-30T04:45:58+08:00",
       "ambiguous_episodes": [],
       "failures": 0,
       "status": "ok",
-      "last_successful_check": "2026-12-30T04:40:59+08:00"
+      "last_successful_check": "2026-12-30T04:45:58+08:00"
     }
   },
   "season_ambiguous": {
@@ -1092,8 +1092,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-29T14:45:56.606286+00:00",
-      "next_check": "2026-12-29T20:45:56.606286+00:00",
+      "checked_at": "2026-12-29T20:45:57.454082+00:00",
+      "next_check": "2026-12-30T02:45:57.454082+00:00",
       "events": [],
       "sequel": null,
       "completion": null,
@@ -1105,7 +1105,7 @@
           "total": 12,
           "title": "薬屋のひとりごと 第3期",
           "last_good_total": 12,
-          "checked_at": "2026-12-29T14:45:56.606286+00:00"
+          "checked_at": "2026-12-29T20:45:57.454082+00:00"
         },
         "bangumi": {
           "id": 568244,
@@ -1116,9 +1116,10 @@
             "eps": 12,
             "total_episodes": 12
           },
-          "reason": "directory_TimeoutError",
+          "directory_total": 12,
+          "end": "2026-12-18",
           "last_good_total": 12,
-          "checked_at": "2026-12-29T14:45:56.606286+00:00"
+          "checked_at": "2026-12-29T20:45:57.454082+00:00"
         },
         "anilist": {
           "id": 195516,
@@ -1128,14 +1129,14 @@
           "start": "2026-10-02",
           "end": "2026-12-18",
           "last_good_total": 12,
-          "checked_at": "2026-12-29T14:45:56.606286+00:00"
+          "checked_at": "2026-12-29T20:45:57.454082+00:00"
         },
         "total": 12,
-        "last_success": "2026-12-29T14:45:56.606286+00:00"
+        "last_success": "2026-12-29T20:45:57.454082+00:00"
       },
       "checks": {
         "anibt": "ok",
-        "bangumi": "directory_TimeoutError",
+        "bangumi": "ok",
         "anilist": "ok",
         "official": "ok",
         "release": "no_end_hint"
@@ -1168,8 +1169,8 @@
       ],
       "status": "ok",
       "errors": [],
-      "checked_at": "2026-12-29T14:45:56.606286+00:00",
-      "next_check": "2026-12-29T20:45:56.606286+00:00",
+      "checked_at": "2026-12-29T20:45:57.454082+00:00",
+      "next_check": "2026-12-30T02:45:57.454082+00:00",
       "events": [],
       "sequel": null,
       "completion": null,
@@ -1185,9 +1186,10 @@
             "eps": 12,
             "total_episodes": 12
           },
-          "reason": "directory_TimeoutError",
+          "directory_total": 12,
+          "end": "2026-12-18",
           "last_good_total": 12,
-          "checked_at": "2026-12-29T14:45:56.606286+00:00"
+          "checked_at": "2026-12-29T20:45:57.454082+00:00"
         },
         "anilist": {
           "id": 195516,
@@ -1197,13 +1199,13 @@
           "start": "2026-10-02",
           "end": "2026-12-18",
           "last_good_total": 12,
-          "checked_at": "2026-12-29T14:45:56.606286+00:00"
+          "checked_at": "2026-12-29T20:45:57.454082+00:00"
         },
         "total": 12,
-        "last_success": "2026-12-29T14:45:56.606286+00:00"
+        "last_success": "2026-12-29T20:45:57.454082+00:00"
       },
       "checks": {
-        "bangumi": "directory_TimeoutError",
+        "bangumi": "ok",
         "anilist": "ok",
         "official": "ok",
         "release": "no_end_hint"
