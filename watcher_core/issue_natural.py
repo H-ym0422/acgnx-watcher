@@ -1,6 +1,6 @@
 """Translate parsed requests to the existing command path after validation."""
 from copy import deepcopy
-from .rules import normalized, select_rule
+from .rules import base_name, normalized, select_rule
 from .resource_query import query
 
 
@@ -36,7 +36,10 @@ def resolve_selector(request, api):
     rules = api.ar.aw.load_config()['rules']
     exact = any(r['id'] == request.term for r in rules)
     season = None if (exact and request.mode == 'edit') else request.season
-    return select_rule(rules, request.term, season)['id']
+    rule = select_rule(rules, request.term, season)
+    if request.mode == 'del' and not exact and normalized(request.term) != normalized(base_name(rule)):
+        raise ValueError('删除需确认完整番名或唯一规则 ID，未修改订阅。')
+    return rule['id']
 
 
 def handle(request, event, event_name, api):

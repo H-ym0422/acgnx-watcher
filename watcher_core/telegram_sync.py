@@ -43,6 +43,8 @@ def reply(request, result):
               "reset": "已重置", "resend": "已补发"}
     name = request.term + (f" 第{request.season}季" if request.season else "")
     lines = [f"【{labels[request.mode]}】{name}"]
+    if request.published:
+        lines.append(f"发布日期：{request.published}")
     if request.floor:
         end = request.end
         scope = f"第{request.floor}集"
@@ -97,7 +99,7 @@ def process():
                  "sender": {"login": "telegram-owner"}}
         result = handle(request, event, "issues", api)
         if result["ok"]:
-            if request.mode not in ("history", "resend"):
+            if request.mode not in ("history", "resend", "search"):
                 publish()
             msg = reply(request, result)
         else:

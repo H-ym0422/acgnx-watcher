@@ -1,6 +1,8 @@
 """Deterministic Chinese requests; reject ambiguous commands before mutation."""
 from dataclasses import dataclass, field
 import re
+from datetime import date
+from .conversation import wording, conditions
 
 NUM = r'[0-9零〇一二两三四五六七八九十百千]+'
 
@@ -41,10 +43,14 @@ class Request:
     strict_group: bool = False
     backfill: str | None = None
 
+    published: date | None = None
+
     def summary(self):
         labels = dict(history='推送历史', resend='手动补发', reset='重置单集', search='仅查询', add='持续追番', pause='暂停', resume='恢复',
                       edit='修改', **{'del': '删除', 'list': '列表'})
         out = [f'识别结果：{labels[self.mode]}', f'番名/规则：{self.term}']
+        if self.published:
+            out.append(f"发布日期：{self.published}")
         if self.season is not None:
             out.append(f'季号：第 {self.season} 季')
         if self.floor is not None and self.mode in ('history', 'reset', 'resend'):
@@ -60,9 +66,9 @@ class Request:
 
 
 PREFIXES = {
-    'search': ('给我找一下', '帮我找一下', '给我找', '帮我找', '我想找', '帮我查', '查找', '查询', '查看', '搜索', '找一下', '找找', '查一下', '帮我搜', '搜一下'),
-    'add': ('帮我追', '给我追', '帮我加番', '帮我添加', '给我加番', '我想追', '我要追', '帮我订阅', '订阅', '加入监听', '添加监听', '帮我监听', '开始追'),
-    'del': ('帮我删掉', '帮我删除', '给我删除', '删掉', '取消订阅', '取消监听'),
+    'search': ('帮我查一下', '我想看看', '帮我看看', '只查', '查查', '给我找一下', '帮我找一下', '给我找', '帮我找', '我想找', '帮我查', '查找', '查询', '查看', '搜索', '找一下', '找找', '查一下', '帮我搜', '搜一下', '查', '搜'),
+    'add': ('帮我追番', '帮我加一下', '我想订阅', '帮我追', '给我追', '帮我加番', '帮我添加', '给我加番', '我想追', '我要追', '帮我订阅', '订阅', '加入监听', '添加监听', '帮我监听', '开始追'),
+    'del': ('帮我取消订阅', '帮我移除', '退订', '帮我删掉', '帮我删除', '给我删除', '删掉', '取消订阅', '取消监听'),
     'pause': ('帮我暂停监听', '帮我暂停推送', '帮我暂停', '暂停推送', '暂停监听', '先别推', '先暂停', '不要再推送', '别再推'),
     'resume': ('帮我恢复监听', '帮我恢复推送', '帮我恢复', '继续推送', '恢复监听', '恢复推送', '继续追'),
     'edit': ('帮我修改', '帮我调整', '修改监听', '调整监听'),
@@ -81,7 +87,7 @@ def normalize_title(title):
 
 
 def parse(title):
-    text = normalize_title(title)
+    text = wording(normalize_title(title))
     command = re.fullmatch(r'(?:请)?(?:帮我)?(重新推送|补发|重置|查询推送历史|推送历史|查看推送历史|查看)(.+)', text)
     if command:
         action, term = command[1], command[2].strip()
@@ -132,6 +138,7 @@ def parse(title):
         raise ValueError('暂不支持在标题中设置字幕格式筛选，未添加或修改规则；请先查看逐集字幕类型再选组')
     request = Request(mode)
     text = text.strip(' ：:,，')
+    text = conditions(text, request)
     # Extract explicit group clause before removing season and episode numbers.
     gm = re.search(r'字幕组\s*(?:改为|换成|为|是|用|选|优先|[:：])\s*([^，,。；;]+)', text)
     if gm:
@@ -179,6 +186,8 @@ def parse(title):
         text = text[:em.start()] + text[em.end():]
     text = re.sub(r'(?:的)?(?:资源|版本|监听|订阅)\s*$', '', text.strip(' ,，。；;'))
     request.term = text.strip(' 《》“”\"\'，,。；;：:')
+    if request.term in ('它', '这个', '这部', '那部', '上一个', '刚才那个', '那个', '这部番', '上一部') or re.search(r'[，,；;]|》.*《', request.term):
+        raise ValueError('请写一个完整番名或唯一规则 ID，并单独说明条件。')
     if not request.term:
         raise ValueError('请填写番名或唯一规则 ID')
     if re.search(r'字幕组|第' + NUM + r'[集话話季期]|改成|改为|换成|换为', request.term):

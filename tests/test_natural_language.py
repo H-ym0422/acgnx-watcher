@@ -159,6 +159,15 @@ class Query(unittest.TestCase):
         self.assertFalse(probe['rules'][0]['fallback_any_group'])
         return result
 
+    def test_publication_day(self):
+        from datetime import datetime, timezone
+        for item, hour in zip(self.items, [15, 16]):
+            item['pub_dt'] = datetime(2026, 12, 31, hour, tzinfo=timezone.utc)
+        result = self.run_query('查2027年1月1日的《demo》S03')
+        self.assertIn('magnet:03', result['text'])
+        self.assertNotIn('magnet:02', result['text'])
+        self.assertNotIn('magnet:04', result['text'])
+
     def test_query_is_readonly_with_inclusive_floor(self):
         result = self.run_query('给我找demo第三季第三集之后的资源，字幕组为甲组')
         self.assertIn('magnet:03', result['text'])
@@ -194,3 +203,45 @@ class Query(unittest.TestCase):
             before = path.read_bytes()
             self.assertFalse(rules.append(path, new))
             self.assertEqual(path.read_bytes(), before)
+
+
+class Conversation(unittest.TestCase):
+    def test_chat(self):
+        r = parse('麻烦帮我追《示例》S02，从3集起，优先桜都字幕组，等一周，不补历史')
+        self.assertEqual((r.term, r.season, r.floor, r.groups, r.backfill, r.strict_group),
+                         ('示例', 2, 3, ['桜都字幕组'], 'none', False))
+        r = parse('我想订阅示例，只收桜都字幕组')
+        self.assertTrue(r.strict_group)
+        self.assertEqual(r.groups, ['桜都字幕组'])
+        self.assertEqual(parse('把示例加入追番列表').mode, 'add')
+        self.assertEqual(parse('把示例删掉').mode, 'del')
+        self.assertEqual(parse('帮我查一下示例S02E03').floor, 3)
+
+    def test_no_guess(self):
+        with patch.object(commands, 'run_cli') as cli:
+            for title in ['把它删掉', '不要删除示例', '可以删除示例吗？', '帮我追示例，等三天',
+                          '帮我追示例，只收甲组，等七天', '查2026年2月29日的示例',
+                          '帮我追示例，优先甲组，优先乙组', '帮我追示例，不要乙组']:
+                with self.subTest(title=title), self.assertRaises(ValueError):
+                    commands.handle(event(title), 'issues')
+            cli.assert_not_called()
+
+    def test_fragment_not_enough(self):
+        cfg = {'rules': [{'id': 'a', 'name': '示例动画'}]}
+        with patch.object(ar.aw, 'load_config', return_value=cfg), patch.object(commands, 'run_cli') as cli:
+            with self.assertRaises(ValueError):
+                commands.handle(event('退订示例'), 'issues')
+            cli.assert_not_called()
+
+    def test_telegram_queue(self):
+        from watcher_core import telegram_sync
+        task = {'title': '给我找 2026-12-31的《示例》S02E03', 'id': 4}
+        with patch.object(telegram_sync, 'exchange', return_value=task) as exchange, \
+                patch.object(ar.aw, 'collect', return_value=CollectionResult([], 1)), \
+                patch('watcher_core.remote_checkpoint.publish') as publish:
+            telegram_sync.process()
+            msg = exchange.call_args.kwargs['text']
+            self.assertIn('示例 第2季', msg)
+            self.assertIn('第3集', msg)
+            self.assertIn('发布日期：2026-12-31', msg)
+            publish.assert_not_called()
