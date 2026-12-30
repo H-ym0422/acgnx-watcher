@@ -1,5 +1,7 @@
 # ACGNX Watcher
 
+在 [Telegram 私聊](docs/usage.md#telegram-私聊)里可以先问「推荐几部新番」，再说「追第一部，不补旧集」。一次最多添加 5 部，核对整批摘要后用 `/confirm` 提交。
+
 从 ACGNX、Nyaa、蜜柑计划和 [AniBT](https://anibt.net/)查找新番资源，按季度、集数和字幕组筛选。你可以只查一次，也可以持续追番，在有更新时收到提醒。
 
 [我的番剧](我的番剧.md) · [完整指南](GUIDE.md) · [纯文本版](https://raw.githubusercontent.com/H-ym0422/acgnx-watcher/main/GUIDE.md)
