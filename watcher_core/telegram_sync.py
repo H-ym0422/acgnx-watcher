@@ -27,11 +27,50 @@ def mirror(title, body):
         return
     text = title + "\n" + body
     key = hashlib.sha256(text.encode()).hexdigest()
+    if title.startswith("【"):
+        lines = [line.strip() for line in body.splitlines() if line.strip() and line.strip() != title.strip()]
+        text = title.strip() + ("\n\n" + "\n".join(lines) if lines else "")
     try:
         if not exchange("notify", id=key, text=text):
             raise RuntimeError()
     except Exception as exc:
         logging.warning("Telegram 镜像投递失败，不影响主渠道：%s", type(exc).__name__)
+
+
+def reply(request, result):
+    labels = {"add": "已追番", "del": "已删除", "pause": "已暂停", "resume": "已恢复",
+              "edit": "已修改", "search": "资源查询", "history": "推送历史",
+              "reset": "已重置", "resend": "已补发"}
+    name = request.term + (f" 第{request.season}季" if request.season else "")
+    lines = [f"【{labels[request.mode]}】{name}"]
+    if request.floor:
+        end = request.end
+        scope = f"第{request.floor}集"
+        if end and end != request.floor:
+            scope += f"至第{end}集"
+        elif not end and request.mode in ("search", "add", "edit"):
+            scope += "起"
+        lines.append(scope)
+    if request.groups or request.any_group:
+        lines.append("字幕组：" + ("任意" if request.any_group else "、".join(request.groups)))
+    if request.mode == "add":
+        lines.append("历史资源：" + {"none": "不回溯", "latest": "仅最新一集"}.get(request.backfill, "全部回溯"))
+        lines.append("仅收指定组" if request.strict_group else "其他组：逐集等待 7 天")
+    if request.mode in ("search", "history", "resend", "reset"):
+        body = result["text"].removeprefix(request.summary() + "\n\n").strip()
+        if request.mode == "history" and body.startswith(name + " · 推送历史\n"):
+            body = body.split("\n", 1)[1]
+        if request.mode == "search":
+            blocks = result.get("telegram_blocks", [body])
+        else:
+            blocks = body.splitlines()
+        lines.append("")
+        for block in blocks:
+            if len("\n".join(lines + [block])) > 2800:
+                lines.append("内容较多，请指定集数继续查询。")
+                break
+            lines.append(block)
+    return "\n".join(lines)
 
 
 def process():
@@ -60,9 +99,7 @@ def process():
         if result["ok"]:
             if request.mode not in ("history", "resend"):
                 publish()
-            msg = "已执行\n" + request.summary()
-            if request.mode in ("search", "history", "resend", "reset"):
-                msg += "\n" + result["text"][:3000]
+            msg = reply(request, result)
         else:
             msg = "执行未成功，请查看追番清单和工作流。"
     except ValueError as exc:
