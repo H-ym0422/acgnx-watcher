@@ -216,42 +216,7 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {
-    "734d9385561369815c170744cc87563db2b7d490cc6a89a9ffed0d2e3989eeef": {
-      "rule_id": "kurumi-lvcha",
-      "title": "【资源补档】（更优字幕）FX战士久留美 第12集（绿茶字幕组）",
-      "body": "状态：本季已完结（最终第12集）；本条为补档资源。\n字幕形式：简繁日内封\n集数：第 12 集\n大小：314.3 MiB\n发布：2026-12-31 00:10\n推送：2026-12-31 00:16（北京时间）\n\n发布标题：[绿茶字幕组] FX战士久留美 / FX Senshi Kurumi-chan [12][WebRip][1080p][简繁日内封]\n详情：https://nyaa.si/view/2202508\n磁力：\nmagnet:?xt=urn:btih:4541fec3356e17a47d4b9c19da4745aca9da7b85",
-      "source": {
-        "title": "[绿茶字幕组] FX战士久留美 / FX Senshi Kurumi-chan [12][WebRip][1080p][简繁日内封]",
-        "author": "",
-        "category": "",
-        "episode": "12",
-        "btih": "4541fec3356e17a47d4b9c19da4745aca9da7b85",
-        "magnet": "magnet:?xt=urn:btih:4541fec3356e17a47d4b9c19da4745aca9da7b85",
-        "link": "https://nyaa.si/view/2202508",
-        "size": "314.3 MiB",
-        "_tier": 0,
-        "_rev": 1,
-        "_seen": "0:1",
-        "_variant": "简繁日内封",
-        "_rid": "kurumi-lvcha",
-        "_fallback": false,
-        "pub_dt": "2026-12-31T00:10:59+08:00"
-      },
-      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"绿茶字幕组\", \"绿茶发布机\"], \"include_any\": [\"久留美\"], \"keywords\": [\"久留美\"], \"season\": null, \"variant_prefer\": [\"简繁日内封\", \"简日内嵌\", \"简日双语\", \"简体\", \"简\"]}",
-      "resource_update": "更优字幕",
-      "delivery": {
-        "state_key": "kurumi-lvcha|12|绿茶字幕组",
-        "medium": "web",
-        "version": "0:1",
-        "group": "绿茶字幕组",
-        "fallback": false,
-        "episode_known": true,
-        "variant": "简繁日内封",
-        "btih": "4541fec3356e17a47d4b9c19da4745aca9da7b85"
-      }
-    }
-  },
+  "pending_notifications": {},
   "health": {
     "last_check": "2026-12-31T00:16:01+08:00",
     "matched": 502,
@@ -260,7 +225,7 @@
     "failures": 0,
     "status": "ok",
     "last_successful_check": "2026-12-31T00:16:01+08:00",
-    "last_delivery": "2026-12-30T18:50:50+08:00"
+    "last_delivery": "2026-12-31T00:16:06+08:00"
   },
   "primary_episodes": {
     "kurumi-lvcha|01": true,
@@ -847,15 +812,16 @@
     },
     "kurumi-lvcha|12|绿茶字幕组": {
       "medium": "web",
-      "version": "1:1",
+      "version": "0:1",
       "group": "绿茶字幕组",
       "fallback": false,
       "episode_known": true,
-      "variant": "简日内嵌",
-      "btih": "048001b0d702883f35537d90f9d57db41b81dc15",
-      "time": "2026-12-18T14:01:49+08:00",
+      "variant": "简繁日内封",
+      "btih": "4541fec3356e17a47d4b9c19da4745aca9da7b85",
+      "time": "2026-12-31T00:16:06+08:00",
       "btih_history": [
-        "048001b0d702883f35537d90f9d57db41b81dc15"
+        "048001b0d702883f35537d90f9d57db41b81dc15",
+        "4541fec3356e17a47d4b9c19da4745aca9da7b85"
       ]
     },
     "anbu-nekomoe|10|NEST": {
