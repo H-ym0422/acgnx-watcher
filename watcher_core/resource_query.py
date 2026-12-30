@@ -1,4 +1,5 @@
 """Read-only resource lookup: collection only, never seed, queue or notify."""
+from .conversation import CHINA
 from copy import deepcopy
 from . import release_identity as identity
 from .rules import normalized
@@ -31,6 +32,10 @@ def query(request, api):
     end = identity.effective_floor(dict(rule, from_episode=request.end), mapping) if request.end else None
     chosen = {}
     for item in items:
+        if request.published:
+            stamp = item.get('pub_dt')
+            if not stamp or stamp.astimezone(CHINA).date() != request.published:
+                continue
         episode = identity.canonical_episode(item, rule, mapping)
         numbers = identity.numbers(episode)
         if (request.floor is not None or end is not None) and (not numbers or max(numbers) < floor or (end is not None and min(numbers) > end)):
@@ -51,6 +56,8 @@ def query(request, api):
         blocks.append(lines[-1])
     for item in rows[:20]:
         date = item.get('pub_dt')
+        if date:
+            date = date.astimezone(CHINA)
         episode = item.get('episode') or '集号未标注'
         group = api.aw.group_key(item, request.groups) or '未知组'
         variant = item.get('_variant') or api.aw.extract_variant(item['title']) or '字幕未标注'
