@@ -242,6 +242,29 @@
       ],
       "fallback_any_group": true,
       "note": ""
+    },
+    {
+      "id": "r-5cabef4705f1467d8850dc1ac3381b5b",
+      "name": "冰之城墙",
+      "enabled": true,
+      "keywords": [
+        "冰之城墙"
+      ],
+      "include_any": [
+        "冰之城墙",
+        "Koori no Jouheki"
+      ],
+      "exclude_any": [],
+      "group": [],
+      "variant_prefer": [
+        "简日双语",
+        "简繁日内封",
+        "简日内嵌",
+        "简体",
+        "简"
+      ],
+      "fallback_any_group": true,
+      "note": ""
     }
   ]
 }
