@@ -46,10 +46,19 @@ def query(request, api):
     lines = ['本次仅查询，未新增订阅，未发送飞书通知。', f'当前 RSS 范围找到 {len(rows)} 条匹配资源。']
     if not rows:
         lines.append('暂未找到不代表字幕组停更；各组发布时间不同，稍后可以再查。')
+    blocks = [lines[1]]
+    if not rows:
+        blocks.append(lines[-1])
     for item in rows[:20]:
         date = item.get('pub_dt')
+        episode = item.get('episode') or '集号未标注'
+        group = api.aw.group_key(item, request.groups) or '未知组'
+        variant = item.get('_variant') or api.aw.extract_variant(item['title']) or '字幕未标注'
+        link = item.get('magnet') or item.get('link') or ''
+        blocks.append(f"\n{episode} · {group} · {variant}\n{link}".rstrip())
         lines += ['', f"第 {item.get('episode') or '未标注'} 集 · {api.aw.group_key(item, request.groups)} · {date:%Y-%m-%d}" if date else f"第 {item.get('episode') or '未标注'} 集 · {api.aw.group_key(item, request.groups)}",
                   item['title'], item.get('magnet') or item.get('link') or '']
+    notes_start = len(lines)
     if len(rows) > 20:
         lines.append('最多展示 20 条，请缩小集数范围。')
     if getattr(items, 'ambiguous', {}):
@@ -57,4 +66,4 @@ def query(request, api):
     if getattr(items, 'failed_sources', 0):
         lines.append('部分搜索源失败，结果可能不完整。')
     lines.append('RSS 仅覆盖近期资源；合集按范围交集返回，可能含范围外集数。')
-    return {'ok': True, 'step': 'query', 'text': '\n'.join(lines)[:10000]}
+    return {'ok': True, 'step': 'query', 'telegram_blocks': blocks + lines[notes_start:], 'text': '\n'.join(lines)[:10000]}
