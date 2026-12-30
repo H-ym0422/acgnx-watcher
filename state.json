@@ -272,24 +272,7 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {
-    "cee158d8bad08fff6084aa0392efbe7cdcbb8717013ca91baab125ddd8c4b87b": {
-      "rule_id": "r-5cabef4705f1467d8850dc1ac3381b5b",
-      "title": "【新番速递】已加入监听：冰之城墙",
-      "body": "字幕组：任意字幕组\n标题需含：冰之城墙、Koori no Jouheki\n\n📺 目前检索到第 14 集，覆盖 27 个集号（01~27）（不代表全季总集数）\n下面共 28 条磁力，按集数从小到大：\n\n字幕形式（对应下方资源）：\n01~06、11~14 简体内嵌（桜都字幕组）\n01~14 简繁内封字幕（LoliHouse）\n07~10 简繁内封（桜都字幕组）\n15~27 简日双语（SweetSub）\n\n[01] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:b8bebf34308af307d916202cf04c55fceb7a6d2e\n[01-14] LoliHouse · 简繁内封字幕 magnet:?xt=urn:btih:26fe247f8ce681c69176c6bec75876a1a14f8e9f\n[02] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:1bb0f9124f026182845ad3223def49b02fe9c297\n[03] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:067cc2ffd8fb430cb0c26b8603d7932368df2e08\n[04] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:4938f57f18d7ee8d4b799de5d05e265c8f39087a\n[05] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:217d4c5ee9f8bacde6d7bc9341a202bfce627aef\n[06] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:88def71c9e594e3d0659179aa98f73d69e5941d7\n[07] 桜都字幕组 · 简繁内封 magnet:?xt=urn:btih:a726358b3ea9ae814098cb50817224b7ee908405\n[08] 桜都字幕组 · 简繁内封 magnet:?xt=urn:btih:7043ddd2c5f531a50e848522725012cdb396478d\n[09] 桜都字幕组 · 简繁内封 magnet:?xt=urn:btih:23a18d61816ea2d42ff8b886004de3a1cadae3b0\n[10] 桜都字幕组 · 简繁内封 magnet:?xt=urn:btih:782d0b0211418b1adbee42fdb71b256e6df0f4c5\n[11] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:be8eab4c2f0e226a29afef0152c8adc5ae83e964\n[12] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:ef5a27eecd3dbb3f081ca13043590762e53c5032\n[13] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:b0490ced1e0771f4085ea0ddeb19f1f14e2ed39d\n[14] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:5bd993de0c78143ad8d9baae0e6562a16488cfef\n[15] SweetSub · 简日双语 magnet:?xt=urn:btih:124011e098f8db31d2c395f7932d1a33725708c9\n[16] SweetSub · 简日双语 magnet:?xt=urn:btih:8ad7429b3e12ff31ed22720cd2d98ce2af8fb33c\n[17] SweetSub · 简日双语 magnet:?xt=urn:btih:708af2d5741a6c6c4cc7f68e03ac7ed1e796dbc2\n[18] SweetSub · 简日双语 magnet:?xt=urn:btih:9289020676202d83a743940273174284e3a8f09d\n[19] SweetSub · 简日双语 magnet:?xt=urn:btih:e963dd5b08ebb72c8f02e76aef70ad73cb05dc19\n[20] SweetSub · 简日双语 magnet:?xt=urn:btih:4ff400210710ca814ae86ad86cc4e8d38427c1d5\n[21] SweetSub · 简日双语 magnet:?xt=urn:btih:f22986226832fd9c2ff3989f29b3d946564c6e45\n[22] SweetSub · 简日双语 magnet:?xt=urn:btih:da4e8ca49ffb278773eaa9863e5475a205dc899c\n[23] SweetSub · 简日双语 magnet:?xt=urn:btih:dfdc20921106f88f8b7ed74dd505a00312dde341\n[24] SweetSub · 简日双语 magnet:?xt=urn:btih:5d720357f7547eb13ed9de94bc6b93190909d63c\n[25] SweetSub · 简日双语 magnet:?xt=urn:btih:00617ed5e45ba257b28a27d12ecdeeff69e47fde\n[26] SweetSub · 简日双语 magnet:?xt=urn:btih:4f4d6ed1d3e11948bfd71416063d33f53251a809\n[27] SweetSub · 简日双语 magnet:?xt=urn:btih:95b0d959616482a30174702fa639e667ba15bc04\n\n———\n以上是历史集，已经记下来了。以后只推新发布的集数，不会再重复推这些。",
-      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [], \"include_any\": [\"冰之城墙\", \"Koori no Jouheki\"], \"keywords\": [\"冰之城墙\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简日内嵌\", \"简体\", \"简\"]}",
-      "summary_delivery": {
-        "state_key": "r-5cabef4705f1467d8850dc1ac3381b5b|27|SweetSub",
-        "medium": "web",
-        "version": "0:1",
-        "group": "SweetSub",
-        "fallback": false,
-        "episode_known": true,
-        "variant": "简日双语",
-        "btih": "95b0d959616482a30174702fa639e667ba15bc04"
-      }
-    }
-  },
+  "pending_notifications": {},
   "health": {
     "last_check": "2026-12-30T18:46:23+08:00",
     "matched": 421,
@@ -298,7 +281,7 @@
     "failures": 0,
     "status": "ok",
     "last_successful_check": "2026-12-30T18:46:23+08:00",
-    "last_delivery": "2026-12-30T18:49:27+08:00"
+    "last_delivery": "2026-12-30T18:50:50+08:00"
   },
   "primary_episodes": {
     "kurumi-lvcha|01": true,
@@ -968,6 +951,19 @@
       "time": "2026-12-30T18:49:27+08:00",
       "btih_history": [
         "36ab8d8ce87d3becf9f6fd8295c96e5c12c8fa11"
+      ]
+    },
+    "r-5cabef4705f1467d8850dc1ac3381b5b|27|SweetSub": {
+      "medium": "web",
+      "version": "0:1",
+      "group": "SweetSub",
+      "fallback": false,
+      "episode_known": true,
+      "variant": "简日双语",
+      "btih": "95b0d959616482a30174702fa639e667ba15bc04",
+      "time": "2026-12-30T18:50:50+08:00",
+      "btih_history": [
+        "95b0d959616482a30174702fa639e667ba15bc04"
       ]
     }
   },
