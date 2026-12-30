@@ -2,7 +2,11 @@
   "settings": {
     "interval_minutes": 5,
     "push_channel": "webhook",
-    "extra_rss_sites": ["nyaa", "mikan", "anibt"],
+    "extra_rss_sites": [
+      "nyaa",
+      "mikan",
+      "anibt"
+    ],
     "resources_feishu_only": true,
     "pushplus_token": "",
     "serverchan_sendkey": "",
@@ -66,7 +70,10 @@
     },
     {
       "id": "anbu-nekomoe",
-      "subject_ids": {"bangumi": 537738, "anilist": 186742},
+      "subject_ids": {
+        "bangumi": 537738,
+        "anilist": 186742
+      },
       "verified_finale": {
         "title": "某暗部的少女共栖",
         "episode": 11,
@@ -137,10 +144,20 @@
     {
       "id": "r-6a6b4e3db87145f6ac1525cb60e7ad8c",
       "name": "药屋少女的呢喃",
-      "broadcast_sources": ["https://kusuriyanohitorigoto.jp/season3/onair/", "https://kusuriyanohitorigoto.jp/news/"],
-      "broadcast_aliases": ["薬屋のひとりごと", "薬屋のひとりごと 第3期"],
+      "broadcast_sources": [
+        "https://kusuriyanohitorigoto.jp/season3/onair/",
+        "https://kusuriyanohitorigoto.jp/news/"
+      ],
+      "broadcast_aliases": [
+        "薬屋のひとりごと",
+        "薬屋のひとりごと 第3期"
+      ],
       "season_start_episode": 49,
-      "cour_break": {"episode": 12, "resume_month": "2027-04", "source": "https://kusuriyanohitorigoto.jp/season3/onair/"},
+      "cour_break": {
+        "episode": 12,
+        "resume_month": "2027-04",
+        "source": "https://kusuriyanohitorigoto.jp/season3/onair/"
+      },
       "enabled": true,
       "keywords": [
         "药屋少女的呢喃"
@@ -168,10 +185,20 @@
     {
       "id": "kusuriya-s3-half-baked-nyaa",
       "name": "药屋少女的呢喃",
-      "broadcast_sources": ["https://kusuriyanohitorigoto.jp/season3/onair/", "https://kusuriyanohitorigoto.jp/news/"],
-      "broadcast_aliases": ["薬屋のひとりごと", "薬屋のひとりごと 第3期"],
+      "broadcast_sources": [
+        "https://kusuriyanohitorigoto.jp/season3/onair/",
+        "https://kusuriyanohitorigoto.jp/news/"
+      ],
+      "broadcast_aliases": [
+        "薬屋のひとりごと",
+        "薬屋のひとりごと 第3期"
+      ],
       "season_start_episode": 49,
-      "cour_break": {"episode": 12, "resume_month": "2027-04", "source": "https://kusuriyanohitorigoto.jp/season3/onair/"},
+      "cour_break": {
+        "episode": 12,
+        "resume_month": "2027-04",
+        "source": "https://kusuriyanohitorigoto.jp/season3/onair/"
+      },
       "enabled": true,
       "keywords": [
         "Kusuriya Half"
@@ -190,6 +217,31 @@
       "variant_prefer": [],
       "note": "仅 Nyaa · 从第 12 集起",
       "from_episode": 12
+    },
+    {
+      "id": "r-249d8029aecf4e6c921acd9ba1e87867",
+      "name": "冰之城墙",
+      "enabled": true,
+      "keywords": [
+        "冰之城墙"
+      ],
+      "include_any": [
+        "冰之城墙",
+        "Koori no Jouheki"
+      ],
+      "exclude_any": [],
+      "group": [
+        "桜都字幕组"
+      ],
+      "variant_prefer": [
+        "简日双语",
+        "简繁日内封",
+        "简日内嵌",
+        "简体",
+        "简"
+      ],
+      "fallback_any_group": true,
+      "note": ""
     }
   ]
 }

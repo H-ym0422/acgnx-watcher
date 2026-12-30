@@ -114,7 +114,33 @@
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|12|豌豆字幕组": "3:1",
     "anbu-nekomoe|11|NEST": "1:1",
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|12|喵萌奶茶屋": "0:1",
-    "seitokai-nekomoe|12|喵萌奶茶屋": "0:1"
+    "seitokai-nekomoe|12|喵萌奶茶屋": "0:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|26|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|25|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|24|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|23|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|22|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|21|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|20|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|19|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|18|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|17|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|16|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|15|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|14|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|13|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|12|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|11|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|01|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|02|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|03|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|04|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|05|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|06|桜都字幕组": "3:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|08|桜都字幕组": "4:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|07|桜都字幕组": "4:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|09|桜都字幕组": "4:1",
+    "r-249d8029aecf4e6c921acd9ba1e87867|10|桜都字幕组": "4:1"
   },
   "initialized": true,
   "unparsed": {
@@ -190,7 +216,24 @@
     }
   },
   "state_version": 1,
-  "pending_notifications": {},
+  "pending_notifications": {
+    "9b99b9c6a84f58d83b343a30c553546e2c48fdf208a82504e8f0724a2a8f2a4e": {
+      "rule_id": "r-249d8029aecf4e6c921acd9ba1e87867",
+      "title": "【新番速递】已加入监听：冰之城墙",
+      "body": "字幕组：桜都字幕组\n标题需含：冰之城墙、Koori no Jouheki\n\n📺 目前检索到第 26 集，覆盖 26 个集号（01~26）（不代表全季总集数）\n下面共 26 条磁力，按集数从小到大：\n\n字幕形式（对应下方资源）：\n01~06、11~26 简体内嵌（桜都字幕组）\n07~10 简繁内封（桜都字幕组）\n\n[01] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:b8bebf34308af307d916202cf04c55fceb7a6d2e\n[02] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:1bb0f9124f026182845ad3223def49b02fe9c297\n[03] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:067cc2ffd8fb430cb0c26b8603d7932368df2e08\n[04] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:4938f57f18d7ee8d4b799de5d05e265c8f39087a\n[05] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:217d4c5ee9f8bacde6d7bc9341a202bfce627aef\n[06] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:88def71c9e594e3d0659179aa98f73d69e5941d7\n[07] 桜都字幕组 · 简繁内封 magnet:?xt=urn:btih:a726358b3ea9ae814098cb50817224b7ee908405\n[08] 桜都字幕组 · 简繁内封 magnet:?xt=urn:btih:7043ddd2c5f531a50e848522725012cdb396478d\n[09] 桜都字幕组 · 简繁内封 magnet:?xt=urn:btih:23a18d61816ea2d42ff8b886004de3a1cadae3b0\n[10] 桜都字幕组 · 简繁内封 magnet:?xt=urn:btih:782d0b0211418b1adbee42fdb71b256e6df0f4c5\n[11] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:be8eab4c2f0e226a29afef0152c8adc5ae83e964\n[12] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:ef5a27eecd3dbb3f081ca13043590762e53c5032\n[13] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:b0490ced1e0771f4085ea0ddeb19f1f14e2ed39d\n[14] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:5bd993de0c78143ad8d9baae0e6562a16488cfef\n[15] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:5f380d8409327277df4011d3d4a81c351b1d72b1\n[16] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:c03ce8e51590c1fba332430dd812c28b2ba1985e\n[17] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:db35198775513993ae25cc72b3e856a263c95cb7\n[18] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:3b9bc9e281a683162a8629b15f662fb48c0c4de9\n[19] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:c144b5f54315966a876bc92a7fcffcaf4123024b\n[20] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:1ef78d30f4b5a35cffe579329334e2fd1478f211\n[21] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:753f212c2e75ddfacb650b5bf1c07ed6fc2219ec\n[22] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:f855db44217133f656d5f94b39fd29b531d1eee6\n[23] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:01262e5bbccc2f3126fe717328d6f82c3b0fcce4\n[24] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:4b94dda6a0c518d32d5bba4fc5c4b63fa8355d88\n[25] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:80c5e40a7e1767dd0964153a6a55a9d967a5d46c\n[26] 桜都字幕组 · 简体内嵌 magnet:?xt=urn:btih:36ab8d8ce87d3becf9f6fd8295c96e5c12c8fa11\n\n———\n以上是历史集，已经记下来了。以后只推新发布的集数，不会再重复推这些。",
+      "rule_signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"桜都字幕组\"], \"include_any\": [\"冰之城墙\", \"Koori no Jouheki\"], \"keywords\": [\"冰之城墙\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简日内嵌\", \"简体\", \"简\"]}",
+      "summary_delivery": {
+        "state_key": "r-249d8029aecf4e6c921acd9ba1e87867|26|桜都字幕组",
+        "medium": "",
+        "version": "3:1",
+        "group": "桜都字幕组",
+        "fallback": false,
+        "episode_known": true,
+        "variant": "简体内嵌",
+        "btih": "36ab8d8ce87d3becf9f6fd8295c96e5c12c8fa11"
+      }
+    }
+  },
   "health": {
     "last_check": "2026-12-30T18:46:23+08:00",
     "matched": 421,
@@ -261,9 +304,59 @@
     "anbu-nekomoe|11": true,
     "anbu-nekomoe|01-11": true,
     "r-6a6b4e3db87145f6ac1525cb60e7ad8c|12": true,
-    "seitokai-nekomoe|12": true
+    "seitokai-nekomoe|12": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|26": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|25": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|24": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|23": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|22": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|21": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|20": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|19": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|18": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|17": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|16": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|15": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|14": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|13": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|12": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|11": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|01": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|02": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|03": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|04": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|05": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|06": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|08": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|07": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|09": true,
+    "r-249d8029aecf4e6c921acd9ba1e87867|10": true
   },
-  "fallback_waiting": {},
+  "fallback_waiting": {
+    "r-249d8029aecf4e6c921acd9ba1e87867|27": {
+      "first_seen": "2026-12-30T10:49:22.695149+00:00",
+      "signature": "{\"allow_unmarked_season\": null, \"exclude_any\": [], \"fallback_any_group\": true, \"from_episode\": null, \"group\": [\"桜都字幕组\"], \"include_any\": [\"冰之城墙\", \"Koori no Jouheki\"], \"keywords\": [\"冰之城墙\"], \"season\": null, \"variant_prefer\": [\"简日双语\", \"简繁日内封\", \"简日内嵌\", \"简体\", \"简\"]}",
+      "candidate": {
+        "title": "[SweetSub][冰之城墙][Koori no Jouheki][27][WebRip][1080P][AVC 8bit][简日双语]",
+        "author": "SweetSub",
+        "category": "動畫",
+        "episode": "27",
+        "btih": "95b0d959616482a30174702fa639e667ba15bc04",
+        "magnet": "magnet:?xt=urn:btih:95b0d959616482a30174702fa639e667ba15bc04",
+        "link": "https://share.acgnx.se/show-95b0d959616482a30174702fa639e667ba15bc04.html",
+        "size": "254.8MB",
+        "_tier": 0,
+        "_rev": 1,
+        "_seen": "0:1",
+        "_variant": "简日双语",
+        "_rid": "r-249d8029aecf4e6c921acd9ba1e87867",
+        "_fallback": true,
+        "pub_dt": "2026-12-26T02:36:12+08:00"
+      },
+      "ready_at": "2027-01-06T10:49:22.695149+00:00",
+      "ready": false
+    }
+  },
   "rule_health": {
     "kurumi-lvcha": {
       "successful_sources": 6,
@@ -321,27 +414,7 @@
       "last_successful_check": "2026-12-30T18:46:23+08:00"
     }
   },
-  "season_ambiguous": {
-    "r-6a6b4e3db87145f6ac1525cb60e7ad8c": [
-      "25-48",
-      "25-48",
-      "48",
-      "48",
-      "47",
-      "47",
-      "46",
-      "46",
-      "45",
-      "45",
-      "44",
-      "44",
-      "43",
-      "43",
-      "42",
-      "41",
-      "42"
-    ]
-  },
+  "season_ambiguous": {},
   "episode_maps": {
     "kurumi-lvcha": {},
     "anbu-nekomoe": {},
@@ -367,7 +440,8 @@
       "59": "11",
       "60": "12"
     },
-    "kusuriya-s3-half-baked-nyaa": {}
+    "kusuriya-s3-half-baked-nyaa": {},
+    "r-249d8029aecf4e6c921acd9ba1e87867": {}
   },
   "deliveries": {
     "seitokai-nekomoe|03|喵萌奶茶屋": {
@@ -816,6 +890,9 @@
     ],
     "kusuriya-s3-half-baked-nyaa": [
       "half-baked"
+    ],
+    "r-249d8029aecf4e6c921acd9ba1e87867": [
+      "桜都字幕组"
     ]
   },
   "broadcast_news": {
@@ -1212,6 +1289,73 @@
       },
       "decision": "cour_break",
       "listing_day": "2026-12-18"
+    },
+    "r-249d8029aecf4e6c921acd9ba1e87867": {
+      "cour_resume": null,
+      "cour_break": null,
+      "combined_hint": null,
+      "announcement": null,
+      "signature": "73802d5f48772ae80823fd7a1b8911ea7545530a5545ff5154e11cc3731e132a",
+      "news_version": 5,
+      "sources": [
+        "https://korinojoheki-pr.com/"
+      ],
+      "aliases": [
+        "冰之城墙",
+        "氷の城壁",
+        "Koori no Jouheki",
+        "The Ramparts of Ice"
+      ],
+      "status": "ok",
+      "errors": [],
+      "checked_at": "2026-12-30T10:49:20.440835+00:00",
+      "next_check": "2026-12-30T16:49:20.440835+00:00",
+      "events": [],
+      "sequel": null,
+      "completion": null,
+      "end_hints": [],
+      "observed_max": 26,
+      "profile": {
+        "anibt": {
+          "id": 535669,
+          "total": 14,
+          "title": "氷の城壁",
+          "last_good_total": 14,
+          "checked_at": "2026-12-30T10:49:20.440835+00:00"
+        },
+        "bangumi": {
+          "id": 535669,
+          "total": 14,
+          "title": "氷の城壁",
+          "start": "2026-04-02",
+          "counts": {
+            "eps": 14,
+            "total_episodes": 14
+          },
+          "directory_total": 14,
+          "end": "2026-07-02",
+          "last_good_total": 14,
+          "checked_at": "2026-12-30T10:49:20.440835+00:00"
+        },
+        "anilist": {
+          "id": 186497,
+          "title": "氷の城壁",
+          "total": 14,
+          "status": "FINISHED",
+          "start": "2026-04-02",
+          "end": "2026-07-02",
+          "last_good_total": 14,
+          "checked_at": "2026-12-30T10:49:20.440835+00:00"
+        }
+      },
+      "checks": {
+        "anibt": "ok",
+        "bangumi": "ok",
+        "anilist": "ok",
+        "official": "ok",
+        "release": "no_end_hint"
+      },
+      "decision": "higher_episode_seen"
     }
   },
   "broadcast_notifications": {
