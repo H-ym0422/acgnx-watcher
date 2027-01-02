@@ -1,5 +1,7 @@
 # ACGNX Watcher · 新番资源更新提醒
 
+在 [Telegram 私聊](docs/usage.md#telegram-私聊)里可以先问「推荐几部新番」，再说「追第一部，不补旧集」。一次最多添加 5 部，核对整批摘要后用 `/confirm` 提交。
+
 通过 ACGNX、Nyaa、蜜柑计划和 [AniBT](https://anibt.net/)的 RSS 检查动画资源更新，按番名、季度、集数和字幕组筛选，将发布信息与资源链接推送到飞书等通知渠道。
 
 日常操作可以直接在 GitHub Issue 标题里写一句话。本仓库还支持 [Telegram 私聊管理与通知设置](docs/usage.md#telegram-私聊)。配置好云端运行后，电脑关机也能继续检查。
